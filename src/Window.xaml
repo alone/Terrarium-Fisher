@@ -1,0 +1,299 @@
+<Window xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:sys="clr-namespace:System;assembly=mscorlib"
+        Title="Terrarium Fisher" Width="900" Height="700" MinWidth="780" MinHeight="600"
+        WindowStartupLocation="CenterScreen" Background="#26315F" Foreground="#F2F4FF"
+        FontFamily="Trebuchet MS" FontSize="14" UseLayoutRounding="True" SnapsToDevicePixels="True">
+  <WindowChrome.WindowChrome>
+    <WindowChrome CaptionHeight="44" ResizeBorderThickness="6" GlassFrameThickness="0,0,0,1" CornerRadius="0" UseAeroCaptionButtons="False"/>
+  </WindowChrome.WindowChrome>
+
+  <Window.Resources>
+    <!-- WPF derives the smallest scrollbar handle from this: half of it -->
+    <sys:Double x:Key="{x:Static SystemParameters.VerticalScrollBarButtonHeightKey}">64</sys:Double>
+
+    <SolidColorBrush x:Key="Bed" Color="#26315F"/>
+    <SolidColorBrush x:Key="Inset" Color="#1C254B"/>
+    <SolidColorBrush x:Key="Raised" Color="#3A4988"/>
+    <SolidColorBrush x:Key="Text" Color="#F2F4FF"/>
+    <SolidColorBrush x:Key="Muted" Color="#B9C4EA"/>
+    <SolidColorBrush x:Key="Gold" Color="#FFD84A"/>
+    <SolidColorBrush x:Key="Ink" Color="#1B2347"/>
+
+    <Style x:Key="Focus">
+      <Setter Property="Control.Template">
+        <Setter.Value>
+          <ControlTemplate><Rectangle Margin="-3" Stroke="#FFD84A" StrokeThickness="2" RadiusX="4" RadiusY="4"/></ControlTemplate>
+        </Setter.Value>
+      </Setter>
+    </Style>
+
+    <Style x:Key="Heading" TargetType="TextBlock">
+      <Setter Property="FontSize" Value="18"/>
+      <Setter Property="FontWeight" Value="Bold"/>
+    </Style>
+
+    <!-- Main button -->
+    <Style TargetType="Button">
+      <Setter Property="Foreground" Value="{StaticResource Ink}"/>
+      <Setter Property="FontWeight" Value="Bold"/>
+      <Setter Property="Cursor" Value="Hand"/>
+      <Setter Property="FocusVisualStyle" Value="{StaticResource Focus}"/>
+      <Setter Property="Template">
+        <Setter.Value>
+          <ControlTemplate TargetType="Button">
+            <Border x:Name="B" Background="{StaticResource Gold}" CornerRadius="3" Padding="18,9" BorderBrush="#1B2347" BorderThickness="2" RenderTransformOrigin="0.5,0.5">
+              <Border.RenderTransform><ScaleTransform/></Border.RenderTransform>
+              <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center"/>
+            </Border>
+            <ControlTemplate.Triggers>
+              <Trigger Property="IsMouseOver" Value="True"><Setter TargetName="B" Property="Background" Value="#FFE68A"/></Trigger>
+              <Trigger Property="IsPressed" Value="True">
+                <Trigger.EnterActions><BeginStoryboard><Storyboard>
+                  <DoubleAnimation Storyboard.TargetName="B" Storyboard.TargetProperty="RenderTransform.ScaleX" To="0.96" Duration="0:0:0.08"/>
+                  <DoubleAnimation Storyboard.TargetName="B" Storyboard.TargetProperty="RenderTransform.ScaleY" To="0.96" Duration="0:0:0.08"/>
+                </Storyboard></BeginStoryboard></Trigger.EnterActions>
+                <Trigger.ExitActions><BeginStoryboard><Storyboard>
+                  <DoubleAnimation Storyboard.TargetName="B" Storyboard.TargetProperty="RenderTransform.ScaleX" To="1" Duration="0:0:0.14"/>
+                  <DoubleAnimation Storyboard.TargetName="B" Storyboard.TargetProperty="RenderTransform.ScaleY" To="1" Duration="0:0:0.14"/>
+                </Storyboard></BeginStoryboard></Trigger.ExitActions>
+              </Trigger>
+            </ControlTemplate.Triggers>
+          </ControlTemplate>
+        </Setter.Value>
+      </Setter>
+    </Style>
+
+    <!-- Minimise / close -->
+    <Style x:Key="Caption" TargetType="Button">
+      <Setter Property="WindowChrome.IsHitTestVisibleInChrome" Value="True"/>
+      <Setter Property="Width" Value="44"/><Setter Property="Height" Value="32"/>
+      <Setter Property="FocusVisualStyle" Value="{StaticResource Focus}"/>
+      <Setter Property="Template">
+        <Setter.Value>
+          <ControlTemplate TargetType="Button">
+            <Border x:Name="B" Background="#01000000">
+              <Path Data="{Binding Tag, RelativeSource={RelativeSource TemplatedParent}}" Stroke="White" StrokeThickness="2" HorizontalAlignment="Center" VerticalAlignment="Center"/>
+            </Border>
+            <ControlTemplate.Triggers>
+              <Trigger Property="IsMouseOver" Value="True"><Setter TargetName="B" Property="Background" Value="#66101733"/></Trigger>
+            </ControlTemplate.Triggers>
+          </ControlTemplate>
+        </Setter.Value>
+      </Setter>
+    </Style>
+
+    <!-- Two-way choice -->
+    <Style x:Key="Segment" TargetType="RadioButton">
+      <Setter Property="Foreground" Value="{StaticResource Text}"/>
+      <Setter Property="Cursor" Value="Hand"/>
+      <Setter Property="FocusVisualStyle" Value="{StaticResource Focus}"/>
+      <Setter Property="Template">
+        <Setter.Value>
+          <ControlTemplate TargetType="RadioButton">
+            <Grid Background="Transparent">
+              <Border x:Name="On" Background="{StaticResource Gold}" CornerRadius="2" Opacity="0"/>
+              <Border x:Name="Over" Background="{StaticResource Raised}" CornerRadius="2" Opacity="0"/>
+              <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center" Margin="14,7"/>
+            </Grid>
+            <ControlTemplate.Triggers>
+              <MultiTrigger>
+                <MultiTrigger.Conditions><Condition Property="IsMouseOver" Value="True"/><Condition Property="IsChecked" Value="False"/></MultiTrigger.Conditions>
+                <Setter TargetName="Over" Property="Opacity" Value="1"/>
+              </MultiTrigger>
+              <Trigger Property="IsChecked" Value="True">
+                <Setter Property="Foreground" Value="{StaticResource Ink}"/>
+                <Setter Property="FontWeight" Value="Bold"/>
+                <Trigger.EnterActions><BeginStoryboard><Storyboard><DoubleAnimation Storyboard.TargetName="On" Storyboard.TargetProperty="Opacity" To="1" Duration="0:0:0.15"/></Storyboard></BeginStoryboard></Trigger.EnterActions>
+                <Trigger.ExitActions><BeginStoryboard><Storyboard><DoubleAnimation Storyboard.TargetName="On" Storyboard.TargetProperty="Opacity" To="0" Duration="0:0:0.15"/></Storyboard></BeginStoryboard></Trigger.ExitActions>
+              </Trigger>
+            </ControlTemplate.Triggers>
+          </ControlTemplate>
+        </Setter.Value>
+      </Setter>
+    </Style>
+
+    <!-- On/off switch -->
+    <Style TargetType="CheckBox">
+      <Setter Property="Foreground" Value="{StaticResource Text}"/>
+      <Setter Property="Cursor" Value="Hand"/>
+      <Setter Property="FocusVisualStyle" Value="{StaticResource Focus}"/>
+      <Setter Property="Template">
+        <Setter.Value>
+          <ControlTemplate TargetType="CheckBox">
+            <StackPanel Orientation="Horizontal" Background="Transparent">
+              <Grid Width="40" Height="22">
+                <Border Background="{StaticResource Inset}" BorderBrush="#7F8DC8" BorderThickness="2" CornerRadius="3"/>
+                <Border x:Name="On" Background="{StaticResource Gold}" CornerRadius="3" Opacity="0"/>
+                <Border x:Name="Thumb" Width="12" Height="12" CornerRadius="1" Background="#F2F4FF" HorizontalAlignment="Left" Margin="5,0,0,0">
+                  <Border.RenderTransform><TranslateTransform/></Border.RenderTransform>
+                </Border>
+              </Grid>
+              <ContentPresenter VerticalAlignment="Center" Margin="10,0,0,0"/>
+            </StackPanel>
+            <ControlTemplate.Triggers>
+              <Trigger Property="IsChecked" Value="True">
+                <Setter TargetName="Thumb" Property="Background" Value="{StaticResource Ink}"/>
+                <Trigger.EnterActions><BeginStoryboard><Storyboard>
+                  <DoubleAnimation Storyboard.TargetName="On" Storyboard.TargetProperty="Opacity" To="1" Duration="0:0:0.15"/>
+                  <DoubleAnimation Storyboard.TargetName="Thumb" Storyboard.TargetProperty="RenderTransform.X" To="18" Duration="0:0:0.18"><DoubleAnimation.EasingFunction><CubicEase EasingMode="EaseOut"/></DoubleAnimation.EasingFunction></DoubleAnimation>
+                </Storyboard></BeginStoryboard></Trigger.EnterActions>
+                <Trigger.ExitActions><BeginStoryboard><Storyboard>
+                  <DoubleAnimation Storyboard.TargetName="On" Storyboard.TargetProperty="Opacity" To="0" Duration="0:0:0.15"/>
+                  <DoubleAnimation Storyboard.TargetName="Thumb" Storyboard.TargetProperty="RenderTransform.X" To="0" Duration="0:0:0.18"><DoubleAnimation.EasingFunction><CubicEase EasingMode="EaseOut"/></DoubleAnimation.EasingFunction></DoubleAnimation>
+                </Storyboard></BeginStoryboard></Trigger.ExitActions>
+              </Trigger>
+            </ControlTemplate.Triggers>
+          </ControlTemplate>
+        </Setter.Value>
+      </Setter>
+    </Style>
+
+    <Style TargetType="TextBox">
+      <Setter Property="Foreground" Value="{StaticResource Text}"/>
+      <Setter Property="CaretBrush" Value="{StaticResource Gold}"/>
+      <Setter Property="SelectionBrush" Value="{StaticResource Gold}"/>
+      <Setter Property="Template">
+        <Setter.Value>
+          <ControlTemplate TargetType="TextBox">
+            <Border x:Name="B" Background="{StaticResource Inset}" BorderBrush="#7F8DC8" BorderThickness="2" CornerRadius="3" Padding="8,6">
+              <ScrollViewer x:Name="PART_ContentHost"/>
+            </Border>
+            <ControlTemplate.Triggers>
+              <Trigger Property="IsKeyboardFocused" Value="True"><Setter TargetName="B" Property="BorderBrush" Value="{StaticResource Gold}"/></Trigger>
+            </ControlTemplate.Triggers>
+          </ControlTemplate>
+        </Setter.Value>
+      </Setter>
+    </Style>
+
+    <Style TargetType="ScrollBar">
+      <Setter Property="Width" Value="12"/><Setter Property="MinWidth" Value="12"/>
+      <Setter Property="Template">
+        <Setter.Value>
+          <ControlTemplate TargetType="ScrollBar">
+            <Track x:Name="PART_Track" Orientation="Vertical" IsDirectionReversed="True">
+              <Track.DecreaseRepeatButton><RepeatButton Command="ScrollBar.PageUpCommand" Opacity="0" Focusable="False"/></Track.DecreaseRepeatButton>
+              <Track.IncreaseRepeatButton><RepeatButton Command="ScrollBar.PageDownCommand" Opacity="0" Focusable="False"/></Track.IncreaseRepeatButton>
+              <Track.Thumb>
+                <Thumb MinHeight="28"><Thumb.Template><ControlTemplate TargetType="Thumb"><Border Background="#6C7BBA" CornerRadius="2" Margin="3,2"/></ControlTemplate></Thumb.Template></Thumb>
+              </Track.Thumb>
+            </Track>
+          </ControlTemplate>
+        </Setter.Value>
+      </Setter>
+    </Style>
+
+    <Style TargetType="ListBoxItem">
+      <Setter Property="Foreground" Value="{StaticResource Text}"/>
+      <Setter Property="HorizontalContentAlignment" Value="Stretch"/>
+      <Setter Property="FocusVisualStyle" Value="{x:Null}"/>
+      <Setter Property="Template">
+        <Setter.Value>
+          <ControlTemplate TargetType="ListBoxItem">
+            <Border x:Name="B" Background="Transparent" BorderBrush="Transparent" BorderThickness="2" CornerRadius="3" Padding="6,3"><ContentPresenter/></Border>
+            <ControlTemplate.Triggers>
+              <Trigger Property="IsMouseOver" Value="True"><Setter TargetName="B" Property="Background" Value="#2C3869"/></Trigger>
+              <Trigger Property="IsSelected" Value="True">
+                <Setter TargetName="B" Property="Background" Value="{StaticResource Raised}"/>
+                <Setter TargetName="B" Property="BorderBrush" Value="{StaticResource Gold}"/>
+              </Trigger>
+            </ControlTemplate.Triggers>
+          </ControlTemplate>
+        </Setter.Value>
+      </Setter>
+    </Style>
+  </Window.Resources>
+
+  <Grid x:Name="Root">
+    <Grid.RowDefinitions><RowDefinition Height="240"/><RowDefinition/></Grid.RowDefinitions>
+
+    <Border x:Name="PondHost"/>
+    <TextBlock Text="Terrarium Fisher" Margin="24,14,0,0" Foreground="#E6FFFFFF" VerticalAlignment="Top" IsHitTestVisible="False">
+      <TextBlock.Effect><DropShadowEffect ShadowDepth="0" BlurRadius="5" Opacity="0.9" Color="#0E1533"/></TextBlock.Effect>
+    </TextBlock>
+    <StackPanel Orientation="Horizontal" HorizontalAlignment="Right" VerticalAlignment="Top">
+      <Button x:Name="Minimise" Style="{StaticResource Caption}" Tag="M0,5 H11" AutomationProperties.Name="Minimise"/>
+      <Button x:Name="CloseButton" Style="{StaticResource Caption}" Tag="M0,0 L10,10 M10,0 L0,10" AutomationProperties.Name="Close"/>
+    </StackPanel>
+    <StackPanel Margin="24,44,24,0" HorizontalAlignment="Left" MaxWidth="470">
+      <StackPanel x:Name="Words" IsHitTestVisible="False">
+        <StackPanel.RenderTransform><TranslateTransform/></StackPanel.RenderTransform>
+        <StackPanel.Effect><DropShadowEffect ShadowDepth="0" BlurRadius="7" Opacity="1" Color="#0E1533"/></StackPanel.Effect>
+        <TextBlock x:Name="Headline" FontSize="28" FontWeight="Bold" TextWrapping="Wrap" AutomationProperties.LiveSetting="Polite"/>
+        <TextBlock x:Name="Detail" FontSize="15" Margin="1,2,0,0" TextWrapping="Wrap"/>
+      </StackPanel>
+      <Button x:Name="Main" Margin="0,14,0,0" HorizontalAlignment="Left" Content="Switch to Terraria"/>
+    </StackPanel>
+
+    <Grid Grid.Row="1" Margin="24,12,24,22">
+      <Grid.ColumnDefinitions><ColumnDefinition Width="5*"/><ColumnDefinition Width="32"/><ColumnDefinition Width="6*"/></Grid.ColumnDefinitions>
+
+      <DockPanel>
+        <TextBlock DockPanel.Dock="Top" Text="What to catch" Style="{StaticResource Heading}"/>
+        <Border DockPanel.Dock="Top" Background="{StaticResource Inset}" CornerRadius="3" Padding="3" Margin="0,10,0,12">
+          <UniformGrid Rows="1">
+            <RadioButton x:Name="Everything" Style="{StaticResource Segment}" GroupName="mode" Content="Everything" IsChecked="True"/>
+            <RadioButton x:Name="One" Style="{StaticResource Segment}" GroupName="mode" Content="One item"/>
+          </UniformGrid>
+        </Border>
+        <Grid>
+          <StackPanel x:Name="EverythingPane">
+            <TextBlock TextWrapping="Wrap" Foreground="{StaticResource Muted}" Text="Reels in every item that bites until you stop it or run out of bait."/>
+            <CheckBox x:Name="Enemies" Margin="0,18,0,0" HorizontalAlignment="Left" Content="Reel in enemies too"/>
+            <TextBlock Margin="50,4,0,0" TextWrapping="Wrap" Foreground="{StaticResource Muted}" Text="Enemies bite during a Blood Moon and can kill you while you're away."/>
+          </StackPanel>
+          <DockPanel x:Name="OnePane" Visibility="Collapsed">
+            <Grid DockPanel.Dock="Top">
+              <TextBox x:Name="Search" AutomationProperties.Name="Search items"/>
+              <TextBlock x:Name="SearchHint" Text="Search items" Margin="13,0" VerticalAlignment="Center" Foreground="{StaticResource Muted}" IsHitTestVisible="False"/>
+            </Grid>
+            <CheckBox x:Name="StopAfter" DockPanel.Dock="Bottom" Margin="0,12,0,0" HorizontalAlignment="Left" IsChecked="True" Content="Stop after catching it"/>
+            <TextBlock DockPanel.Dock="Bottom" Margin="0,8,0,0" TextWrapping="Wrap" Foreground="{StaticResource Muted}" Text="Everything else is let go, which uses no bait."/>
+            <Border Background="{StaticResource Inset}" CornerRadius="3" Margin="0,8,0,0" Padding="3">
+              <Grid>
+                <ListBox x:Name="List" VirtualizingPanel.ScrollUnit="Pixel" Background="Transparent" BorderThickness="0" ScrollViewer.HorizontalScrollBarVisibility="Disabled" AutomationProperties.Name="Items">
+                  <ListBox.ItemTemplate>
+                    <DataTemplate>
+                      <DockPanel>
+                        <Image Width="40" Height="34" Margin="0,0,12,0" Source="{Binding Image}" Stretch="Uniform" StretchDirection="DownOnly" RenderOptions.BitmapScalingMode="HighQuality"/>
+                        <TextBlock DockPanel.Dock="Right" Text="{Binding Note}" Foreground="{StaticResource Muted}" FontSize="12" VerticalAlignment="Center" Margin="8,0,2,0"/>
+                        <TextBlock Text="{Binding Name}" VerticalAlignment="Center" TextTrimming="CharacterEllipsis"/>
+                      </DockPanel>
+                    </DataTemplate>
+                  </ListBox.ItemTemplate>
+                </ListBox>
+                <TextBlock x:Name="ListEmpty" Margin="20" TextWrapping="Wrap" TextAlignment="Center" VerticalAlignment="Center" Foreground="{StaticResource Muted}" Text="Items appear here once Terraria is connected."/>
+              </Grid>
+            </Border>
+          </DockPanel>
+        </Grid>
+      </DockPanel>
+
+      <DockPanel Grid.Column="2">
+        <DockPanel DockPanel.Dock="Top">
+          <TextBlock x:Name="Time" DockPanel.Dock="Right" Foreground="{StaticResource Muted}" VerticalAlignment="Bottom"/>
+          <TextBlock Text="This session" Style="{StaticResource Heading}"/>
+        </DockPanel>
+        <UniformGrid x:Name="Numbers" DockPanel.Dock="Top" Rows="1" Margin="0,10,0,14"/>
+        <StackPanel DockPanel.Dock="Top" Orientation="Horizontal" Margin="0,0,0,8">
+          <Border Background="{StaticResource Inset}" CornerRadius="3" Padding="3">
+            <StackPanel Orientation="Horizontal">
+              <RadioButton x:Name="CatchesTab" Style="{StaticResource Segment}" GroupName="tab" Content="Catches" IsChecked="True"/>
+              <RadioButton x:Name="ActivityTab" Style="{StaticResource Segment}" GroupName="tab" Content="Activity"/>
+            </StackPanel>
+          </Border>
+        </StackPanel>
+        <Border Background="{StaticResource Inset}" CornerRadius="3" Padding="3">
+          <Grid>
+            <Grid x:Name="CatchesPane">
+              <ScrollViewer VerticalScrollBarVisibility="Auto" Focusable="False"><StackPanel x:Name="Catches" Margin="6,4"/></ScrollViewer>
+              <TextBlock x:Name="CatchesEmpty" Margin="30" TextWrapping="Wrap" TextAlignment="Center" VerticalAlignment="Center" Foreground="{StaticResource Muted}" Text="Nothing caught yet. Each item you land is counted here."/>
+            </Grid>
+            <TextBox x:Name="Activity" Visibility="Collapsed" IsReadOnly="True" TextWrapping="Wrap" VerticalScrollBarVisibility="Auto" BorderThickness="0" AutomationProperties.Name="Activity"/>
+          </Grid>
+        </Border>
+      </DockPanel>
+    </Grid>
+  </Grid>
+</Window>

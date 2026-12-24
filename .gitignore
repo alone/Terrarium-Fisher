@@ -1,0 +1,7 @@
+# built files
+*.exe
+dist/
+
+# personal totals and choices
+*.save
+*.save.new
