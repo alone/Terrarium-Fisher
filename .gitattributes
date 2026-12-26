@@ -2,3 +2,5 @@
 *.bat text eol=crlf
 *.png binary
 *.ico binary
+src/Read* text eol=crlf
+src/data.txt text eol=lf

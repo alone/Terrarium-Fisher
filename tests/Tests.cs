@@ -10,8 +10,8 @@ class Sim
     public Snapshot S = new Snapshot { BaitLeft = 5 };
     public int Hook = 100, Bait = 1; public bool Snap, Dry, CastWorks = true, Bites = true;
     long castAt, gone;
-    public Settings Set = new Settings();
-    public Sim(int item = 0) { if (item != 0) { Set.Everything = false; Set.Item = item; } F = new Fisher(i => "item" + i, i => Set.Reel(i), i => Set.Finish(i), Log.Add); }
+    public Settings Set = new Settings(); public HashSet<int> Got = new HashSet<int>();
+    public Sim(int item = 0) { if (item != 0) { Set.Everything = false; Set.Items.Add(item); } F = new Fisher(i => "item" + i, i => Set.Reel(i, Got), i => { Got.Add(i); return Set.Finish(Got); }, Log.Add); }
     public void Run(int ms)
     {
         for (long end = T + ms; T < end && !Stopped; T += 25)
@@ -44,7 +44,7 @@ class Sim
     }
 }
 
-static class Tests
+static partial class Tests
 {
     static int fails;
     static void Ok(string what, bool ok) { Console.WriteLine((ok ? "PASS " : "FAIL ") + what); if (!ok) fails++; }
@@ -56,10 +56,10 @@ static class Tests
         Ok("counts add up", a.Caught == 3 && a.Session[7] == 2 && a.LetGo == 1 && a.Lost == 1);
         a.Seconds = 30; bool early = a.PerHour == null; a.Seconds = 1800;
         Ok("rate waits a minute, then is right", early && a.PerHour == 6);
-        a.Save(f, new Settings { Everything = false, Item = 2341, StopAfter = false }); a.Save(f, new Settings { Everything = false, Item = 2341, StopAfter = false });
+        a.Save(f, new Settings { Everything = false, Items = new HashSet<int> { 2341 }, StopAfter = false }); a.Save(f, new Settings { Everything = false, Items = new HashSet<int> { 2341 }, StopAfter = false });
         var b = new Stats(); Settings s = b.Load(f);
-        Ok("totals and choices survive a restart", b.AllTime[7] == 2 && b.AllTime[9] == 1 && b.Session.Count == 0 && !s.Everything && s.Item == 2341 && !s.StopAfter);
-        System.IO.File.WriteAllText(f, "garbage\nitem=abc\ncaught.x=1\n=");
+        Ok("totals and choices survive a restart", b.AllTime[7] == 2 && b.AllTime[9] == 1 && b.Session.Count == 0 && !s.Everything && s.Items.Contains(2341) && !s.StopAfter);
+        System.IO.File.WriteAllText(f, "garbage\nitem=abc\nitems=,x,\ncaught.x=1\n=");
         Ok("a damaged save file is ignored", new Stats().Load(f).Everything);
         System.IO.File.Delete(f);
     }
@@ -68,6 +68,7 @@ static class Tests
     // Live data is checked first; then made-up events are shown to photograph each state.
     static void Live(string dir)
     {
+        var faults = Faults();
         string save = dir + "/test.save"; System.IO.File.Delete(save);
         var e = new Engine(); List<FishItem> got = null; View seen = null;
         var m = new MainWindow(e, save); var w = m.Window;
@@ -82,6 +83,10 @@ static class Tests
         Console.WriteLine("live: " + seen.Phase + ", bait " + seen.Bait + ", night " + seen.Night + ", blood moon " + seen.BloodMoon + ", " + (seen.Blocked ?? "not blocked"));
         Ok(got.Count + " items, all with pictures", got.Count == 128 && got.All(g => g.Sprite != null));
         Ok("sorted by name", got.Select(g => g.Name).SequenceEqual(got.Select(g => g.Name).OrderBy(n => n, StringComparer.OrdinalIgnoreCase)));
+        for (int i = 0; i < 100 && e.Memory == null; i++) Pump(50);
+        string readings = ""; bool readable = false;
+        for (int i = 0; i < 20 && !readable; i++) try { int[] bag = e.Memory.ReadInventory(); readings = "playing " + e.Memory.Playing + ", in a world " + e.Memory.InWorld + ", slot " + e.Memory.SelectedSlot + ", using " + e.Memory.UsingItem + ", " + bag.Count(x => x > 0) + " items"; readable = bag.All(x => x >= 0 && x < 7000); } catch (System.IO.IOException) { Pump(30); }
+        Ok("hotbar can be read: " + readings, readable && !(e.Memory.Playing && !e.Memory.InWorld));
         Sheet(got, dir + "/sheet.png");
         Pump(600); Shot(w, dir + "/w1.png");
         var pic = m.Pond.Source as System.Windows.Media.Imaging.WriteableBitmap; var colours = new int[pic == null ? 1 : pic.PixelWidth * pic.PixelHeight];
@@ -90,16 +95,17 @@ static class Tests
 
         // detach live updates so the staged states stay put
         typeof(Engine).GetField("Changed", System.Reflection.BindingFlags.NonPublic | System.Reflection.BindingFlags.Instance).SetValue(e, (Action<View>)(v => { }));
-        ((System.Windows.Controls.RadioButton)w.FindName("One")).IsChecked = true;
+        ((System.Windows.Controls.RadioButton)w.FindName("Some")).IsChecked = true;
         var list = (System.Windows.Controls.ListBox)w.FindName("List"); var search = (System.Windows.Controls.TextBox)w.FindName("Search");
         search.Text = "shark"; Pump(50);
         Ok("search finds the two sharks", list.Items.Count == 2);
-        list.SelectedIndex = 0; Pump(50);
-        Ok("picking sets the target", !e.Settings.Everything && e.Settings.Item == 2341);
-        search.Text = "crate"; Pump(50);
-        Ok("searching elsewhere keeps the target", e.Settings.Item == 2341);
-        search.Text = ""; Pump(50);
-        Ok("clearing the search shows it selected", ((ItemView)list.SelectedItem).Id == 2341);
+        m.Toggle((ItemView)list.Items[0]); Pump(50);
+        Ok("ticking an item sets the target", !e.Settings.Everything && e.Settings.Items.SetEquals(new[] { 2341 }));
+        search.Text = "crate"; Pump(50); m.Toggle((ItemView)list.Items[0]); m.Toggle((ItemView)list.Items[1]); Pump(50);
+        Ok("searching elsewhere keeps the first and adds more", e.Settings.Items.Count == 3 && e.Settings.Items.Contains(2341));
+        m.Toggle((ItemView)list.Items[1]); search.Text = ""; Pump(50);
+        Ok("ticking again removes it", e.Settings.Items.Count == 2 && list.Items.Cast<ItemView>().Count(x => x.Chosen) == 2);
+        Ok("the stop switch follows the number of items", ((System.Windows.Controls.CheckBox)w.FindName("StopAfter")).Content.ToString() == "Stop once I have one of each");
         m.Render(new View { Phase = Phase.Waiting, Fishing = true, Bait = 13 }); Pump(1500);
         foreach (int id in new[] { 2290, 2290, 2290, 2334, 2290, 2297, 2334, 2336 }) m.Happen(Happening.Caught, id);
         m.Happen(Happening.LetGo, 2300); m.Happen(Happening.Snapped, 2300); Pump(1800);
@@ -108,10 +114,175 @@ static class Tests
         Pump(2500);
         ((System.Windows.Controls.RadioButton)w.FindName("Everything")).IsChecked = true;
         m.Render(new View { Phase = Phase.Waiting, Fishing = true, Blocked = "close your inventory", Bait = 4, Night = true, BloodMoon = true }); Pump(2500); Shot(w, dir + "/w4.png");
-        var me = System.Diagnostics.Process.GetCurrentProcess(); double c0 = me.TotalProcessorTime.TotalSeconds; Pump(4000); me.Refresh();
-        Console.WriteLine("CPU while animating and watching the game: " + ((me.TotalProcessorTime.TotalSeconds - c0) / 4 * 100).ToString("0") + "% of one core, memory " + me.PrivateMemorySize64 / 1048576 + " MB");
+        Press(w, "Reset"); Pump(400); Shot(w, dir + "/w5.png"); Press(w, "ResetSession"); Pump(300);
+        var kept = new Stats(); kept.Load(save);
+        Ok("reset clears the session and keeps all time", ((System.Windows.Controls.StackPanel)w.FindName("Catches")).Children.Count == 0 && kept.AllTime[2290] == 4);
+        Press(w, "Reset"); Press(w, "ResetAll"); Pump(100); kept = new Stats(); kept.Load(save);
+        Ok("reset all clears the saved totals", kept.AllTime.Count == 0);
+        w.Close(); NoFaults(faults);
+        Ok("choices saved on close", new Stats().Load(save).Items.Count == 2);
+    }
+    static void Press(System.Windows.Window w, string button) { ((System.Windows.Controls.Button)w.FindName(button)).RaiseEvent(new System.Windows.RoutedEventArgs(System.Windows.Controls.Primitives.ButtonBase.ClickEvent)); }
+    static T Hidden<T>(object of, string field) { return (T)of.GetType().GetField(field, System.Reflection.BindingFlags.NonPublic | System.Reflection.BindingFlags.Instance).GetValue(of); }
+
+    static IEnumerable<T> Seek<T>(System.Windows.DependencyObject of) where T : class
+    {
+        for (int i = 0; i < System.Windows.Media.VisualTreeHelper.GetChildrenCount(of); i++) { var c = System.Windows.Media.VisualTreeHelper.GetChild(of, i); if (c is T) yield return c as T; foreach (T x in Seek<T>(c)) yield return x; }
+    }
+
+    // The other three tabs, photographed and checked.
+    static void Pages(System.Windows.Window w, MainWindow m, string dir)
+    {
+        Action<string> go = n => { ((System.Windows.Controls.RadioButton)w.FindName(n)).IsChecked = true; Pump(700); };
+        Func<string, string> text = n => ((System.Windows.Controls.TextBlock)w.FindName(n)).Text;
+        Hub hub = Hidden<Hub>(m, "hub"); HotkeysTab keys = Hidden<HotkeysTab>(m, "hotkeys");
+        for (int i = 0; i < 100 && hub.Text == null; i++) Pump(50);
+        Ok("pictures and descriptions found", hub.Text != null && hub.Text.Tooltip(hub.Wiki.Find("Rod of Discord")).Contains("Teleports"));
+
+        go("HotkeysTab"); Shot(w, dir + "/h1.png");
+        var held = new int[58]; int[] ids = { 757, 1326, 3541, 1571, 2294, 3467, 499, 50, 0, 3384 }; ids.CopyTo(held, 0);
+        hub.Carried = held; keys.Carry(held, 0);
+        System.Reflection.MethodInfo assign = typeof(HotkeysTab).GetMethod("Assign", System.Reflection.BindingFlags.NonPublic | System.Reflection.BindingFlags.Instance);
+        Action<int, int> give = (slot, key) => { Hidden<System.Windows.Controls.Button[]>(keys, "bar")[slot].RaiseEvent(new System.Windows.RoutedEventArgs(System.Windows.Controls.Primitives.ButtonBase.ClickEvent)); keys.Listen(true); assign.Invoke(keys, new object[] { key }); };
+        give(2, 0x56); give(6, 0x5A); give(1, 5); give(1, 0x52); Pump(300); Shot(w, dir + "/h2.png");
+        Ok("hotkeys: a teleport defaults to use once, a weapon to staying", hub.Stats.Other["hotkey.1"] == "82,0,1" && hub.Stats.Other["hotkey.2"] == "86,0,0");
+        Ok("hotkeys: warns when replacing one of Terraria's keys", text("KeyNote").Contains("your mount"));
+        give(2, 0x52);
+        Ok("hotkeys: a key moves rather than being on two slots", !hub.Stats.Other.ContainsKey("hotkey.1") && hub.Stats.Other["hotkey.2"] == "82,0,0" && text("KeyNote").Contains("was on slot 2"));
+        keys.Listen(true); assign.Invoke(keys, new object[] { 0x31 }); bool still = keys.Listening; // read now: losing the focus to another window rightly stops it
+        Pump(200); Shot(w, dir + "/h3.png");
+        Ok("hotkeys: number keys are refused with a reason", still && text("KeyNote").Contains("number keys")); keys.Listen(false);
+
+        go("WikiTab"); Pump(400); Shot(w, dir + "/k1.png");
+        int n2 = 2; foreach (string name in new[] { "Night's Edge", "Rod of Discord", "Wood", "Zenith", "Shroomite Helmet", "Golden Crate", "Hermes Boots" })
+        {
+            hub.OpenItem(hub.Wiki.Find(name)); Pump(700); Shot(w, dir + "/k" + n2 + ".png");
+            CraftTree tree = Seek<CraftTree>((System.Windows.DependencyObject)w.FindName("WikiBody")).FirstOrDefault(); if (tree != null) { tree.BringIntoView(); Pump(300); Shot(w, dir + "/t" + n2 + ".png"); } n2++;
+        }
+        var search = (System.Windows.Controls.TextBox)w.FindName("WikiSearch"); var list = (System.Windows.Controls.ListBox)w.FindName("WikiList");
+        search.Text = "terra"; Pump(100); Ok("wiki search puts names that start with it first", ((WikiRow)list.Items[0]).Name.StartsWith("Terra")); Pump(300); Shot(w, dir + "/k9.png");
+        Press(w, "Back"); Ok("wiki: back returns to the last item", text("GuideSays").StartsWith("Golden Crate") || text("GuideSays").Contains("Golden Crate")); search.Text = "";
+
+        go("BossesTab"); Pump(600); Shot(w, dir + "/b1.png"); var scroll = (System.Windows.Controls.ScrollViewer)w.FindName("BossScroll"); scroll.ScrollToVerticalOffset(560); Pump(200); Shot(w, dir + "/b2.png");
+        for (int i = 1; i < hub.Guide.Bosses.Count; i++) { hub.OpenBoss(hub.Guide.Bosses[i]); Pump(650); Shot(w, dir + "/boss" + i.ToString("00") + ".png"); }
+
+        go("FishingTab");
+    }
+
+    // The slower checks of the same tabs, in a run of their own.
+    static void Closer(System.Windows.Window w, MainWindow m, string dir)
+    {
+        Action<string> go = n => { ((System.Windows.Controls.RadioButton)w.FindName(n)).IsChecked = true; Pump(700); }; Hub hub = Hidden<Hub>(m, "hub"); for (int i = 0; i < 100 && hub.Text == null; i++) Pump(50); go("BossesTab");
+        foreach (string name in new[] { "Eye of Cthulhu", "Moon Lord" })
+        {
+            hub.OpenBoss(hub.Guide.Bosses.First(b => b.Name == name)); Pump(700); var head = Seek<System.Windows.Controls.TextBlock>((System.Windows.DependencyObject)w.FindName("BossBody")).First(t => t.Text == "What it drops"); var view = (System.Windows.Controls.ScrollViewer)w.FindName("BossScroll");
+            view.ScrollToVerticalOffset(view.VerticalOffset + head.TranslatePoint(new System.Windows.Point(), view).Y - 8); Pump(300); Shot(w, dir + "/d_" + name.Split(' ')[0] + ".png");
+        }
+        // What a boss drops must all be on its page: straight from the boss, or in the box for its bag.
+        var missing = new List<string>();
+        foreach (Boss b in hub.Guide.Bosses)
+        {
+            hub.OpenBoss(b); w.UpdateLayout(); var shown = new HashSet<string>(Seek<System.Windows.Controls.Button>((System.Windows.DependencyObject)w.FindName("BossBody")).Select(x => System.Windows.Automation.AutomationProperties.GetName(x).Split(',')[0]));
+            foreach (Item i in b.Npcs.SelectMany(n => hub.Wiki.Drops(n)).SelectMany(d => d.Item.Is("bag") ? hub.Wiki.Contents(d.Item).Select(c => c.Item) : new[] { d.Item }).Where(i => i.Id < 71 || i.Id > 74).Distinct()) if (!shown.Contains(i.Name.Split(',')[0])) missing.Add(b.Name + ": " + i.Name);
+        }
+        Ok("every boss page shows everything the boss and its bag can give " + string.Join(", ", missing.Take(8)), missing.Count == 0);
+
+        // The biggest trees, fully open: nothing may overlap.
+        go("WikiTab");
+        foreach (string name in new[] { "Zenith", "Terraspark Boots", "Ankh Shield", "Drill Containment Unit", "Shellphone" })
+        {
+            hub.OpenItem(hub.Wiki.Find(name)); Pump(500); CraftTree tree = Seek<CraftTree>((System.Windows.DependencyObject)w.FindName("WikiBody")).First(); int few = tree.Count; tree.OpenAll(); w.UpdateLayout(); Ok("tree: " + name + " opens from " + few + " to " + tree.Count + " items without overlap", tree.Tidy && tree.Count >= few);
+            if (name == "Zenith" || name == "Terraspark Boots") { tree.BringIntoView(); Pump(400); Shot(w, dir + "/all_" + name.Split(' ')[0] + ".png"); }
+        }
+
+        // The price is shown in coins, in the game's order.
+        foreach (string name in new[] { "Static Hook", "Zenith", "Wood", "Hermes Boots", "Night's Edge", "Copper Shortsword", hub.Wiki.Sorted.OrderByDescending(x => Wiki.Coins(x.Value / 5).Length).First().Name })
+        {
+            Item it = hub.Wiki.Find(name); hub.OpenItem(it); Pump(400); var price = Seek<System.Windows.Controls.StackPanel>((System.Windows.DependencyObject)w.FindName("WikiBody")).FirstOrDefault(x => System.Windows.Automation.AutomationProperties.GetName(x).StartsWith("Sells for"));
+            string coins = price == null ? "" : string.Join(" ", Seek<System.Windows.Controls.TextBlock>(price).Skip(1).Select(x => x.Text)), want = it.Value < 5 ? "" : string.Join(" ", System.Text.RegularExpressions.Regex.Matches(Wiki.Coins(it.Value / 5), "\\d+").Cast<System.Text.RegularExpressions.Match>().Select(x => x.Value));
+            Ok("price of " + name + ": " + (it.Value < 5 ? "none" : Wiki.Coins(it.Value / 5)), coins == want && (price == null || Seek<System.Windows.Controls.Image>(price).Count() == want.Split(' ').Length)); Shot(w, dir + "/p_" + name.Split(' ')[0] + ".png"); Shot(w, dir + "/p_last.png");
+        }
+
+        // Opening and closing branches, also halfway through the last one.
+        hub.OpenItem(hub.Wiki.Find("Zenith")); Pump(500); CraftTree zenith = Seek<CraftTree>((System.Windows.DependencyObject)w.FindName("WikiBody")).First(); int start = zenith.Count;
+        Func<string, System.Windows.Controls.Button> knob = n => Seek<System.Windows.Controls.Button>(zenith).First(x => System.Windows.Automation.AutomationProperties.GetName(x).EndsWith(" what " + n + " is made of")); Action<string> click = n => knob(n).RaiseEvent(new System.Windows.RoutedEventArgs(System.Windows.Controls.Primitives.ButtonBase.ClickEvent));
+        click("Terra Blade"); Pump(90); int opened = zenith.Count; click("Terra Blade"); Pump(60); click("Terra Blade"); Pump(90); click("Terra Blade"); Pump(600); int closed = Seek<System.Windows.Controls.Button>(zenith).Count(x => x.Style == w.FindResource("TreeSlot"));
+        Ok("tree: a branch opens (" + start + " to " + opened + "), and closing it halfway leaves nothing behind (" + closed + ")", opened > start && zenith.Count == start && closed == start && zenith.Tidy);
+        click("Terra Blade"); Pump(500); var tb = knob("Terra Blade"); var at = tb.TranslatePoint(new System.Windows.Point(12, 12), zenith); Ok("tree: the branch you opened is still in view", at.X > 0 && at.X < zenith.ActualWidth && at.Y > 0 && at.Y < zenith.ActualHeight); zenith.BringIntoView(); Pump(200); Shot(w, dir + "/t_open.png");
+
+        // The smallest window and a big one.
+        foreach (var size in new[] { new System.Windows.Size(960, 640), new System.Windows.Size(1700, 950) })
+        {
+            w.Width = size.Width; w.Height = size.Height; foreach (string tab in new[] { "HotkeysTab", "WikiTab", "BossesTab" }) { go(tab); Shot(w, dir + "/s" + size.Width + tab + ".png"); }
+        }
+        w.Width = 1080; w.Height = 760; Pump(200);
+
+        // How long each scene takes to draw one frame.
+        foreach (string host in new[] { "HallowHost", "HouseHost", "BossHost" })
+        {
+            go(host == "HallowHost" ? "HotkeysTab" : host == "HouseHost" ? "WikiTab" : "BossesTab"); Stage stage = (Stage)((System.Windows.Controls.Border)w.FindName(host)).Child; var dv = new System.Windows.Media.DrawingVisual(); double most = 0; int fewest = 9999; var easel = Hidden2<Easel>(stage);
+            foreach (Boss b in host == "BossHost" ? hub.Guide.Bosses.ToArray() : new Boss[1])
+            {
+                if (b != null) { hub.OpenBoss(b); Pump(450); } var sw = System.Diagnostics.Stopwatch.StartNew();
+                for (int i = 0; i < 40; i++) using (var dc = dv.RenderOpen()) { easel.Dc = dc; easel.Size = 1; easel.Cx = easel.Cy = 0; typeof(Stage).GetMethod("Paint", System.Reflection.BindingFlags.NonPublic | System.Reflection.BindingFlags.Instance).Invoke(stage, new object[] { dc, 900 + i * .37, stage.ActualWidth, stage.ActualHeight }); }
+                fewest = Math.Min(fewest, dv.Drawing == null ? 0 : dv.Drawing.Children.Count);
+                most = Math.Max(most, sw.Elapsed.TotalMilliseconds / 40);
+            }
+            Ok("scene in " + host + " draws in " + most.ToString("0.00") + " ms at most, from at least " + fewest + " pieces", most < 5 && fewest > 25);
+        }
+        go("FishingTab");
+    }
+    static T Hidden2<T>(Stage of) { return (T)typeof(Stage).GetField("easel", System.Reflection.BindingFlags.NonPublic | System.Reflection.BindingFlags.Instance).GetValue(of); }
+    static System.IO.StringWriter Faults()
+    {
+        var faults = new System.IO.StringWriter(); System.Diagnostics.PresentationTraceSources.Refresh(); // broken bindings and colour names in the layout
+        foreach (var src in new[] { System.Diagnostics.PresentationTraceSources.DataBindingSource, System.Diagnostics.PresentationTraceSources.ResourceDictionarySource }) { src.Switch.Level = System.Diagnostics.SourceLevels.Warning; src.Listeners.Add(new System.Diagnostics.TextWriterTraceListener(faults)); }
+        return faults;
+    }
+    static void NoFaults(System.IO.StringWriter faults) // WPF's own list style is noisy about alignment, so that is left out
+    {
+        string wrong = string.Join("\n", faults.ToString().Split('\n').Where(l => l.Contains("Error") && !l.Contains("ContentAlignment")));
+        Ok("no broken bindings in the layout " + wrong, wrong == "");
+    }
+
+    // The other tabs. They don't need the game to be running.
+    static void Tour(string dir, bool closer)
+    {
+        var faults = Faults(); string save = dir + (closer ? "/closer.save" : "/tour.save"); System.IO.File.Delete(save); var m = new MainWindow(new Engine(), save); var w = m.Window;
+        w.WindowStartupLocation = System.Windows.WindowStartupLocation.Manual; w.Left = -4000; w.Top = 0; w.ShowInTaskbar = false; w.ShowActivated = false; w.Show();
+        if (closer) { Closer(w, m, dir); w.Close(); NoFaults(faults); return; }
+        Pages(w, m, dir);
+        System.Reflection.FieldInfo soon = typeof(Pond).GetField("nextJump", System.Reflection.BindingFlags.NonPublic | System.Reflection.BindingFlags.Instance); var jumpers = (System.Collections.ICollection)typeof(Pond).GetField("jumpers", System.Reflection.BindingFlags.NonPublic | System.Reflection.BindingFlags.Instance).GetValue(m.Pond);
+        soon.SetValue(m.Pond, 0.0); Pump(560); Ok("a fish leaps in the pond", jumpers.Count > 0 && m.Pond.Shoal.Length == 16); Shot(w, dir + "/w6.png"); Pump(330); Shot(w, dir + "/w7.png"); soon.SetValue(m.Pond, 1e9); Pump(1900); Ok("and is gone again", jumpers.Count == 0); soon.SetValue(m.Pond, 3.0);
+        var me = System.Diagnostics.Process.GetCurrentProcess(); var now = (System.Windows.Media.Imaging.WriteableBitmap)m.Pond.Source; var before = new int[now.PixelWidth * now.PixelHeight]; var after = new int[before.Length]; now.CopyPixels(before, now.PixelWidth * 4, 0); double c0 = me.TotalProcessorTime.TotalSeconds; Pump(4000); me.Refresh();
+        Console.WriteLine("CPU while animating: " + ((me.TotalProcessorTime.TotalSeconds - c0) / 4 * 100).ToString("0") + "% of one core, memory " + me.PrivateMemorySize64 / 1048576 + " MB");
+        now = (System.Windows.Media.Imaging.WriteableBitmap)m.Pond.Source; now.CopyPixels(after, now.PixelWidth * 4, 0); Ok("the pond is still moving after visiting every tab", !after.SequenceEqual(before));
+        w.Close(); NoFaults(faults);
+    }
+
+    // Draws one item page out of every "of", and every boss page. Several of these run side by side.
+    static void Everything(int part, int of)
+    {
+        var m = new MainWindow(new Engine(), System.IO.Path.Combine(System.IO.Path.GetTempPath(), "TerrariumFisherTest" + part + ".save")); var w = m.Window; Hub hub = Hidden<Hub>(m, "hub");
+        w.WindowStartupLocation = System.Windows.WindowStartupLocation.Manual; w.Left = -4000; w.ShowInTaskbar = false; w.ShowActivated = false; w.Show();
+        for (int i = 0; i < 200 && hub.Text == null; i++) Pump(50);
+        ((System.Windows.Controls.RadioButton)w.FindName("WikiTab")).IsChecked = true; Pump(300);
+        var sw = System.Diagnostics.Stopwatch.StartNew(); var bad = new List<string>(); var times = new List<KeyValuePair<long, string>>(); WikiTab wiki = Hidden<WikiTab>(m, "wiki");
+        for (int i = part; i < hub.Wiki.Sorted.Count; i += of)
+        {
+            Item it = hub.Wiki.Sorted[i]; long t0 = sw.ElapsedMilliseconds; try { wiki.Open(it); w.UpdateLayout(); } catch (Exception x) { bad.Add(it.Name + ": " + x.Message); }
+            times.Add(new KeyValuePair<long, string>(sw.ElapsedMilliseconds - t0, it.Name));
+            CraftTree tree = Seek<CraftTree>((System.Windows.DependencyObject)w.FindName("WikiBody")).FirstOrDefault(); if (tree != null && !tree.Tidy) bad.Add(it.Name + ": its tree overlaps");
+        }
+        times = times.OrderByDescending(x => x.Key).ToList();
+        Ok("part " + part + ": " + times.Count + " item pages draw, " + times[times.Count / 2].Key + " ms typical, slowest " + string.Join(", ", times.Take(3).Select(x => x.Value + " " + x.Key + " ms")) + " " + string.Join("; ", bad.Take(3)), bad.Count == 0);
+        if (part == 0)
+        {
+            BossesTab bosses = Hidden<BossesTab>(m, "bosses"); ((System.Windows.Controls.RadioButton)w.FindName("BossesTab")).IsChecked = true;
+            for (int c = 0; c < 4; c++) { typeof(BossesTab).GetField("role", System.Reflection.BindingFlags.NonPublic | System.Reflection.BindingFlags.Instance).SetValue(bosses, c); foreach (Boss b in hub.Guide.Bosses) { bosses.Open(b); w.UpdateLayout(); } }
+            Ok("every boss page draws for every class", true);
+        }
         w.Close();
-        Ok("choices saved on close", new Stats().Load(save).Item == 2341);
     }
     static void Pump(int ms)
     {
@@ -155,6 +326,9 @@ static class Tests
     }
     [STAThread] static int Main()
     {
+        string[] parts = Environment.GetCommandLineArgs();
+        if (parts.Length > 2 && parts[1] == "tour") { Tour(parts[2], parts.Length > 3); return fails; }
+        if (parts.Length == 4) { Everything(int.Parse(parts[2]), int.Parse(parts[3])); return fails; }
         Sim s = new Sim(); s.Run(120000);
         Check("fishes until bait runs out: 5 catches, 10 clicks, stops", s.F.Catches == 5 && s.Clicks == 10 && s.Stopped && s.Log.Last() == "Out of bait.", s);
         s = new Sim { Bites = false }; s.Run(60000);
@@ -167,7 +341,7 @@ static class Tests
         Check("enemy bites are let go", s.Clicks == 1 && !s.Stopped && s.Log.Count(l => l.Contains("enemy")) == 4, s);
         s = new Sim { Hook = -586 }; s.Set.Enemies = true; s.Run(15000);
         Check("enemies are reeled in when asked, and not called a snapped line", s.Clicks >= 3 && s.Log.Contains("Reeled in an enemy.") && !s.Log.Any(l => l.Contains("snapped")), s);
-        Saved();
+        Saved(); Choices(); Bar(); Loop(); Knowledge();
         s = new Sim(555); s.Run(30000);
         Check("only-this-item: others let go, no bait used, no recast", s.Clicks == 1 && s.S.BaitLeft == 5 && !s.Stopped && s.Log.Count(l => l == "Let go: item100") >= 3, s);
         s.Hook = 555; s.Run(9000);
@@ -186,6 +360,8 @@ static class Tests
         Check("never clicks while blocked", s.Clicks == 0, s);
         s.S.Blocked = null; s.Run(9000);
         Check("resumes once unblocked", s.F.Catches == 1, s);
+        s = new Sim(100); s.Set.Items.Add(200); s.Run(20000); int first = s.F.Catches; s.Hook = 200; s.Run(20000);
+        Check("two wanted items: lands one of each, then stops", first == 1 && s.F.Catches == 2 && s.Stopped && s.S.BaitLeft == 3, s);
         if (Environment.GetCommandLineArgs().Length > 1) Live(Environment.GetCommandLineArgs()[1]);
         return fails;
     }

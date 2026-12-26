@@ -1,18 +1,27 @@
-Terrarium Fisher
-Automatic fishing for Terraria
+Terrarium Fisher 2
+Fishing, hotkeys, a wiki and a boss guide for Terraria
 
 1. Keep this folder somewhere, then open "Terrarium Fisher".
    Windows may say it "protected your PC", because the app isn't signed by a
    registered publisher. If you trust who sent it: More info > Run anyway.
 2. Start Terraria and enter your world. The app connects in about ten seconds.
-3. Choose "Everything", or "One item" and pick what you're after.
-4. In the game: close your inventory, hold your fishing pole, aim at the water.
-5. Press F6 to start. Press F6 again to stop.
 
-Terraria has to stay the active window while it fishes.
+FISHING
+   Choose "Everything", or "Chosen items" and tick what you're after.
+   In the game: close your inventory, hold your fishing pole, aim at the water.
+   Press F6 to start. Press F6 again to stop.
+   Terraria has to stay the active window while it fishes.
+
+HOTKEYS
+   Pick a hotbar slot, give it a key, and choose whether the key switches to
+   the item or uses it once and switches back.
+
+WIKI AND BOSSES
+   These work without the game running.
 
 Needs Windows 10 or 11 and the regular PC version of Terraria, fully updated.
 It was tested with Terraria 1.4.6.2. tModLoader isn't supported.
 
 If Terraria runs as administrator, run this as administrator too.
-Your totals are saved in AutoFisher.save, in this folder.
+Your totals are saved in AutoFisher.save, in this folder. When updating, put
+the new app in your old folder to keep them.

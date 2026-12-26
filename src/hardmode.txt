@@ -1,0 +1,52 @@
+# Who and what only exists in Hardmode. The Wiki tab works out every item's note from this and from how the item is obtained.
+# enemies: only appear in Hardmode, or start it.  after / before: items whose note the data alone gets wrong.
+enemies Alien Hornet; Alien Larva; Alien Queen; Angler Fish; Angry Nimbus; Angry Trapper; Arapaima; Armored Skeleton; Armored Viking; Basilisk; Betsy; Black Recluse
+enemies Blood Eel; Blood Feeder; Blood Jelly; Blood Mummy; Blood Squid; Blue Armored Bones; Blue Cultist Archer; Bone Biter; Bone Lee; Bouncy Slime; Brain Scrambler; Brain Suckler
+enemies Butcher; Chaos Elemental; Clinger; Clown; Corite; Corrupt Mimic; Corrupt Slime; Corruptor; Crawltipede; Creature From The Deep; Creature from the Deep; Crimslime
+enemies Crimson Axe; Crimson Mimic; Crystal Slime; Crystal Thresher; Cursed Hammer; Cyborg; Dark Mummy; Deadly Sphere; Derpling; Desert Spirit; Diabolist; Digger
+enemies Dr. Man Fly; Drakin; Drakomire; Drakomire Rider; Dreadnautilus; Dreamer Ghoul; Duke Fishron; Dune Splicer; Dungeon Spirit; Elf Archer; Elf Copter; Empress of Light
+enemies Enchanted Sword; Etherian Lightning Bug; Everscream; Evolution Beast; Eyezor; Flesh Reaver; Floaty Gross; Flocko; Flow Invader; Flying Dutchman; Flying Snake; Frankenstein
+enemies Fritz; Fungo Fish; Gastropod; Ghost; Ghoul; Giant Bat; Giant Cursed Skull; Giant Flying Fox; Giant Tortoise; Gigazapper; Gingerbread Man; Goblin Warlock
+enemies Golem; Gray Grunt; Green Jellyfish; Hallowed Mimic; Headless Horseman; Heavenly Slime; Hell Armored Bones; Hellhound; Hemogoblin Shark; Herpling; Hoppin' Jack; Ice Elemental
+enemies Ice Golem; Ice Mimic; Ice Queen; Ice Tortoise; Ichor Sticker; Icy Merman; Illuminant Bat; Illuminant Slime; Jungle Creeper; Jungle Mimic; Kobold; Kobold Glider
+enemies Krampus; Lamia; Lava Bat; Light Mummy; Lihzahrd; Lunatic Cultist; Lunatic Devotee; Martian Brain Scrambler; Martian Drone; Martian Engineer; Martian Gigazapper; Martian Gray Grunt
+enemies Martian Officer; Martian Ray Gunner; Martian Saucer; Martian Scutlix Gunner; Martian Tesla Turret; Martian Walker; Medusa; Milkyway Weaver; Mimic; Mister Stabby; Moon Lord's Core; Moss Hornet
+enemies Moth; Mothron; Mourning Wood; Mummy; Nailhead; Nebula Floater; Nebula Pillar; Necromancer; Nutcracker; Ogre; Orca; Paladin
+enemies Parrot; Pigron; Pirate; Pirate Captain; Pirate Corsair; Pirate Crossbower; Pirate Deadeye; Pirate Deckhand; Pixie; Plantera; Poltergeist; Possessed Armor
+enemies Predictor; Present Mimic; Princess; Psycho; Pumpking; Queen Slime; Ragged Caster; Rainbow Slime; Ray Gunner; Reaper; Red Devil; Retinazer
+enemies Rock Golem; Rune Wizard; Rusty Armored Bones; Sand Elemental; Sand Poacher; Sand Shark; Santa Claus; Santa-NK1; Scarecrow; Scutlix; Scutlix Gunner; Selenian
+enemies Skeleton Archer; Skeleton Commando; Skeleton Sniper; Skeletron Prime; Slimeling; Slimer; Snow Balla; Snowman Gangsta; Solar Pillar; Spazmatism; Splinterling; Sroller
+enemies Star Cell; Stardust Pillar; Stargazer; Steampunker; Storm Diver; Swamp Thing; Tactical Skeleton; Tainted Ghoul; Tax Collector; The Destroyer; The Possessed; Toxic Sludge
+enemies Truffle; Twinkle Popper; Unicorn; Vampire; Vile Ghoul; Vortex Pillar; Vortexian; Wall of Flesh; Wandering Eye; Werewolf; Wither Beast; Wizard
+enemies Wolf; World Feeder; Wraith; Wyvern; Yeti; Zombie Elf
+after Heavy Sling; Royal Guard's Harness; Acid Dye; Anti-Portal Block; Badger's Hat; Ball O' Fuse Wire; Blue Acid Dye; Bottomless Honey Bucket; Bottomless Shimmer Bucket; Burning Hades Dye; Cattiva; Chaos Cylinder (Full)
+after Chaos Cylinder (Random); Chaos Cylinder (Simple); Chillet; Code 2; Damage Booster; Defender's Forge; Digtoise; Film Projector; Flairoon; Foxparks
+after Gatligator; Glowing Mushroom Dye; Grim Dye; Guide to Old World Parkour (Inactive); Hades Dye; Hallow Pylon; Heroicis' Coat; Heroicis' Hat; Heroicis' Pants; Heroicis' Wings (Inactive)
+after Jousting Lance; Life Booster; Lihzahrd Altar; Lihzahrd Pressure Plate; Mana Booster; Midnight Rainbow Dye; Mirage Dye; Moon Lord Legs; Moon Lord Torso; Ocram's Razor
+after Orange Zapinator; Otherworldly Music Box (Boss 1); Otherworldly Music Box (Boss 2); Otherworldly Music Box (Corruption); Otherworldly Music Box (Crimson); Otherworldly Music Box (Desert); Otherworldly Music Box (Dungeon); Otherworldly Music Box (Eerie); Otherworldly Music Box (Hallow); Otherworldly Music Box (Ice)
+after Otherworldly Music Box (Invasion); Otherworldly Music Box (Jungle); Otherworldly Music Box (Lunar Boss); Otherworldly Music Box (Mushrooms); Otherworldly Music Box (Night); Otherworldly Music Box (Ocean); Otherworldly Music Box (Overworld Day); Otherworldly Music Box (Plantera); Otherworldly Music Box (Rain); Otherworldly Music Box (Snow)
+after Otherworldly Music Box (Space); Otherworldly Music Box (The Towers); Otherworldly Music Box (Underground Corruption); Otherworldly Music Box (Underground Crimson); Otherworldly Music Box (Underground Hallow); Otherworldly Music Box (Underground); Otherworldly Music Box (Underworld); Otherworldly Music Box (Wall of Flesh); Phase Dye; Portal Gun Station
+after Pulse Bow; Purple Ooze Dye; Red Acid Dye; Reflective Copper Dye; Reflective Dye; Reflective Gold Dye; Reflective Metal Dye; Reflective Obsidian Dye; Reflective Silver Dye; Sergeant United Shield
+after Shadowflame Hades Dye; Strange Plant; Treasure Bag (Lunatic Cultist); Twilight Dye; Universal Pylon; Waffle's Iron
+before A Horrible Night for Alchemy; Acorn Slingshot; Amber Mosquito; American Explosive; Aurora Borealis; Balloon Animal; Balloony Beads; Banner of the Beast; Bifrost; Bioluminescence
+before Blue Kite; Blue Present; Blue Streamer; Blue and Yellow Kite; Bone Block; Bould and Bash; Bronze Golf Trophy; Bundled Party Balloons; Bunny Kite; Bunny License
+before Candy Apple; Candy Cane; Capricorn Hooves; Carrot; Cat Chime; Cat Sword; Catacomb; Chicken Charm; Closed Void Bag; Couch Gag
+before Cow Bell; Crimson Altar; Critter Shampoo; Crow's Beak; Crowno Devours His Lunch; Crustography; Cursed Piper Flute; Dead Man's Chest; Dead Man's Sweater; Demon Altar
+before Detonator; Diabolic Sigil; Discover; Dog Collar; Dog License; Dungeon Door; Encumbering Stone; Etherian Mana; Faecorn; Fairy Choker
+before Fairy Guides; Fancy Golf Club (Driver); Fancy Golf Club (Iron); Fancy Golf Club (Putter); Fancy Golf Club (Wedge); Fangs; Father of Someone; Finding Gold; Fish Costume Finskirt; Fish Costume Mask
+before Fish Costume Shirt; Football; Fore!; Forest Troll; Froggy Neckband; Garden Gnome; Gentleman's Magnificent Beard; Geyser; Glorious Night; Glow Tulip
+before Goat's Tuft; Gold Golf Trophy; Golden Cross Grave Marker; Golden Grave Marker; Golden Gravestone; Golden Headstone; Golden Tombstone; Goldfish Kite; Golf Chest; Golf Club (Driver)
+before Golf Club (Iron); Golf Club (Putter); Golf Club (Wedge); Green Present; Green Streamer; Grim Old Barb; Guide Picasso; Guide to Critter Companionship (Inactive); Guide to Environmental Preservation (Inactive); Guide to Peaceful Coexistence (Inactive)
+before Hanging Skeleton; Happy Little Tree; Heartlands; Huge Dragon Egg; Jungle Rose; Kaguya; Koi Kite; Land; Lightning Carrot; Lizard King
+before Magical Pumpkin Seed; Mana Hair Dye; Mean Goblin's Spikes; Mermaid Adornment; Mermaid Tail; Mollusk Whistle; Molten Legion Flag; Money Hair Dye; Moon Globe; Morning Hunt
+before Mushroom Hat; Mushroom Pants; Mushroom Vest; Necromantic Sign; Not So Lost In Paradise; Nurse Lisa; Obsidian Bathtub; Obsidian Bed; Obsidian Bookcase; Obsidian Candelabra
+before Obsidian Candle; Obsidian Chair; Obsidian Chandelier; Obsidian Clock; Obsidian Door; Obsidian Dresser; Obsidian Lamp; Obsidian Lantern; Obsidian Piano; Obsidian Sofa
+before Obsidian Table; Obsidian Vase; Obsidian Work Bench; Old Companion Locket; Old Miner; Outcast; Pal Metal Chestplate; Pal Metal Leggings; Paper Airplane; Party Present
+before Pigronata; Pillagin' Me Pixels; Pin Wheel; Pink Streamer; Poo; Premium Golf Club (Driver); Premium Golf Club (Iron); Premium Golf Club (Putter); Premium Golf Club (Wedge); Purity
+before Rabbit Perch; Ragged Brotherhood Sigil; Rainbow Glowstick; Rare Enchantment; Red Kite; Red and Yellow Kite; Release Lantern; Remix; Revolver; Rubblemaker (Large)
+before Rubblemaker (Medium); Rusted Company Standard; Seashell Hairpin; Secrets; Shellphone (Home); Shellphone (Ocean); Shellphone (Spawn); Shellphone (Underworld); Silent Fish; Silly Sunflower Bottoms
+before Silly Sunflower Petals; Silly Sunflower Tops; Silver Golf Trophy; Slice of Cake; Snow Globe; Soul Cake; Stardrop; Strange Dead Fellows; Strange Growth; Study of a Ball at Rest
+before Sufficiently Advanced; Sugar Plum; Sunflowers; Swarm Grenade; Team Dye; Team Hair Dye; Terrarian Gothic; The Dirtiest Block; The Duke; The Duplicity of Reflections
+before The Imploder; The Merchant; The Rolling Greens; The Runic Pixie; Thunderbolt; Toolbox; Torch God's Favor; Tree Globe; Turkey Wattle Necklace; Uncumbering Stone
+before Used Gas Trap; Vampire Pendant; Viking Voyage; Waldo; Wall Skeleton; Web Slinger; What Lurks Below; White Paper Airplane; Wildflowers; World Globe
+before Yellow Kite; Yellow Present

@@ -1,0 +1,565 @@
+# The boss guide. {Item} becomes a link to the Wiki tab, and every item name is checked by the tests.
+# Gear lines written under a boss replace the ones from its set.
+# "=" starts a boss, "~" starts a set of recommended gear that one or more bosses use.
+
+= King Slime
+npc 50
+scene forest
+stage Before Hardmode
+optional
+gear start
+where On the surface, at any time of day.
+summon Craft a {Slime Crown} and use it on the surface.
+summon Or wait: he sometimes appears on his own near the far left or right of the world, and at the end of a slime rain.
+item Slime Crown
+tip Lay two or three long rows of wooden platforms so you can drop below him when he jumps.
+tip He shrinks as he loses health, and teleports to you if you hide where he can't reach.
+tip Weapons that pierce also clear the small slimes he sheds.
+after The {Slimy Saddle} makes you bounce high and take no fall damage, which helps for a long time.
+
+= Eye of Cthulhu
+npc 4
+scene night
+stage Before Hardmode
+gear start
+where On the surface, at night only. It leaves at dawn, so start soon after dusk.
+summon Craft a {Suspicious Looking Eye} at a Demon Altar or Crimson Altar and use it at night.
+summon Or wait: it can come by itself at night once you have 200 health, over 10 defense and a few townspeople.
+item Suspicious Looking Eye
+tip Build one long, flat row of platforms well above the ground and keep running along it.
+tip Kill the small servants when they come close; they often drop hearts.
+tip Below about half health it grows a mouth and only charges. Jump over it or drop through the platform as it comes.
+after It drops the ore for {Light's Bane} or {Blood Butcherer}, and the Dryad can move in.
+
+= Eater of Worlds
+npc 13
+scene corruption
+stage Before Hardmode
+note Only in worlds with Corruption.
+gear evil
+where In the Corruption. Leave it and the worm leaves too.
+summon Use {Worm Food} while standing in the Corruption.
+summon Or smash three Shadow Orbs in the chasms with a hammer or bombs.
+item Worm Food
+tip Every segment has its own health, so weapons that hit many things at once are far better than strong single shots.
+tip Fight above ground on platforms, with chasms covered, so you can see it coming.
+tip Breaking the middle splits it into two worms. Working from one end keeps it to one.
+after {Shadow Scale} makes Shadow armor and the {Nightmare Pickaxe}, which can mine Hellstone.
+
+= Brain of Cthulhu
+npc 266 267
+scene crimson
+stage Before Hardmode
+note Only in worlds with Crimson.
+gear evil
+where In the Crimson.
+summon Use a {Bloody Spine} while standing in the Crimson.
+summon Or smash three Crimson Hearts with a hammer or bombs.
+item Bloody Spine
+tip The Brain can't be hurt until every Creeper around it is dead. Weapons that pierce clear them quickly.
+tip After that it teleports and charges. Keep your distance and hit it when it fades in.
+tip In Expert it shows fake copies. The real one is the most solid.
+after {Tissue Sample} makes Crimson armor and the {Deathbringer Pickaxe}, which can mine Hellstone.
+
+= Queen Bee
+npc 222
+scene hive
+stage Before Hardmode
+optional
+gear bee
+where In the Jungle. Away from it she becomes much stronger.
+summon Break the Larva inside a beehive in the Underground Jungle.
+summon Or use an {Abeemination} in the Jungle.
+item Abeemination
+tip Clear the hive before you break the Larva: a wide, open room with two rows of platforms.
+tip When she charges sideways, drop or jump one row. When she hovers and shoots stingers, that's your time to attack.
+tip A {Bezoar} makes you immune to the poison from her stingers.
+after {Bee Wax} makes Bee armor and {Hive-Five}. The Witch Doctor can move in too.
+
+= Skeletron
+npc 35 36
+scene dungeon
+stage Before Hardmode
+gear skeletron
+where At the Dungeon entrance, at night. At dawn he becomes almost impossible to survive.
+summon Talk to the Old Man at the Dungeon entrance at night and choose "Curse".
+tip Prepare a long row of platforms beside the entrance during the day.
+tip Destroy the two hands first. In Expert the head is tougher while they are alive.
+tip When the head spins, run and don't try to trade hits. Attack when it stops.
+after The Dungeon opens. Look for {Muramasa}, {Cobalt Shield} and {Water Bolt} inside.
+
+= Deerclops
+npc 668
+scene snow
+stage Before Hardmode
+optional
+gear skeletron
+where In the Snow biome.
+summon Use a {Deer Thing} in the Snow biome.
+summon Or wait there during a blizzard at night.
+item Deer Thing
+tip Keep moving and jump the ice spikes, which travel along the ground.
+tip Shadow hands reach for you as the fight goes on. Stay in the open so you can dodge them.
+tip Flat ground is better than platforms here, because the spikes are easier to read.
+after One of its drops is the {Eye Bone}, which calls a small walking chest called Chester.
+
+= Wall of Flesh
+npc 113 114
+scene underworld
+stage Before Hardmode
+gear wall
+where In the Underworld, at the very bottom of the world.
+summon Get a {Guide Voodoo Doll} from a Voodoo Demon in the Underworld.
+summon Drop the doll into lava there while your Guide is alive. The Guide dies, and the Wall appears.
+tip First build a flat bridge across a long stretch of the Underworld. The Wall never stops, and speeds up as it loses health.
+tip Run away from it at a steady distance. If it gets too far ahead or behind, its tongue pulls you back.
+tip The eyes take normal damage and the mouth takes more, because it has less defense.
+tip Winning starts Hardmode, and there's no going back. Finish anything you still want to do first.
+after The {Pwnhammer} breaks Demon and Crimson Altars, which puts new ores into your world. The emblems are strong accessories.
+
+= Queen Slime
+npc 657
+scene hallow
+stage Early Hardmode
+optional
+gear mech
+where In the Hallow.
+summon Find a {Gelatin Crystal}, a bright pink crystal growing in the Underground Hallow, and use it on the surface of the Hallow.
+item Gelatin Crystal
+tip Put your platforms far apart. She slams straight down, so step aside rather than back.
+tip At half health she grows wings and shoots from above. Wings or a good jump make this much easier.
+after Her drops include Crystal Assassin armor and the {Gelatinous Pillion}, a mount that glides.
+summoner.combo {Sanguine Staff} or three {Spider Staff} spiders, whipped on with {Firecracker}, in Spider armor.
+summoner.weapons Sanguine Staff; Spider Staff; Ruinous Staff; Firecracker; Cool Whip; Queen Spider Staff; Barnacle Staff
+
+= The Twins
+npc 125 126
+scene mechnight
+stage Mechanical bosses
+gear mech
+where On the surface, at night. They leave at dawn.
+summon Craft a {Mechanical Eye} and use it at night.
+item Mechanical Eye
+tip Kill one completely before turning to the other. Spazmatism, the green one with fire, is usually best first.
+tip Build one or two very long rows of platforms and keep moving one way. Wings help a lot.
+tip At low health each eye turns to metal: Retinazer fires faster and Spazmatism breathes flames up close.
+after {Soul of Sight} is needed for the {Magical Harp}, the {Optic Staff} and the {Pickaxe Axe}.
+
+= The Destroyer
+npc 134 139
+scene mechnight
+stage Mechanical bosses
+gear mech
+where On the surface, at night. It leaves at dawn.
+summon Craft a {Mechanical Worm} and use it at night.
+item Mechanical Worm
+tip It's a huge worm with one shared health bar, so weapons that hit many segments at once finish it quickly.
+tip Stand on platforms high above the ground. Only its head and tail can reach you, and you'll see them coming.
+tip Its Probes drop hearts. Shoot them when you need healing.
+after {Soul of Might} is needed for {Megashark}. Many players do this boss first.
+
+= Skeletron Prime
+npc 127 128 129 130 131
+scene mechnight
+stage Mechanical bosses
+gear mech
+where On the surface, at night. At dawn it becomes deadly.
+summon Craft a {Mechanical Skull} and use it at night.
+item Mechanical Skull
+tip You only need to destroy the head. The arms are optional, but the saw and the vice hurt most.
+tip When the head spins it hits very hard. Fly away and keep shooting.
+tip It's the slowest of the three to beat, so start right at dusk.
+after {Soul of Fright} is needed for {Flamethrower}. With all three beaten you can mine Chlorophyte and Plantera's bulbs begin to grow.
+
+= Plantera
+npc 262
+scene jungle
+stage After the mechanical bosses
+gear plantera
+where In the Underground Jungle. Outside it, or on the surface, she becomes enraged.
+summon Beat all three mechanical bosses. Pink bulbs then start growing in the Underground Jungle.
+summon Break a bulb to call her. They show up on the map and glow, so a {Spelunker Potion} helps.
+tip Clear a very large open room around the bulb before you break it, with platforms every ten blocks or so.
+tip In the first half she shoots. Circle her at a distance.
+tip At half health she opens up and chases you. Keep flying in wide circles and don't get cornered.
+after The {Temple Key} opens the Jungle Temple, and the Dungeon fills with stronger enemies and better loot.
+
+= Golem
+npc 245 246 247
+scene temple
+stage After Plantera
+gear golem
+where Inside the Jungle Temple, at the altar in its deepest room.
+summon Open the temple with the {Temple Key} that Plantera drops.
+summon Put a {Lihzahrd Power Cell} in the Lihzahrd Altar. They're in the temple's chests, and Lihzahrds drop them too.
+item Lihzahrd Power Cell
+tip Remove the traps around the altar room first with a {Wire Cutter}.
+tip Keep some distance and jump when he lands. Destroy the head and the fists, then the body.
+tip After the head breaks off it flies and fires lasers, but only the body has to die.
+after The {Picksaw} can mine the temple's bricks, and {Beetle Husk} upgrades Turtle armor.
+
+= Duke Fishron
+npc 370
+scene ocean
+stage After Golem
+optional
+gear fishron
+where At the Ocean. Away from it he becomes enraged.
+summon Catch a {Truffle Worm} with a {Bug Net} in an underground Glowing Mushroom biome, in Hardmode.
+summon Use it as bait and fish in the Ocean. This app never reels one in for you, so press the button yourself.
+item Truffle Worm
+tip Build a long row of platforms above the water and shore.
+tip He dashes several times in a row, then pauses. Dodge by flying up and over, and attack in the pause.
+tip He can be fought any time in Hardmode, but he's far stronger than anything before Golem.
+after All his weapons are excellent, and the {Fishron Wings} are among the best before Moon Lord.
+
+= Empress of Light
+npc 636
+scene hallownight
+stage After Golem
+optional
+gear fishron
+where In the Hallow, at night. By day every one of her attacks kills in one hit.
+summon After Plantera, look for a glowing butterfly, the {Prismatic Lacewing}, on the surface of the Hallow in the first half of the night.
+summon Kill it to call her. You can also catch it with a {Bug Net} and release it when you're ready.
+item Prismatic Lacewing
+tip Bring your best wings. Her attacks come in fixed patterns, so learning to dodge matters more than damage.
+tip Move in wide circles, and slip between the rays instead of running from them.
+tip Fighting her entirely by day is very hard, but that's the only way to get {Terraprisma}.
+after {Nightglow}, {Eventide}, {Starlight} and {Kaleidoscope} are top weapons for each class.
+
+= Lunatic Cultist
+npc 439
+scene dungeon
+stage After Golem
+gear cultist
+where At the Dungeon entrance.
+summon Beat Golem, then go to the Dungeon entrance and kill the hooded cultists worshipping there.
+tip When he makes copies of himself, hit the real one. Hitting a copy brings a dragon to help him.
+tip There's no time limit, so you can prepare platforms before you attack the cultists.
+tip Beating him starts the Lunar Events at once. Have your gear and potions ready.
+after He drops the {Ancient Manipulator}. Four pillars appear, and their fragments make the best weapons yet.
+
+= Moon Lord
+npc 398 396 397
+scene space
+stage The end
+gear moonlord
+where Anywhere on the surface.
+summon Destroy all four Celestial Pillars after beating the Lunatic Cultist. He comes about a minute later.
+summon After the first time, a {Celestial Sigil} calls him directly.
+item Celestial Sigil
+tip Build a long row of platforms high above the ground.
+tip Destroy the eyes in both hands and the forehead while each one is open. Then the heart is exposed.
+tip The huge beam from his forehead sweeps across. Fly beneath him to the other side when it charges.
+tip Make fragment weapons and armor from the pillars before you face him.
+after {Luminite} makes the best armor and tools. From here you can build {Zenith}.
+
+= Beyond Moon Lord
+icon Zenith
+scene space
+stage The end
+gear end
+where You've beaten every boss on the main path. This is the strongest gear in the game.
+tip {Celestial Sigil} lets you fight Moon Lord as often as you like for {Luminite} and his weapons.
+tip {Zenith} is made from swords you collect through the whole game, so keep the early ones.
+
+~ start
+all.accessories Hermes Boots; Cloud in a Bottle; Band of Regeneration; Shiny Red Balloon; Lucky Horseshoe
+all.buffs Ironskin Potion; Regeneration Potion; Swiftness Potion; Healing Potion; Campfire
+melee.combo {Starfury} drops stars from above, so you can stay out of reach. Keep {Thorn Chakram} or {Trimarang} for when it moves.
+melee.weapons Starfury; Blade of Grass; Thorn Chakram; Amazon; Trimarang; Storm Spear; Enchanted Sword; Flaming Mace
+melee.armor Platinum: Platinum Helmet, Platinum Chainmail, Platinum Greaves | Gold: Gold Helmet, Gold Chainmail, Gold Greaves | Gladiator: Gladiator Helmet, Gladiator Breastplate, Gladiator Leggings
+melee.accessories Feral Claws; White String
+melee.buffs Ale; Sake
+ranged.combo {Minishark} with {Silver Bullet} is steady damage. {Blood Rain Bow} with {Jester's Arrow} is stronger if you've fished in a Blood Moon.
+ranged.weapons Blood Rain Bow; Boomstick; Minishark; Sandgun; Platinum Bow; Gold Bow
+ranged.ammo Jester's Arrow; Frostburn Arrow; Flaming Arrow; Silver Bullet; Tungsten Bullet; Musket Ball
+ranged.armor Fossil: Fossil Helmet, Fossil Plate, Fossil Greaves | Platinum: Platinum Helmet, Platinum Chainmail, Platinum Greaves
+ranged.accessories Harpy Charm; Poison Barb; Snapping Stone
+ranged.buffs Archery Potion; Ammo Reservation Potion
+magic.combo A gem robe with a {Wizard Hat} gives plenty of mana. Add {Diamond Staff} or {Thunder Zapper} and stay mobile.
+magic.weapons Thunder Zapper; Mystic Bloom; Glacier Fang; Diamond Staff; Ruby Staff; Emerald Staff
+magic.armor Jungle: Jungle Hat, Jungle Shirt, Jungle Pants | Gem robe: Wizard Hat, Diamond Robe
+magic.accessories Mana Flower; Mana Regeneration Band; Nature's Gift
+magic.buffs Mana Regeneration Potion; Magic Power Potion; Mana Potion
+summoner.combo Hit with {Snapthorn} so your minions attack faster and hit harder, while {Vampire Frog Staff} or {Flinx Staff} does the rest.
+summoner.weapons Vampire Frog Staff; Flinx Staff; Snapthorn; Leather Whip; Finch Staff
+summoner.armor Flinx coat: Jungle Hat, Flinx Fur Coat, Jungle Pants | Platinum: Platinum Helmet, Platinum Chainmail, Platinum Greaves
+summoner.accessories Feral Claws
+summoner.buffs Summoning Potion
+
+~ evil
+all.accessories Spectre Boots; Shield of Cthulhu; Band of Regeneration; Cloud in a Balloon; Obsidian Horseshoe
+all.buffs Ironskin Potion; Regeneration Potion; Swiftness Potion; Healing Potion; Campfire
+melee.combo {Ball O' Hurt} or {The Rotted Fork} hits many targets at once, which is exactly what these bosses are weak to.
+melee.weapons Ball O' Hurt; The Rotted Fork; Storm Spear; Light's Bane; Blood Butcherer; Starfury; Amazon; Thorn Chakram
+melee.armor Platinum: Platinum Helmet, Platinum Chainmail, Platinum Greaves | Gold: Gold Helmet, Gold Chainmail, Gold Greaves | Gladiator: Gladiator Helmet, Gladiator Breastplate, Gladiator Leggings
+melee.accessories Feral Claws; Magma Stone; White String
+melee.buffs Ale; Sake
+ranged.combo {Jester's Arrow} pierces everything in a line. Fire them from {Demon Bow}, {Tendon Bow} or {Blood Rain Bow}.
+ranged.weapons Blood Rain Bow; Demon Bow; Tendon Bow; Boomstick; Musket; The Undertaker; Minishark; Sandgun
+ranged.ammo Jester's Arrow; Unholy Arrow; Hellfire Arrow; Frostburn Arrow; Silver Bullet; Tungsten Bullet
+ranged.armor Fossil: Fossil Helmet, Fossil Plate, Fossil Greaves
+ranged.accessories Harpy Charm; Poison Barb; Snapping Stone
+ranged.buffs Archery Potion; Ammo Reservation Potion
+magic.combo {Vilethorn} and {Crimson Rod} hit everything they touch. {Demon Scythe} from the Underworld is even better if you can get it.
+magic.weapons Demon Scythe; Vilethorn; Crimson Rod; Thunder Zapper; Mystic Bloom; Diamond Staff
+magic.armor Jungle: Jungle Hat, Jungle Shirt, Jungle Pants | Gem robe: Wizard Hat, Diamond Robe
+magic.accessories Mana Flower; Mana Regeneration Band; Nature's Gift
+magic.buffs Mana Regeneration Potion; Magic Power Potion; Mana Potion
+summoner.combo The whips made from the Eye's ore, {Soulscourge} and {Vasculash}, go well with {Vampire Frog Staff}.
+summoner.weapons Vampire Frog Staff; Flinx Staff; Snapthorn; Soulscourge; Vasculash
+summoner.armor Flinx coat: Jungle Hat, Flinx Fur Coat, Jungle Pants
+summoner.accessories Feral Claws
+summoner.buffs Summoning Potion
+
+~ bee
+all.accessories Lightning Boots; Shield of Cthulhu; Bezoar; Cloud in a Balloon; Obsidian Shield; Charm of Myths
+all.buffs Ironskin Potion; Regeneration Potion; Swiftness Potion; Healing Potion; Campfire; Heart Lantern
+melee.combo {Flamarang} or {Volcano} with full Molten armor. Mining Hellstone first makes this fight much easier.
+melee.weapons Volcano; Flamarang; Starfury; Amazon; Thorn Chakram; Blade of Grass; Red Phaseblade; Stylish Scissors
+melee.armor Molten: Molten Helmet, Molten Breastplate, Molten Greaves | Shadow: Shadow Helmet, Shadow Scalemail, Shadow Greaves | Crimson: Crimson Helmet, Crimson Scalemail, Crimson Greaves
+melee.accessories Feral Claws; Pyroclastic Stone; Magma Stone; Strung Counterweight
+melee.buffs Sharpening Station; Ale; Sake
+ranged.combo {Molten Fury} with {Hellfire Arrow} for steady damage. {Star Cannon} is stronger if you've saved up {Fallen Star}.
+ranged.weapons Star Cannon; Molten Fury; Boomstick; Sandgun; Blood Rain Bow; Minishark
+ranged.ammo Hellfire Arrow; Jester's Arrow; Frostburn Arrow; Meteor Shot; Silver Bullet; Fallen Star
+ranged.armor Fossil: Fossil Helmet, Fossil Plate, Fossil Greaves | Crimson: Crimson Helmet, Crimson Scalemail, Crimson Greaves | Shadow: Shadow Helmet, Shadow Scalemail, Shadow Greaves
+ranged.accessories Harpy Charm; Snapping Stone; Poison Barb; Pyroclastic Stone
+ranged.buffs Archery Potion; Ammo Reservation Potion
+magic.combo Full Meteor armor makes {Space Gun} free to fire. It never runs out, so you can focus on dodging.
+magic.weapons Demon Scythe; Space Gun; Thunder Zapper; Mystic Bloom; Vilethorn; Crimson Rod
+magic.armor Meteor: Meteor Helmet, Meteor Suit, Meteor Leggings | Jungle: Jungle Hat, Jungle Shirt, Jungle Pants
+magic.accessories Mana Flower; Celestial Cuffs; Magnet Flower; Mana Regeneration Band
+magic.buffs Mana Regeneration Potion; Magic Power Potion; Mana Potion
+summoner.combo Obsidian armor speeds up whips and adds summon damage. Pair {Starcrash} or {Snapthorn} with {Imp Staff}.
+summoner.weapons Imp Staff; Vampire Frog Staff; Flinx Staff; Starcrash; Snapthorn; Ballista Rod
+summoner.armor Obsidian: Obsidian Outlaw Hat, Obsidian Longcoat, Obsidian Pants
+summoner.accessories Feral Claws
+summoner.buffs Summoning Potion; War Table
+
+~ skeletron
+all.accessories Lightning Boots; Shield of Cthulhu; Obsidian Shield; Charm of Myths; Worm Scarf; Brain of Confusion
+all.buffs Ironskin Potion; Regeneration Potion; Swiftness Potion; Healing Potion; Campfire; Heart Lantern
+melee.combo {Hive-Five} or {Flamarang} from a distance, in Molten armor, with {Feral Claws} and {Pyroclastic Stone}.
+melee.weapons Hive-Five; Flamarang; Volcano; Bee Keeper; Starfury; Amazon; Thorn Chakram; Red Phaseblade
+melee.armor Molten: Molten Helmet, Molten Breastplate, Molten Greaves
+melee.accessories Feral Claws; Pyroclastic Stone; Magma Stone; Strung Counterweight
+melee.buffs Sharpening Station; Flask of Fire; Ale; Sake
+ranged.combo {The Bee's Knees} turns wooden arrows into bees that seek their target. {Star Cannon} does the most damage.
+ranged.weapons Star Cannon; The Bee's Knees; Molten Fury; Beenade; Boomstick; Sandgun
+ranged.ammo Hellfire Arrow; Wooden Arrow; Jester's Arrow; Meteor Shot; Silver Bullet; Fallen Star
+ranged.armor Fossil: Fossil Helmet, Fossil Plate, Fossil Greaves | Crimson: Crimson Helmet, Crimson Scalemail, Crimson Greaves | Shadow: Shadow Helmet, Shadow Scalemail, Shadow Greaves
+ranged.accessories Harpy Charm; Sweet Barb; Snapping Stone; Pyroclastic Stone
+ranged.buffs Archery Potion; Ammo Reservation Potion
+magic.combo {Bee Gun} finds its own targets, and {Space Gun} is free to fire in Meteor armor. {Demon Scythe} is great against the hands.
+magic.weapons Demon Scythe; Bee Gun; Space Gun; Mystic Bloom; Thunder Zapper; Crimson Rod
+magic.armor Meteor: Meteor Helmet, Meteor Suit, Meteor Leggings | Jungle: Jungle Hat, Jungle Shirt, Jungle Pants
+magic.accessories Mana Flower; Celestial Cuffs; Magnet Flower; Mana Regeneration Band
+magic.buffs Mana Regeneration Potion; Magic Power Potion; Mana Potion
+summoner.combo Bee armor gives more minions, Obsidian armor stronger whips. {Imp Staff} with {Snapthorn} or {Starcrash} works with both.
+summoner.weapons Imp Staff; Hornet Staff; Vampire Frog Staff; Starcrash; Snapthorn; Ballista Rod
+summoner.armor Bee: Bee Headgear, Bee Breastplate, Bee Greaves | Obsidian: Obsidian Outlaw Hat, Obsidian Longcoat, Obsidian Pants
+summoner.accessories Pygmy Necklace; Feral Claws
+summoner.buffs Summoning Potion; War Table; Flask of Fire
+
+~ wall
+all.accessories Lightning Boots; Obsidian Shield; Shield of Cthulhu; Charm of Myths; Bundle of Balloons; Obsidian Skull
+all.buffs Ironskin Potion; Regeneration Potion; Swiftness Potion; Healing Potion; Obsidian Skin Potion
+melee.combo {Night's Edge} is the goal: it's made from four earlier swords. Fight in Molten armor, close to the mouth.
+melee.weapons Night's Edge; Hive-Five; Sunfury; Dark Lance; Cascade; Flamarang; Starfury; Muramasa
+melee.armor Molten: Molten Helmet, Molten Breastplate, Molten Greaves
+melee.accessories Feral Claws; Pyroclastic Stone; Magma Stone; Strung Counterweight
+melee.buffs Sharpening Station; Flask of Poison; Ale; Sake
+ranged.combo {Beenade} is famous here: a stack of them melts the Wall. {Phoenix Blaster} with {Meteor Shot} is the safe option.
+ranged.weapons Beenade; Star Cannon; Phoenix Blaster; Quad-Barrel Shotgun; The Bee's Knees; Molten Fury; Hellwing Bow
+ranged.ammo Meteor Shot; Hellfire Arrow; Jester's Arrow; Wooden Arrow; Silver Bullet; Fallen Star
+ranged.armor Necro: Necro Helmet, Necro Breastplate, Necro Greaves
+ranged.accessories Harpy Charm; Sweet Barb; Snapping Stone; Pyroclastic Stone
+ranged.buffs Archery Potion; Ammo Reservation Potion
+magic.combo {Water Bolt} and {Demon Scythe} pierce the Wall and the small mouths in front of it at the same time.
+magic.weapons Demon Scythe; Water Bolt; Aqua Scepter; Bee Gun; Flamelash; Flower of Fire; Space Gun; Book of Skulls
+magic.armor Jungle: Jungle Hat, Jungle Shirt, Jungle Pants | Meteor: Meteor Helmet, Meteor Suit, Meteor Leggings
+magic.accessories Mana Flower; Celestial Cuffs; Magnet Flower; Restoration Shield
+magic.buffs Mana Regeneration Potion; Magic Power Potion; Mana Potion
+summoner.combo {Spinal Tap} hits hard at long range. Combine it with {Imp Staff} and put a {Bewitching Table} at home for an extra minion.
+summoner.weapons Imp Staff; Hornet Staff; Vampire Frog Staff; Spinal Tap; Starcrash; Snapthorn; Ballista Rod
+summoner.armor Bee: Bee Headgear, Bee Breastplate, Bee Greaves | Obsidian: Obsidian Outlaw Hat, Obsidian Longcoat, Obsidian Pants
+summoner.accessories Pygmy Necklace; Feral Claws; Silver Shield
+summoner.buffs Summoning Potion; Bewitching Table; War Table; Flask of Poison
+
+~ mech
+all.accessories Terraspark Boots; Fairy Wings; Star Veil; Charm of Myths; Ankh Shield; Master Ninja Gear
+all.buffs Ironskin Potion; Regeneration Potion; Swiftness Potion; Endurance Potion; Lifeforce Potion; Greater Healing Potion
+melee.combo {Shadowflame Knife} or {Amarok} from a safe distance. For the Destroyer, a flail such as {Dao of Pow} hits many segments at once.
+melee.weapons Shadowflame Knife; Amarok; Bananarang; Chain Guillotines; Fetid Baghnakhs; Gradient; Dao of Pow; Ice Sickle
+melee.armor Titanium: Titanium Mask, Titanium Breastplate, Titanium Leggings | Adamantite: Adamantite Helmet, Adamantite Breastplate, Adamantite Leggings | Frost: Frost Helmet, Frost Breastplate, Frost Leggings
+melee.accessories Warrior Emblem; Berserker's Glove; Yoyo Bag; Pyroclastic Stone; Moon Charm
+melee.buffs Flask of Ichor; Flask of Cursed Flames; Sharpening Station; Ale
+ranged.combo {Daedalus Stormbow} with {Holy Arrow} is the classic answer to the Destroyer. {Onyx Blaster} with {Crystal Bullet} is good for the others.
+ranged.weapons Daedalus Stormbow; Dart Rifle; Dart Pistol; Uzi; Onyx Blaster; Gatligator; Shadowflame Bow; Clockwork Assault Rifle
+ranged.ammo Holy Arrow; Ichor Arrow; Cursed Arrow; Crystal Bullet; Ichor Bullet; Cursed Bullet; Crystal Dart; Ichor Dart
+ranged.armor Titanium: Titanium Helmet, Titanium Breastplate, Titanium Leggings | Adamantite: Adamantite Mask, Adamantite Breastplate, Adamantite Leggings | Frost: Frost Helmet, Frost Breastplate, Frost Leggings
+ranged.accessories Ranger Emblem; Magic Quiver; Phoenix Quiver; Chaos Cylinder; Seraph Necklace; Catalyst Band
+ranged.buffs Archery Potion; Ammo Reservation Potion; Ammo Box
+magic.combo {Golden Shower} lowers a boss's defense. Open with it, then switch to {Sky Fracture} or {Crystal Storm}. A hotkey makes that quick.
+magic.weapons Sky Fracture; Crystal Storm; Life Drain; Shadowflame Hex Doll; Crystal Serpent; Golden Shower; Spirit Flame; Meteor Staff
+magic.armor Titanium: Titanium Headgear, Titanium Breastplate, Titanium Leggings | Adamantite: Adamantite Headgear, Adamantite Breastplate, Adamantite Leggings | Forbidden: Forbidden Mask, Forbidden Robes, Forbidden Treads
+magic.accessories Sorcerer Emblem; Mana Cloak; Celestial Cuffs; Arcane Flower; Restoration Shield
+magic.buffs Mana Regeneration Potion; Magic Power Potion; Crystal Ball; Greater Mana Potion
+summoner.combo {Blade Staff} ignores defense and hits very often, so {Cool Whip} or {Firecracker} adds a lot. Wear Spider armor.
+summoner.weapons Blade Staff; Sanguine Staff; Spider Staff; Ruinous Staff; Firecracker; Cool Whip; Queen Spider Staff; Barnacle Staff
+summoner.armor Spider: Spider Mask, Spider Breastplate, Spider Greaves | Forbidden: Forbidden Mask, Forbidden Robes, Forbidden Treads
+summoner.accessories Summoner Emblem; Pygmy Necklace; Wicked Claws; Snake Band; Twilight Grasp
+summoner.buffs Summoning Potion; Bewitching Table; War Table; Flask of Ichor
+
+~ plantera
+all.accessories Terraspark Boots; Frozen Wings; Star Veil; Ankh Shield; Charm of Myths; Master Ninja Gear
+all.buffs Ironskin Potion; Regeneration Potion; Swiftness Potion; Endurance Potion; Lifeforce Potion; Greater Healing Potion; Honey Bucket
+melee.combo {True Excalibur} or {True Night's Edge} lets you fight without standing next to her. Turtle armor is the toughest you can wear now.
+melee.weapons True Excalibur; True Night's Edge; Chlorophyte Claymore; Death Sickle; Yelets; Chlorophyte Partisan; Shadowflame Knife
+melee.armor Turtle: Turtle Helmet, Turtle Scale Mail, Turtle Leggings | Hallowed: Hallowed Mask, Hallowed Plate Mail, Hallowed Greaves | Chlorophyte: Chlorophyte Mask, Chlorophyte Plate Mail, Chlorophyte Greaves
+melee.accessories Fire Gauntlet; Mechanical Glove; Avenger Emblem; Warrior Emblem; Magic Yoyo Bag
+melee.buffs Flask of Ichor; Flask of Cursed Flames; Sharpening Station; Ale
+ranged.combo {Megashark} with {Chlorophyte Bullet} never misses, so you can put all your attention on dodging.
+ranged.weapons Chlorophyte Shotbow; Megashark; Phantom Phoenix; Super Star Shooter; Flamethrower; Daedalus Stormbow
+ranged.ammo Chlorophyte Bullet; Ichor Bullet; Crystal Bullet; Holy Arrow; Ichor Arrow; Chlorophyte Arrow
+ranged.armor Chlorophyte: Chlorophyte Helmet, Chlorophyte Plate Mail, Chlorophyte Greaves | Hallowed: Hallowed Helmet, Hallowed Plate Mail, Hallowed Greaves
+ranged.accessories Ranger Emblem; Avenger Emblem; Phoenix Quiver; Chaos Cylinder; Seraph Necklace; Catalyst Band
+ranged.buffs Archery Potion; Ammo Reservation Potion; Ammo Box
+magic.combo {Venom Staff} fires a wide spread and suits this fight well. {Rainbow Rod} is easy to aim while you fly.
+magic.weapons Venom Staff; Unholy Trident; Magical Harp; Tome of Infinite Wisdom; Sky Fracture; Crystal Storm; Rainbow Rod; Golden Shower
+magic.armor Chlorophyte: Chlorophyte Headgear, Chlorophyte Plate Mail, Chlorophyte Greaves | Hallowed: Hallowed Headgear, Hallowed Plate Mail, Hallowed Greaves
+magic.accessories Celestial Emblem; Sorcerer Emblem; Avenger Emblem; Mana Cloak; Celestial Cuffs; Arcane Flower
+magic.buffs Mana Regeneration Potion; Magic Power Potion; Crystal Ball; Greater Mana Potion
+summoner.combo {Durendal} speeds up both your whip and your minions. Use it with {Blade Staff} or {Sanguine Staff}, in a Hallowed Hood.
+summoner.weapons Blade Staff; Sanguine Staff; Optic Staff; Durendal; Firecracker; Cool Whip; Ballista Cane; Queen Spider Staff
+summoner.armor Hallowed: Hallowed Hood, Hallowed Plate Mail, Hallowed Greaves | Spider: Spider Mask, Spider Breastplate, Spider Greaves
+summoner.accessories Summoner Emblem; Avenger Emblem; Pygmy Necklace; Wicked Claws; Snake Band; Heavy Sling
+summoner.buffs Summoning Potion; Bewitching Table; War Table; Flask of Ichor
+
+~ golem
+all.accessories Terraspark Boots; Spectre Wings; Star Veil; Ankh Shield; Charm of Myths; Master Ninja Gear
+all.buffs Ironskin Potion; Regeneration Potion; Swiftness Potion; Endurance Potion; Lifeforce Potion; Greater Healing Potion
+melee.combo {Vampire Knives} heal you while you attack, which makes this fight quite safe. {Terra Blade} does more damage.
+melee.weapons Terra Blade; Vampire Knives; Scourge of the Corruptor; Paladin's Hammer; Seedler; True Excalibur; Keybrand; Chlorophyte Claymore
+melee.armor Turtle: Turtle Helmet, Turtle Scale Mail, Turtle Leggings | Hallowed: Hallowed Mask, Hallowed Plate Mail, Hallowed Greaves
+melee.accessories Fire Gauntlet; Mechanical Glove; Avenger Emblem; Warrior Emblem; Magic Yoyo Bag
+melee.buffs Flask of Venom; Flask of Ichor; Sharpening Station; Ale
+ranged.combo Shroomite armor makes you stronger while you stand still. Use the helmet that matches your ammo, with {Venus Magnum} or {Chlorophyte Shotbow}.
+ranged.weapons Nail Gun; Venus Magnum; Piranha Gun; Sniper Rifle; Chlorophyte Shotbow; Megashark; Tactical Shotgun; Pulse Bow
+ranged.ammo Chlorophyte Bullet; Venom Bullet; Ichor Bullet; Crystal Bullet; Venom Arrow; Holy Arrow; Nail
+ranged.armor For bullets: Shroomite Mask, Shroomite Breastplate, Shroomite Leggings | For arrows: Shroomite Headgear, Shroomite Breastplate, Shroomite Leggings | For rockets: Shroomite Helmet, Shroomite Breastplate, Shroomite Leggings
+ranged.accessories Ranger Emblem; Avenger Emblem; Rifle Scope; Phoenix Quiver; Chaos Cylinder; Seraph Necklace
+ranged.buffs Archery Potion; Ammo Reservation Potion; Ammo Box
+magic.combo Spectre armor with the {Spectre Mask} for damage, or the {Spectre Hood} to heal as you hit. {Leaf Blower} and {Wasp Gun} suit both.
+magic.weapons Leaf Blower; Wasp Gun; Inferno Fork; Shadowbeam Staff; Spectre Staff; Venom Staff; Nettle Burst; Toxic Flask
+magic.armor Damage: Spectre Mask, Spectre Robe, Spectre Pants | Healing: Spectre Hood, Spectre Robe, Spectre Pants
+magic.accessories Celestial Emblem; Sorcerer Emblem; Avenger Emblem; Mana Cloak; Celestial Cuffs; Arcane Flower
+magic.buffs Mana Regeneration Potion; Magic Power Potion; Crystal Ball; Greater Mana Potion
+summoner.combo Tiki armor gives you the most minions. {Desert Tiger Staff} stacks into one strong tiger; mark targets with {Morning Star}.
+summoner.weapons Desert Tiger Staff; Deadly Sphere Staff; Blade Staff; Morning Star; Vulgar Display of Flower; Durendal; Staff of the Frost Hydra; Ballista Cane
+summoner.armor Tiki: Tiki Mask, Tiki Shirt, Tiki Pants | Squire: Squire's Great Helm, Squire's Plating, Squire's Greaves
+summoner.accessories Hercules Beetle; Summoner Emblem; Pygmy Necklace; Avenger Emblem; Wicked Claws; Snake Band
+summoner.buffs Summoning Potion; Bewitching Table; War Table; Flask of Venom
+
+~ fishron
+all.accessories Terraspark Boots; Hoverboard; Star Veil; Ankh Shield; Celestial Shell; Master Ninja Gear
+all.buffs Ironskin Potion; Regeneration Potion; Swiftness Potion; Endurance Potion; Lifeforce Potion; Greater Healing Potion
+melee.combo {Influx Waver} and {The Horseman's Blade} let you hit without flying into him. Beetle armor makes mistakes survivable.
+melee.weapons Influx Waver; The Horseman's Blade; Terra Blade; Vampire Knives; Christmas Tree Sword; North Pole; Sky Dragon's Fury; Flying Dragon
+melee.armor Beetle (damage): Beetle Helmet, Beetle Scale Mail, Beetle Leggings | Beetle (defense): Beetle Helmet, Beetle Shell, Beetle Leggings | Valhalla Knight: Valhalla Knight's Helm, Valhalla Knight's Breastplate, Valhalla Knight's Greaves
+melee.accessories Fire Gauntlet; Destroyer Emblem; Warrior Emblem; Avenger Emblem; Magic Yoyo Bag
+melee.buffs Flask of Venom; Flask of Ichor; Sharpening Station; Ale
+ranged.combo {Xenopopper} or {Chain Gun} with {Chlorophyte Bullet} keeps hitting while you dodge the dashes.
+ranged.weapons Xenopopper; Chain Gun; Snowman Cannon; Aerial Bane; Stake Launcher; Venus Magnum; Sniper Rifle; Elf Melter
+ranged.ammo Chlorophyte Bullet; Venom Bullet; Nano Bullet; Rocket III; Stake; Holy Arrow; Venom Arrow
+ranged.armor For bullets: Shroomite Mask, Shroomite Breastplate, Shroomite Leggings | For arrows: Shroomite Headgear, Shroomite Breastplate, Shroomite Leggings | For rockets: Shroomite Helmet, Shroomite Breastplate, Shroomite Leggings
+ranged.accessories Destroyer Emblem; Ranger Emblem; Sniper Scope; Recon Scope; Phoenix Quiver; Chaos Cylinder
+ranged.buffs Archery Potion; Ammo Reservation Potion; Ammo Box
+magic.combo {Razorpine} up close or {Laser Machinegun} from afar, in Spectre armor. The {Spectre Hood} heals you steadily.
+magic.weapons Razorpine; Laser Machinegun; Charged Blaster Cannon; Blizzard Staff; Bat Scepter; Betsy's Wrath; Leaf Blower; Heat Ray
+magic.armor Damage: Spectre Mask, Spectre Robe, Spectre Pants | Healing: Spectre Hood, Spectre Robe, Spectre Pants
+magic.accessories Destroyer Emblem; Celestial Emblem; Sorcerer Emblem; Mana Cloak; Celestial Cuffs; Arcane Flower
+magic.buffs Mana Regeneration Potion; Magic Power Potion; Crystal Ball; Greater Mana Potion
+summoner.combo {Xeno Staff} hits through everything. Whip with {Dark Harvest} and wear Tiki or Spooky armor.
+summoner.weapons Xeno Staff; Raven Staff; Desert Tiger Staff; Blade Staff; Dark Harvest; Morning Star; Staff of the Frost Hydra; Ballista Staff
+summoner.armor Spooky: Spooky Helmet, Spooky Breastplate, Spooky Leggings | Tiki: Tiki Mask, Tiki Shirt, Tiki Pants | Valhalla Knight: Valhalla Knight's Helm, Valhalla Knight's Breastplate, Valhalla Knight's Greaves
+summoner.accessories Papyrus Scarab; Necromantic Scroll; Hercules Beetle; Summoner Emblem; Pygmy Necklace; Snake Band
+summoner.buffs Summoning Potion; Bewitching Table; War Table; Flask of Venom
+
+~ cultist
+all.accessories Terraspark Boots; Fishron Wings; Empress Wings; Star Veil; Ankh Shield; Celestial Shell; Master Ninja Gear
+all.buffs Ironskin Potion; Regeneration Potion; Swiftness Potion; Endurance Potion; Lifeforce Potion; Greater Healing Potion
+melee.combo {Starlight} and {Flairon} are the prizes from the two optional bosses. {Influx Waver} is nearly as good without them.
+melee.weapons Starlight; Flairon; Influx Waver; The Horseman's Blade; Kraken; Terra Blade; Vampire Knives; Flying Dragon
+melee.armor Beetle (damage): Beetle Helmet, Beetle Scale Mail, Beetle Leggings | Beetle (defense): Beetle Helmet, Beetle Shell, Beetle Leggings | Valhalla Knight: Valhalla Knight's Helm, Valhalla Knight's Breastplate, Valhalla Knight's Greaves
+melee.accessories Fire Gauntlet; Destroyer Emblem; Warrior Emblem; Avenger Emblem; Magic Yoyo Bag
+melee.buffs Flask of Venom; Flask of Ichor; Sharpening Station; Ale
+ranged.combo {Tsunami} with {Holy Arrow}, or {Eventide}, clears him and his copies fast. {Xenopopper} is good if you skipped those bosses.
+ranged.weapons Tsunami; Eventide; Xenopopper; Chain Gun; Snowman Cannon; Aerial Bane; Stake Launcher; Sniper Rifle
+ranged.ammo Holy Arrow; Venom Arrow; Chlorophyte Bullet; Venom Bullet; Nano Bullet; Rocket III; Stake
+ranged.armor For arrows: Shroomite Headgear, Shroomite Breastplate, Shroomite Leggings | For bullets: Shroomite Mask, Shroomite Breastplate, Shroomite Leggings | For rockets: Shroomite Helmet, Shroomite Breastplate, Shroomite Leggings
+ranged.accessories Destroyer Emblem; Ranger Emblem; Sniper Scope; Recon Scope; Phoenix Quiver; Chaos Cylinder
+ranged.buffs Archery Potion; Ammo Reservation Potion; Ammo Box
+magic.combo {Razorblade Typhoon} and {Nightglow} chase their targets, so you can keep your eyes on his attacks.
+magic.weapons Razorblade Typhoon; Nightglow; Bubble Gun; Stellar Tune; Razorpine; Laser Machinegun; Charged Blaster Cannon; Betsy's Wrath
+magic.armor Damage: Spectre Mask, Spectre Robe, Spectre Pants | Healing: Spectre Hood, Spectre Robe, Spectre Pants
+magic.accessories Destroyer Emblem; Celestial Emblem; Sorcerer Emblem; Mana Cloak; Celestial Cuffs; Arcane Flower
+magic.buffs Mana Regeneration Potion; Magic Power Potion; Crystal Ball; Greater Mana Potion
+summoner.combo {Kaleidoscope} is the best whip so far, and {Xeno Staff} or {Tempest Staff} the minions to go with it.
+summoner.weapons Terraprisma; Xeno Staff; Tempest Staff; Desert Tiger Staff; Kaleidoscope; Electric Eel; Dark Harvest; Staff of the Frost Hydra
+summoner.armor Spooky: Spooky Helmet, Spooky Breastplate, Spooky Leggings | Tiki: Tiki Mask, Tiki Shirt, Tiki Pants | Valhalla Knight: Valhalla Knight's Helm, Valhalla Knight's Breastplate, Valhalla Knight's Greaves
+summoner.accessories Papyrus Scarab; Necromantic Scroll; Hercules Beetle; Summoner Emblem; Pygmy Necklace; Ouroboros Ring
+summoner.buffs Summoning Potion; Bewitching Table; War Table; Flask of Venom
+
+~ moonlord
+all.accessories Terraspark Boots; Fishron Wings; Empress Wings; Star Veil; Celestial Shell; Master Ninja Gear; Ankh Shield
+all.buffs Ironskin Potion; Regeneration Potion; Swiftness Potion; Endurance Potion; Lifeforce Potion; Super Healing Potion
+melee.combo {Daybreak} from a distance and {Solar Eruption} for his hands. Both are made from fragments the Solar Pillar drops.
+melee.weapons Daybreak; Solar Eruption; Starlight; Flairon; Influx Waver; Terra Blade; Vampire Knives
+melee.armor Beetle (damage): Beetle Helmet, Beetle Scale Mail, Beetle Leggings | Beetle (defense): Beetle Helmet, Beetle Shell, Beetle Leggings | Valhalla Knight: Valhalla Knight's Helm, Valhalla Knight's Breastplate, Valhalla Knight's Greaves
+melee.accessories Fire Gauntlet; Destroyer Emblem; Warrior Emblem; Avenger Emblem; Magic Yoyo Bag
+melee.buffs Flask of Venom; Flask of Ichor; Sharpening Station; Ale
+ranged.combo {Vortex Beater} with {Chlorophyte Bullet}, or {Phantasm} with {Holy Arrow}. Craft either from Vortex Pillar fragments.
+ranged.weapons Phantasm; Vortex Beater; Tsunami; Eventide; Xenopopper; Chain Gun; Snowman Cannon
+ranged.ammo Chlorophyte Bullet; Venom Bullet; Nano Bullet; Holy Arrow; Venom Arrow; Rocket III
+ranged.armor For bullets: Shroomite Mask, Shroomite Breastplate, Shroomite Leggings | For arrows: Shroomite Headgear, Shroomite Breastplate, Shroomite Leggings
+ranged.accessories Destroyer Emblem; Ranger Emblem; Sniper Scope; Recon Scope; Phoenix Quiver; Chaos Cylinder
+ranged.buffs Archery Potion; Ammo Reservation Potion; Ammo Box
+magic.combo {Nebula Blaze} chases his eyes. Wear the {Spectre Mask}: his bite stops healing from hits, so the hood does little here.
+magic.weapons Nebula Blaze; Nebula Arcanum; Razorblade Typhoon; Nightglow; Stellar Tune; Razorpine; Laser Machinegun; Charged Blaster Cannon
+magic.armor Damage: Spectre Mask, Spectre Robe, Spectre Pants
+magic.accessories Destroyer Emblem; Celestial Emblem; Sorcerer Emblem; Mana Cloak; Celestial Cuffs; Arcane Flower
+magic.buffs Mana Regeneration Potion; Magic Power Potion; Crystal Ball; Super Mana Potion
+summoner.combo {Stardust Dragon Staff} grows into one long dragon. Put every minion slot into it and whip with {Kaleidoscope} or {Constellation}.
+summoner.weapons Stardust Dragon Staff; Stardust Cell Staff; Terraprisma; Xeno Staff; Kaleidoscope; Constellation; Electric Eel; Staff of the Frost Hydra
+summoner.armor Spooky: Spooky Helmet, Spooky Breastplate, Spooky Leggings | Tiki: Tiki Mask, Tiki Shirt, Tiki Pants | Valhalla Knight: Valhalla Knight's Helm, Valhalla Knight's Breastplate, Valhalla Knight's Greaves
+summoner.accessories Papyrus Scarab; Necromantic Scroll; Hercules Beetle; Summoner Emblem; Pygmy Necklace; Ouroboros Ring
+summoner.buffs Summoning Potion; Bewitching Table; War Table; Flask of Venom
+
+~ end
+all.accessories Terraspark Boots; Celestial Starboard; Soaring Insignia; Celestial Shell; Master Ninja Gear; Ankh Shield; Star Veil
+all.buffs Ironskin Potion; Regeneration Potion; Swiftness Potion; Endurance Potion; Lifeforce Potion; Super Healing Potion
+melee.combo {Zenith} with Solar Flare armor. Its swords fly to your cursor and hit everything on the way.
+melee.weapons Zenith; Terrarian; Star Wrath; Meowmere; Daybreak; Solar Eruption; Starlight
+melee.armor Solar Flare: Solar Flare Helmet, Solar Flare Breastplate, Solar Flare Leggings
+melee.accessories Fire Gauntlet; Destroyer Emblem; Warrior Emblem; Avenger Emblem; Magic Yoyo Bag
+melee.buffs Flask of Venom; Flask of Ichor; Sharpening Station; Ale
+ranged.combo {S.D.M.G.} with {Luminite Bullet} in Vortex armor. Use Vortex stealth when you can stop moving.
+ranged.weapons S.D.M.G.; Celebration Mk2; Phantasm; Vortex Beater; Tsunami; Eventide
+ranged.ammo Luminite Bullet; Luminite Arrow; Chlorophyte Bullet; Holy Arrow; Rocket III; Mini Nuke I
+ranged.armor Vortex: Vortex Helmet, Vortex Breastplate, Vortex Leggings
+ranged.accessories Destroyer Emblem; Ranger Emblem; Sniper Scope; Recon Scope; Phoenix Quiver; Chaos Cylinder
+ranged.buffs Archery Potion; Ammo Reservation Potion; Ammo Box
+magic.combo {Last Prism} does the most damage but drinks mana. {Lunar Flare} is easier to use. Nebula armor's boosters help both.
+magic.weapons Last Prism; Lunar Flare; Nebula Blaze; Nebula Arcanum; Razorblade Typhoon; Nightglow; Stellar Tune
+magic.armor Nebula: Nebula Helmet, Nebula Breastplate, Nebula Leggings
+magic.accessories Destroyer Emblem; Celestial Emblem; Sorcerer Emblem; Mana Cloak; Celestial Cuffs; Arcane Flower
+magic.buffs Mana Regeneration Potion; Magic Power Potion; Crystal Ball; Super Mana Potion
+summoner.combo {Stardust Dragon Staff} or {Terraprisma}, whipped on with {Possession} or {Kaleidoscope}, in Stardust armor.
+summoner.weapons Stardust Dragon Staff; Terraprisma; Stardust Cell Staff; Possession; Kaleidoscope; Constellation; Rainbow Crystal Staff; Lunar Portal Staff
+summoner.armor Stardust: Stardust Helmet, Stardust Plate, Stardust Leggings
+summoner.accessories Papyrus Scarab; Necromantic Scroll; Hercules Beetle; Summoner Emblem; Pygmy Necklace; Ouroboros Ring
+summoner.buffs Summoning Potion; Bewitching Table; War Table; Flask of Venom

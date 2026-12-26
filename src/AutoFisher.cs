@@ -1,5 +1,6 @@
 // Terrarium Fisher. Reads the bobber's state from the running game (read-only) and
-// sends ordinary left clicks to reel in and recast. The window is in Window.cs. Built by build.bat.
+// sends ordinary left clicks to reel in and recast. The window is in Window.cs, the hotkeys in
+// Hotkeys.cs and the wiki data in Wiki.cs. Built by build.bat.
 using System;
 using System.Collections.Generic;
 using System.Diagnostics;
@@ -13,9 +14,9 @@ using System.Threading;
 
 [assembly: AssemblyTitle("Terrarium Fisher")]
 [assembly: AssemblyProduct("Terrarium Fisher")]
-[assembly: AssemblyDescription("Automatic fishing for Terraria")]
-[assembly: AssemblyVersion("1.0.0.0")]
-[assembly: AssemblyFileVersion("1.0.0.0")]
+[assembly: AssemblyDescription("Automatic fishing, hotkeys and guides for Terraria")]
+[assembly: AssemblyVersion("2.0.0.0")]
+[assembly: AssemblyFileVersion("2.0.0.0")]
 
 public class Bobber
 {
@@ -159,7 +160,7 @@ public class Fisher
                 int id = (int)b.BiteTimer;
                 log("Caught #" + (++Catches) + ": " + name(id));
                 On(Happening.Caught, id);
-                if (finish(id)) { stopWhenIn = true; log("*** That's the one you wanted! ***"); }
+                if (finish(id)) { stopWhenIn = true; log("*** That's what you wanted! ***"); }
             }
         }
     }
@@ -171,15 +172,17 @@ public class GameInfo
 {
     const BindingFlags All = BindingFlags.Public | BindingFlags.NonPublic | BindingFlags.Instance | BindingFlags.Static | BindingFlags.DeclaredOnly;
     static Assembly game;
+    static readonly object gate = new object();
     public readonly Dictionary<int, string> Items = new Dictionary<int, string>();
 
     public GameInfo(string exe)
     {
-        if (game == null)
-        {
-            AppDomain.CurrentDomain.AssemblyResolve += ResolveEmbedded;
-            game = Assembly.LoadFrom(exe);
-        }
+        lock (gate) // the fishing engine and the wiki may both be first
+            if (game == null)
+            {
+                AppDomain.CurrentDomain.AssemblyResolve += ResolveEmbedded;
+                game = Assembly.LoadFrom(exe);
+            }
         LoadItemNames();
     }
 
@@ -189,6 +192,12 @@ public class GameInfo
         string file = new AssemblyName(e.Name).Name + ".dll";
         string res = game.GetManifestResourceNames().FirstOrDefault(r => r.EndsWith("." + file) || r == file);
         return res == null ? null : Assembly.Load(ReadResource(res));
+    }
+
+    public byte[] Resource(string ending)
+    {
+        string res = game.GetManifestResourceNames().FirstOrDefault(r => r.EndsWith(ending));
+        return res == null ? new byte[0] : ReadResource(res);
     }
 
     static byte[] ReadResource(string res)
@@ -253,8 +262,8 @@ public class GameMemory : IDisposable
 
     readonly IntPtr handle;
     readonly GameInfo info;
-    readonly Dictionary<string, int> offsets = new Dictionary<string, int>();
-    readonly byte[] four = new byte[4];
+    readonly System.Collections.Concurrent.ConcurrentDictionary<string, int> offsets = new System.Collections.Concurrent.ConcurrentDictionary<string, int>();
+    [ThreadStatic] static byte[] four; // the fishing and hotkey threads both read
     // Lengths of Terraria's fixed-size lists. Locate() only accepts a match on all three.
     const int projectiles = 1001, players = 256, npcs = 201;
     uint refStatics, valueStatics;
@@ -288,6 +297,7 @@ public class GameMemory : IDisposable
     uint U32(uint addr)
     {
         IntPtr n;
+        if (four == null) four = new byte[4];
         if (addr < 0x10000 || !ReadProcessMemory(handle, new IntPtr(unchecked((int)addr)), four, new IntPtr(4), out n) || n.ToInt32() != 4)
             throw new IOException("unreadable address");
         return BitConverter.ToUInt32(four, 0);
@@ -419,6 +429,44 @@ public class GameMemory : IDisposable
         return v;
     }
 
+    uint Me()
+    {
+        int me = StaticInt("myPlayer");
+        if (me < 0 || me >= players) throw new IOException("bad player index");
+        return U32(StaticRef("player") + ArrayData + (uint)(4 * me));
+    }
+
+    int Selected(uint player) { return I32(player + ObjectData + (uint)(Off(Y, "selectedItemState") + Off("Terraria.Player+SelectedItemState", "selected"))); }
+
+    public bool InWorld { get { return !StaticBool("gameMenu"); } }
+
+    // The item ids the player carries, slot by slot (0 = empty). The first ten are the hotbar.
+    public int[] ReadInventory()
+    {
+        uint inventory = Ref(Me(), Y, "inventory");
+        int[] ids = new int[58];
+        for (int i = 0; i < ids.Length; i++)
+        {
+            uint item = U32(inventory + ArrayData + (uint)(4 * i));
+            ids[i] = Int(item, I, "stack") > 0 ? Int(item, I, "type") : 0;
+        }
+        return ids;
+    }
+
+    public int SelectedSlot { get { return Selected(Me()); } }
+    public bool UsingItem { get { return Int(Me(), Y, "itemAnimation") > 0; } }
+
+    // False whenever a key press could end up in a text box or menu instead of the hotbar.
+    public bool Playing
+    {
+        get
+        {
+            foreach (string busy in new[] { "gameMenu", "playerInventory", "drawingPlayerChat", "editSign", "editChest", "inFancyUI", "ingameOptionsWindow", "gamePaused" })
+                if (StaticBool(busy)) return false;
+            return !Bool(Me(), Y, "dead");
+        }
+    }
+
     public Snapshot Read()
     {
         Snapshot s = new Snapshot();
@@ -430,7 +478,7 @@ public class GameMemory : IDisposable
         uint player = U32(StaticRef("player") + ArrayData + (uint)(4 * me));
 
         uint inventory = Ref(player, Y, "inventory");
-        int selected = I32(player + ObjectData + (uint)(Off(Y, "selectedItemState") + Off("Terraria.Player+SelectedItemState", "selected")));
+        int selected = Selected(player);
         bool pole = false;
         for (int i = 0; i < 58; i++)
         {
@@ -493,12 +541,26 @@ public class SpriteLoader
         catch (Exception) { return null; } // the app works without pictures
     }
 
-    // Null when the picture is missing or in a format this doesn't know.
     public Sprite Load(int item)
+    {
+        Sprite s = Load("Item_" + item);
+        return s == null ? null : FirstFrame(s);
+    }
+
+    // The first of a picture's animation frames, which are stacked from top to bottom.
+    public Sprite Load(string name, int frames)
+    {
+        Sprite s = Load(name);
+        if (s == null || frames < 2) return s;
+        return new Sprite { W = s.W, H = s.H / frames, Pixels = s.Pixels.Take(s.H / frames * s.W).ToArray() };
+    }
+
+    // Null when the picture is missing or in a format this doesn't know.
+    Sprite Load(string name)
     {
         try
         {
-            byte[] file = File.ReadAllBytes(Path.Combine(folder, "Item_" + item + ".xnb"));
+            byte[] file = File.ReadAllBytes(Path.Combine(folder, name + ".xnb"));
             bool packed = (file[5] & 0x80) != 0;
             byte[] data;
             if (packed)
@@ -523,11 +585,11 @@ public class SpriteLoader
         Packed(d, ref at); Packed(d, ref at); // shared resources, type
         int format = BitConverter.ToInt32(d, at), w = BitConverter.ToInt32(d, at + 4), h = BitConverter.ToInt32(d, at + 8);
         at += 20;
-        if (format != 0 || w < 1 || h < 1 || w > 1024 || h > 1024) return null;
+        if (format != 0 || w < 1 || h < 1 || w > 4096 || h > 8192) return null;
         Sprite s = new Sprite { W = w, H = h, Pixels = new int[w * h] };
         for (int i = 0; i < s.Pixels.Length; i++, at += 4)
             s.Pixels[i] = d[at + 3] << 24 | d[at] << 16 | d[at + 1] << 8 | d[at + 2];
-        return FirstFrame(s);
+        return s;
     }
 
     // Food and drink pictures stack their animation frames in one tall image, split by empty rows.
@@ -554,9 +616,16 @@ public class SpriteLoader
 public class Settings
 {
     public bool Everything = true, Enemies, StopAfter = true;
-    public int Item;
-    public bool Reel(int hooked) { return Everything ? hooked > 0 || Enemies : hooked == Item; }
-    public bool Finish(int caught) { return !Everything && StopAfter && caught == Item; }
+    public HashSet<int> Items = new HashSet<int>();
+
+    // got: what has been landed since fishing started. When stopping after one of each, what's already
+    // landed is let go, because that uses no bait.
+    public bool Reel(int hooked, HashSet<int> got)
+    {
+        if (Everything) return hooked > 0 || Enemies;
+        return Items.Contains(hooked) && !(StopAfter && got.Contains(hooked));
+    }
+    public bool Finish(HashSet<int> got) { return !Everything && StopAfter && Items.Count > 0 && Items.All(got.Contains); }
 }
 
 // Counts for this session and for all time. The latter and the menu choices are kept in a small text file.
@@ -565,6 +634,13 @@ public class Stats
     public readonly Dictionary<int, int> Session = new Dictionary<int, int>(), AllTime = new Dictionary<int, int>();
     public int Caught, LetGo, Lost;
     public double Seconds;
+    public readonly SortedDictionary<string, string> Other = new SortedDictionary<string, string>(); // choices from the other tabs
+
+    public void Reset(bool everything)
+    {
+        Session.Clear(); Caught = LetGo = Lost = 0; Seconds = 0;
+        if (everything) AllTime.Clear();
+    }
 
     public void Add(Happening what, int id)
     {
@@ -584,7 +660,8 @@ public class Stats
 
     public void Save(string path, Settings s)
     {
-        List<string> lines = new List<string> { "everything=" + s.Everything, "enemies=" + s.Enemies, "stopafter=" + s.StopAfter, "item=" + s.Item };
+        List<string> lines = new List<string> { "everything=" + s.Everything, "enemies=" + s.Enemies, "stopafter=" + s.StopAfter, "items=" + string.Join(",", s.Items.OrderBy(i => i)) };
+        lines.AddRange(Other.Select(p => p.Key + "=" + p.Value));
         lines.AddRange(AllTime.OrderBy(p => p.Key).Select(p => "caught." + p.Key + "=" + p.Value));
         File.WriteAllLines(path + ".new", lines);
         if (File.Exists(path)) File.Replace(path + ".new", path, null); else File.Move(path + ".new", path);
@@ -596,13 +673,15 @@ public class Stats
         if (!File.Exists(path)) return s;
         foreach (string line in File.ReadAllLines(path))
         {
-            string[] kv = line.Split('='); bool b; int n, id;
+            string[] kv = line.Split(new[] { '=' }, 2); bool b; int n, id;
             if (kv.Length != 2) continue;
             if (kv[0] == "everything" && bool.TryParse(kv[1], out b)) s.Everything = b;
             else if (kv[0] == "enemies" && bool.TryParse(kv[1], out b)) s.Enemies = b;
             else if (kv[0] == "stopafter" && bool.TryParse(kv[1], out b)) s.StopAfter = b;
-            else if (kv[0] == "item" && int.TryParse(kv[1], out n)) s.Item = n;
+            else if (kv[0] == "item" || kv[0] == "items") // version 1 had a single "item"
+                s.Items.UnionWith(kv[1].Split(',').Select(x => int.TryParse(x, out n) ? n : 0).Where(x => x > 0));
             else if (kv[0].StartsWith("caught.") && int.TryParse(kv[0].Substring(7), out id) && int.TryParse(kv[1], out n)) AllTime[id] = n;
+            else if (kv[0] != "") Other[kv[0]] = kv[1];
         }
         return s;
     }
@@ -638,6 +717,9 @@ public class Engine
     [DllImport("user32.dll")] static extern void mouse_event(uint flags, uint dx, uint dy, uint data, UIntPtr extra);
 
     public volatile Settings Settings = new Settings();
+    public volatile string KnownExe;         // where Terraria was last time, or null
+    public volatile GameMemory Memory;       // the running game once connected, or null
+    public volatile int GameId;
     volatile bool toggle;
     GameInfo info; SpriteLoader sprites; View last; string note;
 
@@ -646,6 +728,30 @@ public class Engine
     public event Action<View> Changed = delegate { };
     public event Action<Happening, int> Happened = delegate { };
     public event Action<List<FishItem>> Items = delegate { };
+    public event Action<int[], int> Carrying = delegate { }; // inventory (null when not in a world) and selected slot
+
+    // The installed game: running, where it was last time, or in one of Steam's folders.
+    public static string FindGame(string known)
+    {
+        try
+        {
+            Process game = Process.GetProcessesByName("Terraria").FirstOrDefault();
+            if (game != null) return game.MainModule.FileName;
+        }
+        catch (Exception) { }
+        if (known != null && File.Exists(known)) return known;
+        try
+        {
+            string steam = Microsoft.Win32.Registry.GetValue(@"HKEY_CURRENT_USER\Software\Valve\Steam", "SteamPath", null) as string;
+            if (steam == null) return null;
+            List<string> folders = new List<string> { steam };
+            string list = Path.Combine(steam, "steamapps", "libraryfolders.vdf");
+            if (File.Exists(list))
+                foreach (Match m in Regex.Matches(File.ReadAllText(list), "\"path\"\\s*\"([^\"]+)\"")) folders.Add(m.Groups[1].Value.Replace(@"\\", @"\"));
+            return folders.Select(f => Path.Combine(f, "steamapps", "common", "Terraria", "Terraria.exe").Replace('/', '\\')).FirstOrDefault(File.Exists);
+        }
+        catch (Exception) { return null; }
+    }
 
     public void Start() { new Thread(Run) { IsBackground = true }.Start(); }
     public void Toggle() { toggle = true; }
@@ -683,6 +789,7 @@ public class Engine
         try
         {
             string exe = game.MainModule.FileName;
+            KnownExe = exe;
             if (info == null) { info = new GameInfo(exe); sprites = new SpriteLoader(exe); }
         }
         catch (System.ComponentModel.Win32Exception) { throw new Exception(GameMemory.NoAccess); }
@@ -699,12 +806,13 @@ public class Engine
             foreach (FishItem i in items) i.Sprite = sprites.Load(i.Id);
             Items(items);
             note = null; toggle = false;
-            Fish(game, memory);
+            GameId = game.Id; Memory = memory;
+            try { Fish(game, memory); } finally { Memory = null; Carrying(null, -1); }
             note = null;
         }
     }
 
-    static bool Focused(int pid) { int p; GetWindowThreadProcessId(GetForegroundWindow(), out p); return p == pid; }
+    public static bool Focused(int pid) { int p; GetWindowThreadProcessId(GetForegroundWindow(), out p); return p == pid; }
 
     static void Click(Point aim)
     {
@@ -730,6 +838,7 @@ public class Engine
         Stopwatch clock = Stopwatch.StartNew();
         Fisher fisher = null; Point aim = new Point(); long lastGood = 0; string lastLog = null;
         Action<string> say = t => { lastLog = t; Log(t); };
+        HashSet<int> got = new HashSet<int>(); long nextLook = 0; string looked = "";
         while (!game.HasExited)
         {
             Thread.Sleep(50);
@@ -737,16 +846,29 @@ public class Engine
             {
                 toggle = false;
                 if (fisher != null) { fisher = null; note = null; Log("Stopped."); }
-                else if (!Settings.Everything && Settings.Item == 0) note = "Pick an item from the list first.";
+                else if (!Settings.Everything && Settings.Items.Count == 0) note = "Choose at least one item from the list first.";
                 else if (!Focused(game.Id)) note = "Switch to Terraria and aim before you press F6.";
                 else
                 {
                     GetCursorPos(out aim);
-                    fisher = new Fisher(info.ItemName, id => Settings.Reel(id), id => Settings.Finish(id), say);
+                    got.Clear();
+                    fisher = new Fisher(info.ItemName, id => Settings.Reel(id, got), id => { got.Add(id); return Settings.Finish(got); }, say);
                     fisher.On += (what, id) => Happened(what, id);
                     lastGood = clock.ElapsedMilliseconds; note = null;
-                    Log(Settings.Everything ? "Fishing for everything." : "Fishing for " + info.ItemName(Settings.Item) + ".");
+                    Log(Settings.Everything ? "Fishing for everything." : "Fishing for " + string.Join(", ", Settings.Items.Select(info.ItemName)) + ".");
                 }
+            }
+
+            if (clock.ElapsedMilliseconds >= nextLook)
+            {
+                nextLook = clock.ElapsedMilliseconds + 300;
+                try
+                {
+                    int[] carried = memory.InWorld ? memory.ReadInventory() : null; int slot = carried == null ? -1 : memory.SelectedSlot;
+                    string now = slot + ":" + (carried == null ? "" : string.Join(",", carried));
+                    if (now != looked) { looked = now; Carrying(carried, slot); }
+                }
+                catch (IOException) { } // the next look will do
             }
 
             Snapshot s;

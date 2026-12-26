@@ -1,18 +1,23 @@
 @echo off
-rem Builds "Terrarium Fisher.exe" and a zip to share, using only what comes with Windows.
+rem Builds the app and a zip to share, using only what comes with Windows.
+rem Everything goes in dist\package. A copy you play with, and its saved totals, is never touched.
 setlocal
 cd /d "%~dp0"
-"%WINDIR%\Microsoft.NET\Framework\v4.0.30319\csc.exe" /nologo /platform:x86 /lib:"%WINDIR%\Microsoft.NET\Framework\v4.0.30319\WPF" /r:PresentationFramework.dll,PresentationCore.dll,WindowsBase.dll,System.Xaml.dll /resource:src\Window.xaml,Window.xaml /optimize /target:winexe /win32icon:src\icon.ico "/out:Terrarium Fisher.exe" src\AutoFisher.cs src\Window.cs
+set "OUT=dist\package\Terrarium Fisher"
+if not exist "%OUT%" mkdir "%OUT%"
+"%WINDIR%\Microsoft.NET\Framework\v4.0.30319\csc.exe" /nologo /platform:x86 /lib:"%WINDIR%\Microsoft.NET\Framework\v4.0.30319\WPF" /r:PresentationFramework.dll,PresentationCore.dll,WindowsBase.dll,System.Xaml.dll /resource:src\Window.xaml,Window.xaml /resource:src\data.txt,data.txt /resource:src\places.txt,places.txt /resource:src\bosses.txt,bosses.txt /resource:src\hardmode.txt,hardmode.txt /optimize /target:winexe /win32icon:src\icon.ico "/out:%OUT%\Terrarium Fisher.exe" src\*.cs
 if errorlevel 1 (
     echo.
-    echo Build failed. If Terrarium Fisher is open, close it first.
+    echo Build failed. If Terrarium Fisher is open from dist\package, close it first.
     if not defined CI pause
     exit /b 1
 )
-if exist "dist\Terrarium Fisher" rmdir /s /q "dist\Terrarium Fisher"
-mkdir "dist\Terrarium Fisher"
-copy /y "Terrarium Fisher.exe" "dist\Terrarium Fisher\" >nul
-copy /y "src\Read me.txt" "dist\Terrarium Fisher\" >nul
-powershell -NoProfile -Command "Compress-Archive -Path 'dist\Terrarium Fisher' -DestinationPath 'dist\Terrarium-Fisher.zip' -Force"
+copy /y "src\Read me.txt" "%OUT%\" >nul
+if exist "%OUT%\AutoFisher.save" (
+    echo dist\package has a personal AutoFisher.save in it, so it can't be zipped to share. Move that file away and build again.
+    if not defined CI pause
+    exit /b 1
+)
+powershell -NoProfile -Command "Compress-Archive -Path '%OUT%' -DestinationPath 'dist\Terrarium-Fisher.zip' -Force"
 if errorlevel 1 exit /b 1
-echo Built "Terrarium Fisher.exe" and dist\Terrarium-Fisher.zip
+echo Built "%OUT%\Terrarium Fisher.exe" and dist\Terrarium-Fisher.zip
