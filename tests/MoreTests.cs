@@ -127,6 +127,25 @@ static partial class Tests
         Ok("18 bosses, each with a scene, steps, tips and gear for every class", g.Bosses.Count == 19 && g.Bosses.All(b => b.Scene != null && b.Tips.Count > 1 && b.Where != null && (b.Npcs.Length == 0 || b.How.Count > 0 && b.After != null)
             && Guide.Classes.All(c => { string k = c.ToLowerInvariant(); return g.Gear(b, k + ".weapons").Count > 4 && g.Armor(b, k + ".armor").Count > 0 && g.Gear(b, k + ".accessories").Count > 0 && g.Text(b, k + ".combo") != ""; })));
 
+        // before or after the Wall of Flesh
+        Func<string, bool?> late = n => w.Hardmode(w.Find(n));
+        var odd = "Night's Edge;Hermes Boots;Molten Pickaxe;Shield of Cthulhu;Bee Keeper;Magic Mirror;Cell Phone;Terraspark Boots;Golden Crate;Iron Bar;Fishing Potion;Water Bucket;Demon Conch;Minishark".Split(';').Where(n => late(n) != false)
+            .Concat("Terra Blade;Zenith;Rod of Discord;Megashark;Ankh Shield;Hallowed Bar;Excalibur;Cobalt Ore;Luminite;Soul of Light;Warrior Emblem;Breaker Blade;Titanium Crate;Mimic Banner;Plantera Mask;Angel Wings;Drill Containment Unit".Split(';').Where(n => late(n) != true)).ToArray();
+        Ok("well-known items are on the right side of Hardmode " + string.Join(", ", odd), odd.Length == 0);
+        var none = w.Sorted.Where(i => w.Hardmode(i) == null).Select(i => i.Name).ToArray(); Ok("every item says whether it's a Hardmode item " + string.Join(", ", none.Take(5)), none.Length == 0);
+        var mixed = w.Sorted.Where(i => w.Hardmode(i) == false && w.Recipes(i).Count > 0 && w.Sources(i).Count == 0 && w.Place(i) == null && w.Recipes(i).All(way => way.Needs.Any(n => n.Others == null && w.Hardmode(n.Item) == true))).Select(i => i.Name).ToArray();
+        Ok("nothing made only from Hardmode items counts as early " + string.Join(", ", mixed.Take(5)), mixed.Length == 0);
+
+        // names, notes and headings on every page's colours
+        var faint = new List<string>();
+        foreach (int page in BossStage.Pages.Concat(new[] { HallowStage.Page, HouseStage.Page }))
+        {
+            var c = Hub.Shades(page); Action<string, System.Windows.Media.Color, System.Windows.Media.Color, double> see = (n, a, b, least) => { double q = Contrast(a, b); if (q < least) faint.Add(page.ToString("X6") + " " + n + " " + q.ToString("0.0")); };
+            foreach (string on in new[] { "Bed", "Inset", "Raised", "Hover" }) { see("Muted on " + on, c["Muted"], c[on], 4.5); see("Text on " + on, System.Windows.Media.Color.FromRgb(0xF2, 0xF4, 0xFF), c[on], 4.5); }
+            foreach (var name in Hub.NameColours) see("name " + name.ToString().Substring(3) + " on Raised", name, c["Raised"], 4.5); see("Gold on Bed", System.Windows.Media.Color.FromRgb(0xFF, 0xD8, 0x4A), c["Bed"], 4.5); see("Line on Inset", c["Line"], c["Inset"], 3);
+        }
+        Ok("all text stands out on every page (" + faint.Count + " don't) " + string.Join("; ", faint.Take(14)), faint.Count == 0);
+
         // nothing may be recommended for a boss if you can only get it by beating that boss or a later one
         var early = new List<string>(); var memo = new Dictionary<int, int>();
         for (int at = 0; at < g.Bosses.Count; at++)
@@ -137,6 +156,9 @@ static partial class Tests
         Ok("every recommended item says how to get it", g.Bosses.SelectMany(b => Guide.Classes.Select(x => x.ToLowerInvariant()).Concat(new[] { "all" }).SelectMany(c => g.Gear(b, c + ".weapons").Concat(g.Gear(b, c + ".accessories")).Concat(g.Gear(b, c + ".buffs")).Concat(g.Armor(b, c + ".armor").SelectMany(a => a.Pieces))))
             .All(i => w.Recipes(i).Count > 0 || w.Sources(i).Count > 0 || w.Place(i) != null));
     }
+
+    static double Contrast(System.Windows.Media.Color a, System.Windows.Media.Color b) { double x = Bright(a), y = Bright(b); return (Math.Max(x, y) + .05) / (Math.Min(x, y) + .05); }
+    static double Bright(System.Windows.Media.Color c) { Func<byte, double> f = v => { double u = v / 255.0; return u <= .03928 ? u / 12.92 : Math.Pow((u + .055) / 1.055, 2.4); }; return .2126 * f(c.R) + .7152 * f(c.G) + .0722 * f(c.B); }
 
     // The earliest boss (by position) that must fall before an item can be had, or -1.
     static int After(Wiki w, Guide g, Item i, HashSet<int> above)

@@ -86,9 +86,10 @@ public class Hub
     // The game's own name colours, the two darkest lightened to stay readable here.
     static readonly Dictionary<int, SolidColorBrush> rarities = new Dictionary<int, uint>
     {
-        { -13, 0xFFB04A }, { -12, 0x8CF0E0 }, { -11, 0xFFAF00 }, { -1, 0xA8A8B4 }, { 0, 0xFFFFFF }, { 1, 0xA9A9FF }, { 2, 0x96FF96 }, { 3, 0xFFC896 }, { 4, 0xFF9696 }, { 5, 0xFF96FF },
-        { 6, 0xD2A0FF }, { 7, 0x96FF0A }, { 8, 0xFFFF0A }, { 9, 0x4FD6FF }, { 10, 0xFF7E9E }, { 11, 0xD08BFF },
+        { -13, 0xFFB04A }, { -12, 0x8CF0E0 }, { -11, 0xFFAF00 }, { -1, 0xB9B9C4 }, { 0, 0xFFFFFF }, { 1, 0xA9A9FF }, { 2, 0x96FF96 }, { 3, 0xFFC896 }, { 4, 0xFF9696 }, { 5, 0xFF96FF },
+        { 6, 0xD2A0FF }, { 7, 0x96FF0A }, { 8, 0xFFFF0A }, { 9, 0x4FD6FF }, { 10, 0xFF94B0 }, { 11, 0xDAA4FF },
     }.ToDictionary(p => p.Key, p => Frozen(p.Value));
+    public static IEnumerable<Color> NameColours { get { return rarities.Values.Select(b => b.Color); } }
     static SolidColorBrush Frozen(uint c) { SolidColorBrush b = new SolidColorBrush(Color.FromRgb((byte)(c >> 16), (byte)(c >> 8), (byte)c)); b.Freeze(); return b; }
     public static Brush Rarity(Item i) { SolidColorBrush b; return rarities.TryGetValue(i.Rare, out b) ? b : rarities[0]; }
 
@@ -160,6 +161,26 @@ public class Hub
     {
         Border b = new Border { CornerRadius = new CornerRadius(4), Padding = new Thickness(14, 11, 14, 11), Child = child };
         b.SetResourceReference(Border.BackgroundProperty, "Inset"); return b;
+    }
+
+    // Gives a page the colours of its scene, and the ground of that scene as its backdrop.
+    public void Dress(string page, string ground, Brush earth, int color)
+    {
+        FrameworkElement p = Get<FrameworkElement>(page); foreach (KeyValuePair<string, Color> c in Shades(color))
+        {
+            SolidColorBrush b = p.Resources[c.Key] as SolidColorBrush;
+            if (b == null || b.IsFrozen) p.Resources[c.Key] = new SolidColorBrush(c.Value);
+            else b.BeginAnimation(SolidColorBrush.ColorProperty, new ColorAnimation(c.Value, TimeSpan.FromSeconds(SystemParameters.ClientAreaAnimation ? .3 : 0)));
+        }
+        Border g = Get<Border>(ground); g.Background = earth; g.BeginAnimation(UIElement.OpacityProperty, Tween(0, 1, .3));
+    }
+
+    // Never so light that a name or note on it gets hard to read; the tests measure this.
+    public static Dictionary<string, Color> Shades(int c)
+    {
+        Func<Color, double, Color> cap = (x, most) => { while (.2126 * Math.Pow(x.R / 255.0, 2.2) + .7152 * Math.Pow(x.G / 255.0, 2.2) + .0722 * Math.Pow(x.B / 255.0, 2.2) > most) x = Color.FromArgb(x.A, (byte)(x.R * .97), (byte)(x.G * .97), (byte)(x.B * .97)); return x; };
+        Func<int, double, byte, Color> mix = (to, f, a) => { Func<int, byte> one = s => (byte)((c >> s & 255) + ((to >> s & 255) - (c >> s & 255)) * f); return Color.FromArgb(a, one(16), one(8), one(0)); };
+        return new Dictionary<string, Color> { { "Bed", cap(mix(0, 0, 255), .034) }, { "Panel", cap(mix(0, .1, 238), .027) }, { "Inset", cap(mix(0, .34, 255), .014) }, { "Raised", cap(mix(0xFFFFFF, .13, 255), .055) }, { "Hover", cap(mix(0xFFFFFF, .06, 255), .044) }, { "Line", mix(0xFFFFFF, .5, 255) }, { "Muted", mix(0xFFFFFF, .74, 255) } };
     }
 
     // ---- motion

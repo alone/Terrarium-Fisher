@@ -11,7 +11,7 @@ using System.Windows.Media.Animation;
 
 public class HotkeysTab
 {
-    readonly Hub hub; readonly Hotkeys keys; readonly HallowScene scene = new HallowScene();
+    readonly Hub hub; readonly Hotkeys keys; readonly HallowStage scene = new HallowStage();
     readonly Hotkey[] slots = new Hotkey[10]; readonly Button[] bar = new Button[10];
     readonly CheckBox on; readonly Button setKey; readonly RadioButton stay, once;
     int slot, inHand = -1; bool filling; View view = new View(); HashSet<int> taken = new HashSet<int>(); string note;
@@ -20,7 +20,7 @@ public class HotkeysTab
     public HotkeysTab(Hub hub, Engine engine)
     {
         this.hub = hub; keys = new Hotkeys(engine);
-        hub.Get<Border>("HallowHost").Child = scene;
+        hub.Get<Border>("HallowHost").Child = scene; scene.Arrived += (earth, color) => hub.Dress("HotkeysPage", "KeysGround", earth, color); hub.Refreshed += delegate { scene.Load(hub.Pictures.Loader); };
         on = hub.Get<CheckBox>("HotkeysOn"); setKey = hub.Get<Button>("SetKey"); stay = hub.Get<RadioButton>("Stay"); once = hub.Get<RadioButton>("Once");
         string s;
         for (int i = 0; i < 10; i++) if (hub.Stats.Other.TryGetValue("hotkey." + i, out s)) slots[i] = Hotkey.Parse(s);

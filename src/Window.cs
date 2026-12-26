@@ -47,6 +47,7 @@ public class MainWindow
     readonly Dictionary<int, Row> rows = new Dictionary<int, Row>();
     readonly Dictionary<string, TextBlock> numbers = new Dictionary<string, TextBlock>();
     List<ItemView> all = new List<ItemView>();
+    static readonly int[] Shoal = { 2290, 2297, 2298, 2299, 2300, 2301, 2302, 2303, 2304, 2305, 2307, 2309, 2311, 2312, 2315, 2321 }; // the fish that leap in the pond
     View view = new View { Phase = Phase.Connecting };
     bool loading = true, saveFailed, keyTaken; DateTime lastTick;
 
@@ -122,6 +123,7 @@ public class MainWindow
         pages = new[] { "FishingPage", "HotkeysPage", "WikiPage", "BossesPage" }.Select(n => Get<FrameworkElement>(n)).ToArray();
         for (int n = 0; n < 4; n++) { int at = n; tabs[n].Checked += delegate { ShowPage(at); }; }
         LabelTabs(); hub.Refreshed += LabelTabs;
+        hub.Refreshed += delegate { Pictures p = hub.Pictures; System.Threading.ThreadPool.QueueUserWorkItem(delegate { Pond.Shoal = Shoal.Select(p.ItemSprite).Where(s => s != null).ToArray(); }); };
         hub.OpenItem = i => { Go(2); wiki.Open(i); };
         hub.OpenBoss = b => { Go(3); bosses.Open(b); };
         Get<Button>("Status").Click += delegate { Go(0); };

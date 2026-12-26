@@ -9,12 +9,12 @@ using System.Windows.Media;
 
 public class BossesTab
 {
-    readonly Hub hub; readonly BossScene scene = new BossScene(); readonly StackPanel body, timeline;
+    readonly Hub hub; readonly BossStage scene = new BossStage(); readonly StackPanel body, timeline;
     readonly List<Button> rows = new List<Button>(); StackPanel gear; Boss current; int role;
 
     public BossesTab(Hub hub)
     {
-        this.hub = hub; hub.Get<Border>("BossHost").Child = scene;
+        this.hub = hub; hub.Get<Border>("BossHost").Child = scene; scene.Arrived += (earth, color) => hub.Dress("BossesPage", "BossGround", earth, color);
         body = hub.Get<StackPanel>("BossBody"); timeline = hub.Get<StackPanel>("Timeline");
         string s; if (hub.Stats.Other.TryGetValue("class", out s)) role = Math.Max(0, Array.IndexOf(Guide.Classes, s));
         Timeline(); hub.Refreshed += delegate { Timeline(); if (current != null) Draw(current, false); };
@@ -62,7 +62,7 @@ public class BossesTab
         {
             bool on = r.Tag == current; Grid g = (Grid)r.Content; ((Border)g.Children[1]).SetResourceReference(Border.BorderBrushProperty, on ? "Gold" : "Raised");
             r.IsDefault = false; r.FontWeight = on ? FontWeights.Bold : FontWeights.Normal; ((TextBlock)((StackPanel)g.Children[2]).Children[0]).FontWeight = r.FontWeight;
-            r.Background = on ? (Brush)hub.Window.FindResource("Raised") : Brushes.Transparent;
+            if (on) r.SetResourceReference(Control.BackgroundProperty, "Raised"); else r.Background = Brushes.Transparent;
             if (on) r.BringIntoView();
         }
     }
@@ -71,7 +71,7 @@ public class BossesTab
     {
         current = b; Mark(); Wiki wiki = hub.Wiki; List<Npc> parts = b.Npcs.Where(n => wiki.Npcs.ContainsKey(n)).Select(n => wiki.Npcs[n]).ToList();
         hub.Get<TextBlock>("BossName").Text = b.Name; hub.Get<TextBlock>("BossStage").Text = b.Stage + (b.Optional ? ", optional" : "") + (b.Note == null ? "" : ". " + b.Note); hub.Get<TextBlock>("BossWhere").Text = b.Where;
-        if (moved || scene.Portrait == null) scene.Show(b.Scene, Portrait(b, parts));
+        if (moved || !scene.Ready) scene.Show(b, hub.Pictures.Loader, b.Icon == null ? null : hub.Pictures.ItemSprite(b.Icon.Id));
         body.Children.Clear();
 
         if (b.How.Count > 0)
@@ -105,12 +105,6 @@ public class BossesTab
         body.Children.Add(nav);
         if (!moved) return;
         hub.Get<ScrollViewer>("BossScroll").ScrollToTop(); Hub.Arrive(body, 0, 10); Hub.Arrive(hub.Get<StackPanel>("BossWords"), -12, 0);
-    }
-
-    Sprite Portrait(Boss b, List<Npc> parts)
-    {
-        foreach (Npc n in parts) { Sprite s = hub.Pictures.NpcSprite(n); if (s != null) return s; }
-        return b.Icon == null ? null : hub.Pictures.ItemSprite(b.Icon.Id);
     }
 
     void Head(string text) { TextBlock h = hub.Heading(text); if (body.Children.Count == 0) h.Margin = new Thickness(0, 2, 0, 10); body.Children.Add(h); }
@@ -195,10 +189,65 @@ public class BossesTab
         body.Children.Add(hub.Card(g));
     }
 
+    static readonly string[] Modes = { "Normal mode", "Expert mode", "Master mode" };
+
+    // Everything, sorted by how you get it. From Expert mode on, most of it comes inside a bag.
     void Drops(Boss b, List<Npc> parts)
     {
-        List<Source> all = parts.SelectMany(p => hub.Wiki.Drops(p.Id)).GroupBy(s => s.Item.Id).Select(g => g.OrderByDescending(s => s.Chance).First()).OrderByDescending(s => s.Chance).ThenBy(s => s.Item.Name).ToList();
-        if (all.Count == 0) return;
-        Head("What it drops"); WrapPanel w = new WrapPanel(); foreach (Source s in all) w.Children.Add(hub.Chip(s.Item, null, Wiki.Percent(s.Chance) + (s.Detail == "" ? "" : ", " + s.Detail))); body.Children.Add(w);
+        List<Source> all = parts.SelectMany(p => hub.Wiki.Drops(p.Id)).ToList(); if (all.Count == 0) return;
+        Func<string, List<Source>> of = mode => all.Where(s => !s.Item.Is("bag") && (mode == null ? !Modes.Any(m => s.Detail.Contains(m)) : s.Detail.Contains(mode)))
+            .GroupBy(s => s.Item.Id).Select(g => g.OrderByDescending(s => s.Chance).First()).OrderByDescending(s => s.Chance).ThenBy(s => s.Item.Name).ToList();
+        List<Source> normal = of(Modes[0]), any = of(null), master = of(Modes[2]), expert = of(Modes[1]); Item bag = all.Select(s => s.Item).FirstOrDefault(i => i.Is("bag"));
+        // In Master mode everything from Expert mode still drops, so only what is new there counts as extra.
+        master = master.Where(s => !expert.Any(x => x.Item == s.Item)).ToList(); HashSet<int> outside = new HashSet<int>(normal.Concat(any).Concat(expert).Select(s => s.Item.Id));
+
+        Head("What it drops");
+        Group("In Normal mode", normal); if (bag != null) Bag(bag, outside, b.Stage == "Hardmode" || hub.Wiki.Hardmode(bag) == true);
+        Group("Beside the bag, in Expert and Master mode", expert);
+        Group("In every mode", any); Group("Extra in Master mode", master);
+    }
+
+    void Group(string title, List<Source> what)
+    {
+        if (what.Count == 0) return;
+        TextBlock t = hub.Words(title, 14, "Muted", true); t.Margin = new Thickness(0, 10, 0, 7); body.Children.Add(t); body.Children.Add(Chips(what));
+    }
+
+    static string Without(string detail) { return string.Join(", ", detail.Split(new[] { ", " }, StringSplitOptions.None).Where(d => d != "" && !Modes.Contains(d)).Select(d => d == "Fought entirely by day" ? "if it's fought by day" : d == "Red hat Skeletron" ? "from the rare red hat version" : d == "First kill" ? "first win only" : d.EndsWith(" world") ? d.Replace("Corruption world", "in Corruption worlds").Replace("Crimson world", "in Crimson worlds") : d)); }
+
+    WrapPanel Chips(IEnumerable<Source> what)
+    {
+        WrapPanel w = new WrapPanel();
+        foreach (Source s in what) { string more = Without(s.Detail); w.Children.Add(hub.Chip(s.Item, null, Wiki.Percent(s.Chance) + (more == "" ? "" : ", " + more))); }
+        return w;
+    }
+
+    void Bag(Item bag, HashSet<int> outside, bool hard)
+    {
+        // small change is left out: the gold says enough
+        List<Source> inside = hub.Wiki.Contents(bag).Where(s => s.Item.Id < 71 || s.Item.Id > 74 || s.Item.Id == 73).OrderByDescending(s => s.Chance).ThenBy(s => s.Item.Name).ToList();
+        List<Source> only = inside.Where(s => !outside.Contains(s.Item.Id) && s.Item.Id != 73).ToList(), rest = inside.Except(only).ToList();
+        DockPanel d = new DockPanel(); StackPanel p = new StackPanel();
+        Button open = hub.Slot(bag, 1, 76); open.VerticalAlignment = VerticalAlignment.Top; open.Margin = new Thickness(0, 2, 16, 0); ((Grid)open.Content).Children.Clear(); ((Grid)open.Content).Children.Add(Big(bag)); d.Children.Add(open); d.Children.Add(p);
+        p.Children.Add(hub.Words("Treasure Bag", 17, null, true)); p.Children.Add(hub.Words("In Expert and Master mode it always drops this bag, one for each player. Right-click it in your inventory to open it.", 13, "Muted"));
+        if (only.Count > 0) { TextBlock t = hub.Words(only.Count == 1 ? "You can only get this from the bag" : "You can only get these from the bag", 14, "Gold", true); t.Margin = new Thickness(0, 12, 0, 7); p.Children.Add(t); p.Children.Add(Chips(only)); }
+        TextBlock also = hub.Words(only.Count > 0 ? "Also inside" : "Inside", 14, "Muted", true); also.Margin = new Thickness(0, 8, 0, 7); p.Children.Add(also); p.Children.Add(Chips(rest));
+        if (hard && hub.Wiki.Outfits.Count > 0)
+        {
+            StackPanel more = new StackPanel(); p.Children.Add(more); Button link = null;
+            link = hub.Link("Show the " + hub.Wiki.Outfits.Count + " rare pieces of the developers' outfits", delegate
+            {
+                more.Children.Remove(link); more.Children.Add(hub.Words("Now and then a Hardmode boss's bag also holds one developer's outfit. It can be any of these.", 13, "Muted"));
+                WrapPanel w = new WrapPanel { Margin = new Thickness(0, 8, 0, 0) }; foreach (Item i in hub.Wiki.Outfits.OrderBy(x => x.Name)) w.Children.Add(hub.Slot(i, 1, 42)); more.Children.Add(w); Hub.Unfold(w, true);
+            });
+            link.Margin = new Thickness(-4, 4, 0, 0); more.Children.Add(link);
+        }
+        Border c = hub.Card(d); c.BorderThickness = new Thickness(2); c.SetResourceReference(Border.BorderBrushProperty, "Line"); c.Margin = new Thickness(0, 12, 0, 6); c.Padding = new Thickness(14, 13, 8, 10); body.Children.Add(c);
+    }
+
+    Image Big(Item i)
+    {
+        ImageSource s = hub.Pictures.Item(i.Id); Image p = Hub.Picture(s, 60, 60); if (s == null) return p;
+        p.StretchDirection = StretchDirection.Both; if (s.Width * 2 <= 66 && s.Height * 2 <= 66) { p.Width = s.Width * 2; p.Height = s.Height * 2; RenderOptions.SetBitmapScalingMode(p, BitmapScalingMode.NearestNeighbor); } return p;
     }
 }

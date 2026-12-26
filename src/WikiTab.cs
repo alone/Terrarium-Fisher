@@ -8,7 +8,6 @@ using System.Windows.Automation;
 using System.Windows.Controls;
 using System.Windows.Input;
 using System.Windows.Media;
-using System.Windows.Shapes;
 
 public class WikiRow
 {
@@ -24,15 +23,15 @@ public class WikiTab
     // Things people ask how to get, for the start page.
     static readonly string[] Projects = { "Night's Edge", "Terra Blade", "Zenith", "Terraspark Boots", "Ankh Shield", "Cell Phone", "Rod of Discord", "Celestial Shell", "Drill Containment Unit", "Wormhole Potion" };
 
-    readonly Hub hub; readonly HouseScene scene = new HouseScene();
+    readonly Hub hub; readonly HouseStage scene = new HouseStage();
     readonly ListBox list; readonly TextBox search; readonly StackPanel body; readonly ScrollViewer scroll;
     readonly List<WikiRow> rows; readonly List<Item> trail = new List<Item>(); readonly Dictionary<string, RadioButton> kinds = new Dictionary<string, RadioButton>();
-    int at = -1, amount = 1; string kind = "All"; bool filling; string carrying = "";
+    HashSet<string> opened = new HashSet<string>(); int at = -1, amount = 1; string kind = "All"; bool filling; string carrying = "";
     Item Current { get { return at < 0 ? null : trail[at]; } } // null is the start page
 
     public WikiTab(Hub hub)
     {
-        this.hub = hub; hub.Get<Border>("HouseHost").Child = scene;
+        this.hub = hub; hub.Get<Border>("HouseHost").Child = scene; scene.Arrived += (earth, color) => hub.Dress("WikiPage", "WikiGround", earth, color);
         list = hub.Get<ListBox>("WikiList"); search = hub.Get<TextBox>("WikiSearch"); body = hub.Get<StackPanel>("WikiBody"); scroll = hub.Get<ScrollViewer>("WikiScroll");
         rows = hub.Wiki.Sorted.Select(i => new WikiRow { Item = i, Hub = hub }).ToList();
         foreach (string k in KindNames)
@@ -66,7 +65,7 @@ public class WikiTab
         {
             if (e.ChangedButton == MouseButton.XButton1) { Step(-1); e.Handled = true; } else if (e.ChangedButton == MouseButton.XButton2) { Step(1); e.Handled = true; }
         };
-        hub.Refreshed += delegate { scene.Guide = hub.Pictures.NpcSprite(hub.Wiki.Npcs[22]); list.Items.Refresh(); if (trail.Count > 0) Draw(false); };
+        hub.Refreshed += delegate { scene.Load(hub.Pictures.Loader); list.Items.Refresh(); if (trail.Count > 0) Draw(false); };
         Filter();
     }
 
@@ -106,10 +105,10 @@ public class WikiTab
     {
         if (at < trail.Count - 1) trail.RemoveRange(at + 1, trail.Count - at - 1);
         if (trail.Count == 0 || trail[at] != i) { trail.Add(i); at = trail.Count - 1; }
-        amount = 1; Draw(true);
+        amount = 1; opened = new HashSet<string>(); Draw(true);
     }
 
-    void Step(int by) { if (at + by < 0 || at + by >= trail.Count) return; at += by; amount = 1; Draw(true); }
+    void Step(int by) { if (at + by < 0 || at + by >= trail.Count) return; at += by; amount = 1; opened = new HashSet<string>(); Draw(true); }
 
     // ---- the page
 
@@ -122,7 +121,7 @@ public class WikiTab
         body.Children.Clear();
         if (Current == null) Home(); else Page(Current);
         if (!moved) return;
-        scroll.ScrollToTop(); Hub.Arrive(body, 0, 10); scene.Hop();
+        scroll.ScrollToTop(); Hub.Arrive(body, 0, 10); scene.Speak();
         Hub.Arrive(hub.Get<Grid>("Speech"), 14, 0);
     }
 
@@ -153,7 +152,8 @@ public class WikiTab
         Border frame = new Border { Width = 104, Height = 104, CornerRadius = new CornerRadius(5), BorderThickness = new Thickness(2), Child = big, VerticalAlignment = VerticalAlignment.Top, Margin = new Thickness(0, 0, 18, 0) };
         frame.SetResourceReference(Border.BackgroundProperty, "Raised"); frame.SetResourceReference(Border.BorderBrushProperty, "Line"); top.Children.Add(frame);
         StackPanel words = new StackPanel(); TextBlock name = hub.Words(i.Name, 25, null, true); name.Foreground = Hub.Rarity(i); words.Children.Add(name);
-        words.Children.Add(hub.Words(i.Kind + (hub.Carried != null && hub.Carried.Contains(i.Id) ? ", you're carrying it" : ""), 14, "Muted"));
+        StackPanel kind = new StackPanel { Orientation = Orientation.Horizontal, Margin = new Thickness(0, 4, 0, 0) }; bool? late = wiki.Hardmode(i); if (late != null) kind.Children.Add(Stage(late.Value));
+        TextBlock what = hub.Words(i.Kind + (hub.Carried != null && hub.Carried.Contains(i.Id) ? ", you're carrying it" : ""), 14, "Muted"); what.VerticalAlignment = VerticalAlignment.Center; kind.Children.Add(what); words.Children.Add(kind);
         string about = hub.Text == null ? "" : hub.Text.Tooltip(i);
         if (about != "") { TextBlock t = hub.Words(about, 14); t.Margin = new Thickness(0, 7, 0, 0); words.Children.Add(t); }
         top.Children.Add(words); body.Children.Add(top);
@@ -200,6 +200,15 @@ public class WikiTab
             : made.Count > 0 ? "With " + i.Name + " you can make " + (made.Count == 1 ? made[0].Makes.Name + "." : made.Count + " different things.")
             : sources.Count > 0 && sources[0].Kind == "drop" ? i.Name + "? " + (sources[0].Who == "Any enemy" ? "Any enemy might drop that." : "Try fighting " + sources[0].Who + ".")
             : sources.Count > 0 && sources[0].Kind == "shop" ? i.Name + "? Talk to the " + sources[0].Who + "." : inside.Count > 0 ? "Open " + i.Name + " to see what you get. The odds are below." : "You can't craft anything with " + i.Name + ".");
+    }
+
+    // When you can first have it.
+    Border Stage(bool late)
+    {
+        TextBlock t = hub.Words(late ? "Hardmode" : "Pre-Hardmode", 13, null, true); t.Foreground = (Brush)hub.Window.FindResource(late ? "LateText" : "EarlyText");
+        Border b = new Border { CornerRadius = new CornerRadius(3), BorderThickness = new Thickness(2), Padding = new Thickness(8, 1, 8, 2), Margin = new Thickness(0, 0, 10, 0), Child = t, Background = (Brush)hub.Window.FindResource(late ? "LateFill" : "EarlyFill"), BorderBrush = (Brush)hub.Window.FindResource(late ? "LateLine" : "EarlyLine"),
+            ToolTip = late ? "You can only get this once Hardmode has begun, by defeating the Wall of Flesh." : "You can get this before defeating the Wall of Flesh." };
+        return b;
     }
 
     string Where(Recipe r) { return r.Station < 0 ? "by hand, no station needed" : hub.Wiki.At(r); }
@@ -265,9 +274,10 @@ public class WikiTab
             case "drop":
                 Boss boss = s.Npc == null ? null : hub.Guide.Bosses.FirstOrDefault(b => b.Npcs.Contains(s.Npc.Id));
                 string where = s.Npc == null ? "" : s.Npc.Where;
-                return Row(s.Npc == null ? null : Hub.Picture(hub.Pictures.Npc(s.Npc), 46, 42), s.Who == "Any enemy" ? "Dropped by any enemy" : "Dropped by " + s.Who, where + (where != "" && s.Detail != "" ? ". " : "") + s.Detail, Wiki.Percent(s.Chance), boss == null ? null : hub.Link("Boss guide", () => hub.OpenBoss(boss)));
+                ImageSource face = s.Npc == null ? null : (s.Npc.Boss ? hub.Pictures.Head(s.Npc.Head) : null) ?? hub.Pictures.Npc(s.Npc); // whole bosses are too big to shrink this far
+                return Row(face == null ? null : Hub.Picture(face, 46, 42), s.Who == "Any enemy" ? "Dropped by any enemy" : "Dropped by " + s.Who, where + (where != "" && s.Detail != "" ? ". " : "") + s.Detail, Wiki.Percent(s.Chance), boss == null ? null : hub.Link("Boss guide", () => hub.OpenBoss(boss)));
             case "shop": return Row(Hub.Picture(hub.Pictures.Npc(s.Npc), 46, 42), "Sold by the " + s.Who, char.ToUpper((s.Detail + " ")[0]) + (s.Detail + " ").Substring(1).Trim(), null, null);
-            case "bag": return Row(Small(s.Item), "Inside " + s.Who, s.Detail, Wiki.Percent(s.Chance), null);
+            case "bag": return Row(Small(s.Item), "Inside " + s.Who, s.Detail, s.Chance < 0 ? null : Wiki.Percent(s.Chance), null);
             default: return Row(Small(s.Item), "Throw " + s.Who + " into Shimmer", "Shimmer is the glowing pool in the Aether, a cave far out on the Jungle's side of the world", null, null);
         }
     }
@@ -292,45 +302,13 @@ public class WikiTab
         TextBlock count = hub.Words(amount.ToString(), 17, null, true); count.MinWidth = 44; count.TextAlignment = TextAlignment.Center; count.VerticalAlignment = VerticalAlignment.Center;
         buttons.Children.Add(less); buttons.Children.Add(count); buttons.Children.Add(more); buttons.Children.Add(ten); holder.Children.Add(buttons);
 
-        StackPanel tree = new StackPanel(); tree.Children.Add(Branch(hub.Wiki.Tree(i, amount), 0)); Border card = hub.Card(tree); card.Padding = new Thickness(8, 8, 8, 6); holder.Children.Add(card);
+        CraftTree tree = new CraftTree(hub, hub.Wiki.Tree(i, amount), opened); holder.Children.Add(tree);
 
         // Only worth listing when it differs from the recipe itself.
         List<Need> raw = hub.Wiki.Raw(i, amount); Recipe main = hub.Wiki.Main(i);
         if (raw.Count == main.Needs.Count && main.Needs.All(n => raw.Any(x => x.Item == n.Item))) return;
         TextBlock h = hub.Words("Everything to gather", 15, null, true); h.Margin = new Thickness(0, 16, 0, 8); holder.Children.Add(h);
         WrapPanel p = new WrapPanel(); foreach (Need n in raw) p.Children.Add(hub.Chip(n.Item, n.Count.ToString(), null, n.Any)); holder.Children.Add(p);
-    }
-
-    // One ingredient and, folded under it, what that's made of.
-    FrameworkElement Branch(Node n, int depth)
-    {
-        StackPanel all = new StackPanel(), row = new StackPanel { Orientation = Orientation.Horizontal }; all.Children.Add(row);
-        if (n.Recipe == null) { row.Margin = new Thickness(26, 0, 0, 0); row.Children.Add(Tidy(hub.Chip(n.Need.Item, n.Need.Count.ToString(), null, n.Need.Any))); return all; }
-
-        StackPanel parts = new StackPanel(); bool open = depth < 2;
-        Border line = new Border { BorderThickness = new Thickness(2, 0, 0, 0), Margin = new Thickness(10, 0, 0, 4), Padding = new Thickness(12, 2, 0, 0), Child = parts, Visibility = Visibility.Collapsed }; line.SetResourceReference(Border.BorderBrushProperty, "Raised");
-        Path arrow = new Path { Data = Geometry.Parse("M1,0 L7,6 L1,12"), StrokeThickness = 2.5, Width = 9, Height = 12, RenderTransformOrigin = new Point(.5, .5), RenderTransform = new RotateTransform(open ? 90 : 0) }; arrow.SetResourceReference(Shape.StrokeProperty, "Gold");
-        Button fold = new Button { Style = (Style)hub.Window.FindResource("Caption"), Width = 22, Height = 30, Margin = new Thickness(0, 0, 4, 4) };
-        fold.Template = Bare(); fold.Content = arrow; AutomationProperties.SetName(fold, "Show or hide what " + n.Need.Item.Name + " is made of");
-        Action fill = delegate { if (parts.Children.Count == 0) foreach (Node x in n.Parts) parts.Children.Add(Branch(x, depth + 1)); };
-        if (open) { fill(); line.Visibility = Visibility.Visible; }
-        fold.Click += delegate
-        {
-            open = !open; fill(); Hub.Unfold(line, open);
-            arrow.RenderTransform.BeginAnimation(RotateTransform.AngleProperty, Hub.Tween(open ? 0 : 90, open ? 90 : 0, .18));
-        };
-        row.Children.Add(fold); row.Children.Add(Tidy(hub.Chip(n.Need.Item, n.Need.Count.ToString(), null, n.Need.Any)));
-        TextBlock at = hub.Words((n.Recipe.Station < 0 ? "by hand" : hub.Wiki.Station(n.Recipe.Station)) + (n.Recipe.Extra == "" ? "" : ", " + n.Recipe.Extra), 13, "Muted"); at.VerticalAlignment = VerticalAlignment.Center; at.Margin = new Thickness(4, 0, 0, 5); row.Children.Add(at);
-        all.Children.Add(line); return all;
-    }
-
-    static Button Tidy(Button b) { b.Margin = new Thickness(0, 0, 6, 5); return b; }
-
-    static ControlTemplate Bare()
-    {
-        FrameworkElementFactory f = new FrameworkElementFactory(typeof(Border)), c = new FrameworkElementFactory(typeof(ContentPresenter)); f.SetValue(Border.BackgroundProperty, Brushes.Transparent);
-        c.SetValue(FrameworkElement.HorizontalAlignmentProperty, HorizontalAlignment.Center); c.SetValue(FrameworkElement.VerticalAlignmentProperty, VerticalAlignment.Center); f.AppendChild(c);
-        return new ControlTemplate(typeof(Button)) { VisualTree = f };
     }
 
     void ArmorSets(Item i)

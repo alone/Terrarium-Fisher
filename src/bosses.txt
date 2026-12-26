@@ -47,7 +47,7 @@ tip Breaking the middle splits it into two worms. Working from one end keeps it 
 after {Shadow Scale} makes Shadow armor and the {Nightmare Pickaxe}, which can mine Hellstone.
 
 = Brain of Cthulhu
-npc 266
+npc 266 267
 scene crimson
 stage Before Hardmode
 note Only in worlds with Crimson.

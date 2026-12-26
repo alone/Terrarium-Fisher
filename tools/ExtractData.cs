@@ -350,12 +350,16 @@ public static class ExtractData
             }
             if (m == null || turn++ % 4 != share - 1) continue;
             {
-                Terraria.Main.hardMode = ItemID.Sets.BossBag[id] || ItemID.Search.GetName(id).EndsWith("Hard");
+                bool boss = ItemID.Sets.BossBag[id];
+                Terraria.Main.hardMode = boss || ItemID.Search.GetName(id).EndsWith("Hard");
                 Terraria.Main.GameMode = 1; // expert, where boss bags exist
                 const int Runs = 1500;
-                Dictionary<int, int> count = new Dictionary<int, int>(), lo = new Dictionary<int, int>(), hi = new Dictionary<int, int>();
+                Dictionary<int, int>[] count = { new Dictionary<int, int>(), new Dictionary<int, int>() }; Dictionary<int, int> lo = new Dictionary<int, int>(), hi = new Dictionary<int, int>();
+                bool was = WorldGen.crimson;
+                for (int world = 0; world < (boss ? 2 : 1); world++) // some bosses leave different ores and seeds in Crimson worlds
                 try
                 {
+                    WorldGen.crimson = world == 1;
                     for (int r = 0; r < Runs; r++)
                     {
                         foreach (WorldItem w in Terraria.Main.item) if (w.active) w.TurnToAir();
@@ -364,14 +368,20 @@ public static class ExtractData
                         foreach (var g in Terraria.Main.item.Where(w => w.active && w.type > 0).Select(w => new { w.type, w.stack }).Concat(player.inventory.Take(58).Where(w => w.type > 0).Select(w => new { w.type, w.stack })).GroupBy(w => w.type))
                         {
                             int stack = g.Sum(w => w.stack); int k = g.Key;
-                            count[k] = (count.ContainsKey(k) ? count[k] : 0) + 1;
+                            count[world][k] = (count[world].ContainsKey(k) ? count[world][k] : 0) + 1;
                             lo[k] = lo.ContainsKey(k) ? Math.Min(lo[k], stack) : stack; hi[k] = hi.ContainsKey(k) ? Math.Max(hi[k], stack) : stack;
                         }
                     }
                 }
                 catch (Exception e) { Console.WriteLine("bag " + id + ": " + (e.InnerException ?? e).Message + (e.InnerException ?? e).StackTrace.Split('\n')[0]); }
-                // Boss bags can also hold a developer's outfit; those are too rare to be worth listing.
-                foreach (int k in count.Keys.OrderByDescending(x => count[x]).Where(x => count[x] > Runs / 200 || !ItemID.Sets.BossBag[id])) Line("bag", id, k, lo[k], hi[k], (count[k] / (double)Runs).ToString("0.####", System.Globalization.CultureInfo.InvariantCulture));
+                WorldGen.crimson = was;
+                Func<int, int, int> of = (world, k) => count[world].ContainsKey(k) ? count[world][k] : 0;
+                foreach (int k in count[0].Keys.Union(count[1].Keys).OrderByDescending(x => of(0, x) + of(1, x)))
+                {
+                    // "Rare" are pieces of the developers' outfits, a pool that all Hardmode bosses share.
+                    int a = of(0, k), b = of(1, k); string when = boss && a + b < Runs / 50 && k != ItemID.PlatinumCoin ? "Rare" : boss && b == 0 ? "Corruption world" : boss && a == 0 ? "Crimson world" : "";
+                    Line("bag", id, k, lo[k], hi[k], ((boss && a > 0 && b > 0 ? (a + b) / 2.0 : a + b) / Runs).ToString("0.####", System.Globalization.CultureInfo.InvariantCulture), when);
+                }
             }
         }
     }

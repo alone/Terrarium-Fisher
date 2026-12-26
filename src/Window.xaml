@@ -14,6 +14,7 @@
 
     <SolidColorBrush x:Key="Bed" Color="#26315F"/>
     <SolidColorBrush x:Key="Inset" Color="#1C254B"/>
+    <SolidColorBrush x:Key="Panel" Color="#EE222C56"/>
     <SolidColorBrush x:Key="Raised" Color="#3A4988"/>
     <SolidColorBrush x:Key="Hover" Color="#2C3869"/>
     <SolidColorBrush x:Key="Line" Color="#7F8DC8"/>
@@ -21,6 +22,8 @@
     <SolidColorBrush x:Key="Muted" Color="#B9C4EA"/>
     <SolidColorBrush x:Key="Gold" Color="#FFD84A"/>
     <SolidColorBrush x:Key="Ink" Color="#1B2347"/>
+    <SolidColorBrush x:Key="EarlyText" Color="#C9F5B4"/><SolidColorBrush x:Key="EarlyFill" Color="#23492F"/><SolidColorBrush x:Key="EarlyLine" Color="#5FAE4B"/>
+    <SolidColorBrush x:Key="LateText" Color="#FFD3DE"/><SolidColorBrush x:Key="LateFill" Color="#5E1F3A"/><SolidColorBrush x:Key="LateLine" Color="#D9577F"/>
 
     <Style x:Key="Focus">
       <Setter Property="Control.Template">
@@ -125,7 +128,7 @@
           <ControlTemplate TargetType="CheckBox">
             <StackPanel Orientation="Horizontal" Background="Transparent">
               <Grid Width="40" Height="22">
-                <Border Background="{DynamicResource Inset}" BorderBrush="#7F8DC8" BorderThickness="2" CornerRadius="3"/>
+                <Border Background="{DynamicResource Inset}" BorderBrush="{DynamicResource Line}" BorderThickness="2" CornerRadius="3"/>
                 <Border x:Name="On" Background="{StaticResource Gold}" CornerRadius="3" Opacity="0"/>
                 <Border x:Name="Thumb" Width="12" Height="12" CornerRadius="1" Background="#F2F4FF" HorizontalAlignment="Left" Margin="5,0,0,0">
                   <Border.RenderTransform><TranslateTransform/></Border.RenderTransform>
@@ -158,7 +161,7 @@
       <Setter Property="Template">
         <Setter.Value>
           <ControlTemplate TargetType="TextBox">
-            <Border x:Name="B" Background="{DynamicResource Inset}" BorderBrush="#7F8DC8" BorderThickness="2" CornerRadius="3" Padding="8,6">
+            <Border x:Name="B" Background="{DynamicResource Inset}" BorderBrush="{DynamicResource Line}" BorderThickness="2" CornerRadius="3" Padding="8,6">
               <ScrollViewer x:Name="PART_ContentHost"/>
             </Border>
             <ControlTemplate.Triggers>
@@ -178,7 +181,7 @@
               <Track.DecreaseRepeatButton><RepeatButton Command="ScrollBar.PageUpCommand" Opacity="0" Focusable="False"/></Track.DecreaseRepeatButton>
               <Track.IncreaseRepeatButton><RepeatButton Command="ScrollBar.PageDownCommand" Opacity="0" Focusable="False"/></Track.IncreaseRepeatButton>
               <Track.Thumb>
-                <Thumb MinHeight="28"><Thumb.Template><ControlTemplate TargetType="Thumb"><Border Background="#6C7BBA" CornerRadius="2" Margin="3,2"/></ControlTemplate></Thumb.Template></Thumb>
+                <Thumb MinHeight="28"><Thumb.Template><ControlTemplate TargetType="Thumb"><Border Background="{DynamicResource Line}" CornerRadius="2" Margin="3,2" Opacity=".8"/></ControlTemplate></Thumb.Template></Thumb>
               </Track.Thumb>
             </Track>
           </ControlTemplate>
@@ -291,6 +294,38 @@
               <Trigger Property="IsMouseOver" Value="True"><Setter TargetName="B" Property="BorderBrush" Value="{StaticResource Gold}"/></Trigger>
               <Trigger Property="IsPressed" Value="True"><Setter TargetName="B" Property="Background" Value="{DynamicResource Hover}"/></Trigger>
             </ControlTemplate.Triggers>
+          </ControlTemplate>
+        </Setter.Value>
+      </Setter>
+    </Style>
+
+    <!-- An item in the crafting tree; its edge shows whether it's made or gathered -->
+    <Style x:Key="TreeSlot" TargetType="Button">
+      <Setter Property="Foreground" Value="{StaticResource Text}"/>
+      <Setter Property="FocusVisualStyle" Value="{StaticResource Focus}"/>
+      <Setter Property="ToolTipService.InitialShowDelay" Value="250"/>
+      <Setter Property="Template">
+        <Setter.Value>
+          <ControlTemplate TargetType="Button">
+            <Border x:Name="B" Background="{DynamicResource Raised}" BorderBrush="{TemplateBinding BorderBrush}" BorderThickness="3" CornerRadius="7"><ContentPresenter/></Border>
+            <ControlTemplate.Triggers>
+              <Trigger Property="IsMouseOver" Value="True"><Setter TargetName="B" Property="BorderBrush" Value="{StaticResource Gold}"/></Trigger>
+              <Trigger Property="IsPressed" Value="True"><Setter TargetName="B" Property="Background" Value="{DynamicResource Hover}"/></Trigger>
+            </ControlTemplate.Triggers>
+          </ControlTemplate>
+        </Setter.Value>
+      </Setter>
+    </Style>
+    <Style x:Key="Fold" TargetType="Button">
+      <Setter Property="Foreground" Value="{StaticResource Ink}"/>
+      <Setter Property="FontSize" Value="16"/>
+      <Setter Property="FontWeight" Value="Bold"/>
+      <Setter Property="FocusVisualStyle" Value="{StaticResource Focus}"/>
+      <Setter Property="Template">
+        <Setter.Value>
+          <ControlTemplate TargetType="Button">
+            <Border x:Name="B" Background="{StaticResource Gold}" BorderBrush="#4A2E24" BorderThickness="2" CornerRadius="12"><ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center" Margin="0,-3,0,0"/></Border>
+            <ControlTemplate.Triggers><Trigger Property="IsMouseOver" Value="True"><Setter TargetName="B" Property="Background" Value="White"/></Trigger></ControlTemplate.Triggers>
           </ControlTemplate>
         </Setter.Value>
       </Setter>
@@ -482,12 +517,8 @@
 
     <!-- ============ Hotkeys ============ -->
     <Grid x:Name="HotkeysPage" Visibility="Collapsed" Background="{DynamicResource Bed}">
-      <Grid.Resources>
-        <SolidColorBrush x:Key="Bed" Color="#2D2359"/><SolidColorBrush x:Key="Inset" Color="#211944"/><SolidColorBrush x:Key="Raised" Color="#4A3A86"/>
-        <SolidColorBrush x:Key="Hover" Color="#382C6B"/><SolidColorBrush x:Key="Line" Color="#A08BD8"/>
-      </Grid.Resources>
       <Grid.RowDefinitions><RowDefinition Height="276"/><RowDefinition/></Grid.RowDefinitions>
-      <Border x:Name="HallowHost"/>
+      <Border x:Name="HallowHost"/><Border x:Name="KeysGround" Grid.Row="1"/>
       <DockPanel Margin="24,56,24,0" VerticalAlignment="Top">
         <CheckBox x:Name="HotkeysOn" DockPanel.Dock="Right" VerticalAlignment="Top" Margin="0,8,0,0" IsChecked="True" Content="Hotkeys on"/>
         <StackPanel Style="{StaticResource Shade}" IsHitTestVisible="False">
@@ -496,47 +527,43 @@
         </StackPanel>
       </DockPanel>
       <StackPanel x:Name="Hotbar" Orientation="Horizontal" HorizontalAlignment="Center" VerticalAlignment="Bottom" Margin="0,0,0,26"/>
-      <Grid Grid.Row="1" Margin="24,18,24,22">
-        <Grid.ColumnDefinitions><ColumnDefinition Width="6*"/><ColumnDefinition Width="32"/><ColumnDefinition Width="5*"/></Grid.ColumnDefinitions>
-        <ScrollViewer VerticalScrollBarVisibility="Auto" Focusable="False">
+      <Grid Grid.Row="1" Margin="16">
+        <Grid.ColumnDefinitions><ColumnDefinition Width="6*"/><ColumnDefinition Width="14"/><ColumnDefinition Width="5*"/></Grid.ColumnDefinitions>
+        <Border Background="{DynamicResource Panel}" CornerRadius="6" Padding="18,14,12,14"><ScrollViewer VerticalScrollBarVisibility="Auto" Focusable="False">
           <StackPanel x:Name="Editor" Margin="0,0,6,0">
             <TextBlock x:Name="SlotName" Style="{StaticResource Heading}" TextTrimming="CharacterEllipsis"/>
             <DockPanel Margin="0,12,0,0">
               <Button x:Name="ClearKey" DockPanel.Dock="Right" Style="{StaticResource Link}" Content="Remove key" VerticalAlignment="Center" Margin="8,0,0,0"/>
               <Button x:Name="SetKey" Padding="20,12" FontSize="16"/>
             </DockPanel>
-            <TextBlock x:Name="KeyNote" Margin="0,8,0,0" TextWrapping="Wrap" Foreground="{StaticResource Muted}"/>
+            <TextBlock x:Name="KeyNote" Margin="0,8,0,0" TextWrapping="Wrap" Foreground="{DynamicResource Muted}"/>
             <RadioButton x:Name="Stay" Style="{StaticResource Option}" GroupName="how" Margin="0,14,0,0">
               <StackPanel>
                 <TextBlock Text="Switch to it" FontWeight="Bold"/>
-                <TextBlock TextWrapping="Wrap" Foreground="{StaticResource Muted}" Text="Puts the item in your hand, like pressing its number. Good for a second weapon."/>
+                <TextBlock TextWrapping="Wrap" Foreground="{DynamicResource Muted}" Text="Puts the item in your hand, like pressing its number. Good for a second weapon."/>
               </StackPanel>
             </RadioButton>
             <RadioButton x:Name="Once" Style="{StaticResource Option}" GroupName="how" Margin="0,8,0,0">
               <StackPanel>
                 <TextBlock Text="Use it once, then switch back" FontWeight="Bold"/>
-                <TextBlock TextWrapping="Wrap" Foreground="{StaticResource Muted}" Text="Uses the item where your cursor points and returns to what you were holding. Good for the Rod of Discord."/>
+                <TextBlock TextWrapping="Wrap" Foreground="{DynamicResource Muted}" Text="Uses the item where your cursor points and returns to what you were holding. Good for the Rod of Discord."/>
               </StackPanel>
             </RadioButton>
           </StackPanel>
-        </ScrollViewer>
-        <DockPanel Grid.Column="2">
+        </ScrollViewer></Border>
+        <Border Background="{DynamicResource Panel}" CornerRadius="6" Padding="18,14,18,18" Grid.Column="2"><DockPanel>
           <TextBlock x:Name="KeysListTitle" DockPanel.Dock="Top" Text="Your hotkeys" Style="{StaticResource Heading}"/>
           <Border Background="{DynamicResource Inset}" CornerRadius="3" Padding="6" Margin="0,12,0,0">
             <ScrollViewer VerticalScrollBarVisibility="Auto" Focusable="False"><StackPanel x:Name="KeysList"/></ScrollViewer>
           </Border>
-        </DockPanel>
+        </DockPanel></Border>
       </Grid>
     </Grid>
 
     <!-- ============ Wiki ============ -->
     <Grid x:Name="WikiPage" Visibility="Collapsed" Background="{DynamicResource Bed}">
-      <Grid.Resources>
-        <SolidColorBrush x:Key="Bed" Color="#30284A"/><SolidColorBrush x:Key="Inset" Color="#241D39"/><SolidColorBrush x:Key="Raised" Color="#4B4070"/>
-        <SolidColorBrush x:Key="Hover" Color="#3A3158"/><SolidColorBrush x:Key="Line" Color="#A394C6"/>
-      </Grid.Resources>
-      <Grid.RowDefinitions><RowDefinition Height="186"/><RowDefinition/></Grid.RowDefinitions>
-      <Border x:Name="HouseHost"/>
+      <Grid.RowDefinitions><RowDefinition Height="224"/><RowDefinition/></Grid.RowDefinitions>
+      <Border x:Name="HouseHost"/><Border x:Name="WikiGround" Grid.Row="1"/>
       <Grid x:Name="Speech" HorizontalAlignment="Left" VerticalAlignment="Bottom" Margin="24,0,0,34" Width="430">
         <Grid.RenderTransform><TranslateTransform/></Grid.RenderTransform>
         <Border Background="#F4EBD3" BorderBrush="#2A1C28" BorderThickness="3" CornerRadius="6" Padding="16,11" Margin="0,0,12,0">
@@ -544,12 +571,12 @@
         </Border>
         <Path Data="M0,0 L14,9 L0,18" Fill="#F4EBD3" Stroke="#2A1C28" StrokeThickness="3" HorizontalAlignment="Right" VerticalAlignment="Center"/>
       </Grid>
-      <Grid Grid.Row="1" Margin="24,14,12,14">
-        <Grid.ColumnDefinitions><ColumnDefinition Width="300"/><ColumnDefinition Width="24"/><ColumnDefinition/></Grid.ColumnDefinitions>
-        <DockPanel Margin="0,0,0,8">
+      <Grid Grid.Row="1" Margin="16">
+        <Grid.ColumnDefinitions><ColumnDefinition Width="318"/><ColumnDefinition Width="14"/><ColumnDefinition/></Grid.ColumnDefinitions>
+        <Border Background="{DynamicResource Panel}" CornerRadius="6" Padding="10"><DockPanel>
           <Grid DockPanel.Dock="Top">
             <TextBox x:Name="WikiSearch" AutomationProperties.Name="Search every item"/>
-            <TextBlock x:Name="WikiSearchHint" Text="Search every item" Margin="13,0" VerticalAlignment="Center" Foreground="{StaticResource Muted}" IsHitTestVisible="False"/>
+            <TextBlock x:Name="WikiSearchHint" Text="Search every item" Margin="13,0" VerticalAlignment="Center" Foreground="{DynamicResource Muted}" IsHitTestVisible="False"/>
           </Grid>
           <WrapPanel x:Name="Kinds" DockPanel.Dock="Top" Margin="0,8,0,8"/>
           <Border Background="{DynamicResource Inset}" CornerRadius="3" Padding="3">
@@ -564,11 +591,11 @@
                   </DataTemplate>
                 </ListBox.ItemTemplate>
               </ListBox>
-              <TextBlock x:Name="WikiEmpty" Margin="20" TextWrapping="Wrap" TextAlignment="Center" VerticalAlignment="Center" Foreground="{StaticResource Muted}"/>
+              <TextBlock x:Name="WikiEmpty" Margin="20" TextWrapping="Wrap" TextAlignment="Center" VerticalAlignment="Center" Foreground="{DynamicResource Muted}"/>
             </Grid>
           </Border>
-        </DockPanel>
-        <DockPanel Grid.Column="2">
+        </DockPanel></Border>
+        <Border Background="{DynamicResource Panel}" CornerRadius="6" Padding="16,12,4,0" Grid.Column="2"><DockPanel>
           <DockPanel DockPanel.Dock="Top" Margin="0,0,12,8">
             <Button x:Name="Back" Style="{StaticResource Quiet}" Content="Back" ToolTip="Back (Alt+Left)"/>
             <Button x:Name="Forward" Style="{StaticResource Quiet}" Content="Forward" Margin="6,0,0,0" ToolTip="Forward (Alt+Right)"/>
@@ -578,28 +605,28 @@
           <ScrollViewer x:Name="WikiScroll" VerticalScrollBarVisibility="Auto" Focusable="False">
             <StackPanel x:Name="WikiBody" Margin="0,0,12,16"><StackPanel.RenderTransform><TranslateTransform/></StackPanel.RenderTransform></StackPanel>
           </ScrollViewer>
-        </DockPanel>
+        </DockPanel></Border>
       </Grid>
     </Grid>
 
     <!-- ============ Bosses ============ -->
     <Grid x:Name="BossesPage" Visibility="Collapsed" Background="{DynamicResource Bed}">
-      <Grid.RowDefinitions><RowDefinition Height="252"/><RowDefinition/></Grid.RowDefinitions>
-      <Border x:Name="BossHost"/>
+      <Grid.RowDefinitions><RowDefinition Height="300"/><RowDefinition/></Grid.RowDefinitions>
+      <Border x:Name="BossHost"/><Border x:Name="BossGround" Grid.Row="1"/>
       <StackPanel x:Name="BossWords" Style="{StaticResource Shade}" Margin="24,58,0,0" Width="560" HorizontalAlignment="Left" IsHitTestVisible="False">
         <StackPanel.RenderTransform><TranslateTransform/></StackPanel.RenderTransform>
         <TextBlock x:Name="BossName" FontSize="30" FontWeight="Bold" TextWrapping="Wrap" AutomationProperties.LiveSetting="Polite"/>
         <TextBlock x:Name="BossStage" FontSize="15" Foreground="{StaticResource Gold}" Margin="1,2,0,0"/>
         <TextBlock x:Name="BossWhere" FontSize="15" Margin="1,8,0,0" TextWrapping="Wrap"/>
       </StackPanel>
-      <Grid Grid.Row="1" Margin="24,14,12,14">
-        <Grid.ColumnDefinitions><ColumnDefinition Width="264"/><ColumnDefinition Width="24"/><ColumnDefinition/></Grid.ColumnDefinitions>
-        <Border Background="{DynamicResource Inset}" CornerRadius="3" Padding="3" Margin="0,0,0,8">
+      <Grid Grid.Row="1" Margin="16">
+        <Grid.ColumnDefinitions><ColumnDefinition Width="264"/><ColumnDefinition Width="14"/><ColumnDefinition/></Grid.ColumnDefinitions>
+        <Border Background="{DynamicResource Panel}" CornerRadius="6" Padding="3">
           <ScrollViewer x:Name="TimelineScroll" VerticalScrollBarVisibility="Auto" Focusable="False"><StackPanel x:Name="Timeline"/></ScrollViewer>
         </Border>
-        <ScrollViewer Grid.Column="2" x:Name="BossScroll" VerticalScrollBarVisibility="Auto" Focusable="False">
-          <StackPanel x:Name="BossBody" Margin="0,0,12,16"><StackPanel.RenderTransform><TranslateTransform/></StackPanel.RenderTransform></StackPanel>
-        </ScrollViewer>
+        <Border Background="{DynamicResource Panel}" CornerRadius="6" Padding="18,0,4,0" Grid.Column="2"><ScrollViewer x:Name="BossScroll" VerticalScrollBarVisibility="Auto" Focusable="False">
+          <StackPanel x:Name="BossBody" Margin="0,14,12,18"><StackPanel.RenderTransform><TranslateTransform/></StackPanel.RenderTransform></StackPanel>
+        </ScrollViewer></Border>
       </Grid>
     </Grid>
 

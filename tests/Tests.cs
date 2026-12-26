@@ -125,6 +125,11 @@ static partial class Tests
     static void Press(System.Windows.Window w, string button) { ((System.Windows.Controls.Button)w.FindName(button)).RaiseEvent(new System.Windows.RoutedEventArgs(System.Windows.Controls.Primitives.ButtonBase.ClickEvent)); }
     static T Hidden<T>(object of, string field) { return (T)of.GetType().GetField(field, System.Reflection.BindingFlags.NonPublic | System.Reflection.BindingFlags.Instance).GetValue(of); }
 
+    static IEnumerable<T> Seek<T>(System.Windows.DependencyObject of) where T : class
+    {
+        for (int i = 0; i < System.Windows.Media.VisualTreeHelper.GetChildrenCount(of); i++) { var c = System.Windows.Media.VisualTreeHelper.GetChild(of, i); if (c is T) yield return c as T; foreach (T x in Seek<T>(c)) yield return x; }
+    }
+
     // The other three tabs, photographed and checked.
     static void Pages(System.Windows.Window w, MainWindow m, string dir)
     {
@@ -149,7 +154,10 @@ static partial class Tests
 
         go("WikiTab"); Pump(400); Shot(w, dir + "/k1.png");
         int n2 = 2; foreach (string name in new[] { "Night's Edge", "Rod of Discord", "Wood", "Zenith", "Shroomite Helmet", "Golden Crate", "Hermes Boots" })
-        { hub.OpenItem(hub.Wiki.Find(name)); Pump(700); Shot(w, dir + "/k" + n2++ + ".png"); }
+        {
+            hub.OpenItem(hub.Wiki.Find(name)); Pump(700); Shot(w, dir + "/k" + n2 + ".png");
+            CraftTree tree = Seek<CraftTree>((System.Windows.DependencyObject)w.FindName("WikiBody")).FirstOrDefault(); if (tree != null) { tree.BringIntoView(); Pump(300); Shot(w, dir + "/t" + n2 + ".png"); } n2++;
+        }
         var search = (System.Windows.Controls.TextBox)w.FindName("WikiSearch"); var list = (System.Windows.Controls.ListBox)w.FindName("WikiList");
         search.Text = "terra"; Pump(100); Ok("wiki search puts names that start with it first", ((WikiRow)list.Items[0]).Name.StartsWith("Terra")); Pump(300); Shot(w, dir + "/k9.png");
         Press(w, "Back"); Ok("wiki: back returns to the last item", text("GuideSays").StartsWith("Golden Crate") || text("GuideSays").Contains("Golden Crate")); search.Text = "";
@@ -159,6 +167,63 @@ static partial class Tests
 
         go("FishingTab");
     }
+
+    // The slower checks of the same tabs, in a run of their own.
+    static void Closer(System.Windows.Window w, MainWindow m, string dir)
+    {
+        Action<string> go = n => { ((System.Windows.Controls.RadioButton)w.FindName(n)).IsChecked = true; Pump(700); }; Hub hub = Hidden<Hub>(m, "hub"); for (int i = 0; i < 100 && hub.Text == null; i++) Pump(50); go("BossesTab");
+        foreach (string name in new[] { "Eye of Cthulhu", "Moon Lord" })
+        {
+            hub.OpenBoss(hub.Guide.Bosses.First(b => b.Name == name)); Pump(700); var head = Seek<System.Windows.Controls.TextBlock>((System.Windows.DependencyObject)w.FindName("BossBody")).First(t => t.Text == "What it drops"); var view = (System.Windows.Controls.ScrollViewer)w.FindName("BossScroll");
+            view.ScrollToVerticalOffset(view.VerticalOffset + head.TranslatePoint(new System.Windows.Point(), view).Y - 8); Pump(300); Shot(w, dir + "/d_" + name.Split(' ')[0] + ".png");
+        }
+        // What a boss drops must all be on its page: straight from the boss, or in the box for its bag.
+        var missing = new List<string>();
+        foreach (Boss b in hub.Guide.Bosses)
+        {
+            hub.OpenBoss(b); w.UpdateLayout(); var shown = new HashSet<string>(Seek<System.Windows.Controls.Button>((System.Windows.DependencyObject)w.FindName("BossBody")).Select(x => System.Windows.Automation.AutomationProperties.GetName(x).Split(',')[0]));
+            foreach (Item i in b.Npcs.SelectMany(n => hub.Wiki.Drops(n)).SelectMany(d => d.Item.Is("bag") ? hub.Wiki.Contents(d.Item).Select(c => c.Item) : new[] { d.Item }).Where(i => i.Id < 71 || i.Id > 74).Distinct()) if (!shown.Contains(i.Name.Split(',')[0])) missing.Add(b.Name + ": " + i.Name);
+        }
+        Ok("every boss page shows everything the boss and its bag can give " + string.Join(", ", missing.Take(8)), missing.Count == 0);
+
+        // The biggest trees, fully open: nothing may overlap.
+        go("WikiTab");
+        foreach (string name in new[] { "Zenith", "Terraspark Boots", "Ankh Shield", "Drill Containment Unit", "Shellphone" })
+        {
+            hub.OpenItem(hub.Wiki.Find(name)); Pump(500); CraftTree tree = Seek<CraftTree>((System.Windows.DependencyObject)w.FindName("WikiBody")).First(); int few = tree.Count; tree.OpenAll(); w.UpdateLayout(); Ok("tree: " + name + " opens from " + few + " to " + tree.Count + " items without overlap", tree.Tidy && tree.Count >= few);
+            if (name == "Zenith" || name == "Terraspark Boots") { tree.BringIntoView(); Pump(400); Shot(w, dir + "/all_" + name.Split(' ')[0] + ".png"); }
+        }
+
+        // Opening and closing branches, also halfway through the last one.
+        hub.OpenItem(hub.Wiki.Find("Zenith")); Pump(500); CraftTree zenith = Seek<CraftTree>((System.Windows.DependencyObject)w.FindName("WikiBody")).First(); int start = zenith.Count;
+        Func<string, System.Windows.Controls.Button> knob = n => Seek<System.Windows.Controls.Button>(zenith).First(x => System.Windows.Automation.AutomationProperties.GetName(x).EndsWith(" what " + n + " is made of")); Action<string> click = n => knob(n).RaiseEvent(new System.Windows.RoutedEventArgs(System.Windows.Controls.Primitives.ButtonBase.ClickEvent));
+        click("Terra Blade"); Pump(90); int opened = zenith.Count; click("Terra Blade"); Pump(60); click("Terra Blade"); Pump(90); click("Terra Blade"); Pump(600); int closed = Seek<System.Windows.Controls.Button>(zenith).Count(x => x.Style == w.FindResource("TreeSlot"));
+        Ok("tree: a branch opens (" + start + " to " + opened + "), and closing it halfway leaves nothing behind (" + closed + ")", opened > start && zenith.Count == start && closed == start && zenith.Tidy);
+        click("Terra Blade"); Pump(500); var tb = knob("Terra Blade"); var at = tb.TranslatePoint(new System.Windows.Point(12, 12), zenith); Ok("tree: the branch you opened is still in view", at.X > 0 && at.X < zenith.ActualWidth && at.Y > 0 && at.Y < zenith.ActualHeight); zenith.BringIntoView(); Pump(200); Shot(w, dir + "/t_open.png");
+
+        // The smallest window and a big one.
+        foreach (var size in new[] { new System.Windows.Size(960, 640), new System.Windows.Size(1700, 950) })
+        {
+            w.Width = size.Width; w.Height = size.Height; foreach (string tab in new[] { "HotkeysTab", "WikiTab", "BossesTab" }) { go(tab); Shot(w, dir + "/s" + size.Width + tab + ".png"); }
+        }
+        w.Width = 1080; w.Height = 760; Pump(200);
+
+        // How long each scene takes to draw one frame.
+        foreach (string host in new[] { "HallowHost", "HouseHost", "BossHost" })
+        {
+            go(host == "HallowHost" ? "HotkeysTab" : host == "HouseHost" ? "WikiTab" : "BossesTab"); Stage stage = (Stage)((System.Windows.Controls.Border)w.FindName(host)).Child; var dv = new System.Windows.Media.DrawingVisual(); double most = 0; int fewest = 9999; var easel = Hidden2<Easel>(stage);
+            foreach (Boss b in host == "BossHost" ? hub.Guide.Bosses.ToArray() : new Boss[1])
+            {
+                if (b != null) { hub.OpenBoss(b); Pump(450); } var sw = System.Diagnostics.Stopwatch.StartNew();
+                for (int i = 0; i < 40; i++) using (var dc = dv.RenderOpen()) { easel.Dc = dc; easel.Size = 1; easel.Cx = easel.Cy = 0; typeof(Stage).GetMethod("Paint", System.Reflection.BindingFlags.NonPublic | System.Reflection.BindingFlags.Instance).Invoke(stage, new object[] { dc, 900 + i * .37, stage.ActualWidth, stage.ActualHeight }); }
+                fewest = Math.Min(fewest, dv.Drawing == null ? 0 : dv.Drawing.Children.Count);
+                most = Math.Max(most, sw.Elapsed.TotalMilliseconds / 40);
+            }
+            Ok("scene in " + host + " draws in " + most.ToString("0.00") + " ms at most, from at least " + fewest + " pieces", most < 5 && fewest > 25);
+        }
+        go("FishingTab");
+    }
+    static T Hidden2<T>(Stage of) { return (T)typeof(Stage).GetField("easel", System.Reflection.BindingFlags.NonPublic | System.Reflection.BindingFlags.Instance).GetValue(of); }
     static System.IO.StringWriter Faults()
     {
         var faults = new System.IO.StringWriter(); System.Diagnostics.PresentationTraceSources.Refresh(); // broken bindings and colour names in the layout
@@ -172,11 +237,14 @@ static partial class Tests
     }
 
     // The other tabs. They don't need the game to be running.
-    static void Tour(string dir)
+    static void Tour(string dir, bool closer)
     {
-        var faults = Faults(); string save = dir + "/tour.save"; System.IO.File.Delete(save); var m = new MainWindow(new Engine(), save); var w = m.Window;
+        var faults = Faults(); string save = dir + (closer ? "/closer.save" : "/tour.save"); System.IO.File.Delete(save); var m = new MainWindow(new Engine(), save); var w = m.Window;
         w.WindowStartupLocation = System.Windows.WindowStartupLocation.Manual; w.Left = -4000; w.Top = 0; w.ShowInTaskbar = false; w.ShowActivated = false; w.Show();
+        if (closer) { Closer(w, m, dir); w.Close(); NoFaults(faults); return; }
         Pages(w, m, dir);
+        System.Reflection.FieldInfo soon = typeof(Pond).GetField("nextJump", System.Reflection.BindingFlags.NonPublic | System.Reflection.BindingFlags.Instance); var jumpers = (System.Collections.ICollection)typeof(Pond).GetField("jumpers", System.Reflection.BindingFlags.NonPublic | System.Reflection.BindingFlags.Instance).GetValue(m.Pond);
+        soon.SetValue(m.Pond, 0.0); Pump(560); Ok("a fish leaps in the pond", jumpers.Count > 0 && m.Pond.Shoal.Length == 16); Shot(w, dir + "/w6.png"); Pump(330); Shot(w, dir + "/w7.png"); soon.SetValue(m.Pond, 1e9); Pump(1900); Ok("and is gone again", jumpers.Count == 0); soon.SetValue(m.Pond, 3.0);
         var me = System.Diagnostics.Process.GetCurrentProcess(); var now = (System.Windows.Media.Imaging.WriteableBitmap)m.Pond.Source; var before = new int[now.PixelWidth * now.PixelHeight]; var after = new int[before.Length]; now.CopyPixels(before, now.PixelWidth * 4, 0); double c0 = me.TotalProcessorTime.TotalSeconds; Pump(4000); me.Refresh();
         Console.WriteLine("CPU while animating: " + ((me.TotalProcessorTime.TotalSeconds - c0) / 4 * 100).ToString("0") + "% of one core, memory " + me.PrivateMemorySize64 / 1048576 + " MB");
         now = (System.Windows.Media.Imaging.WriteableBitmap)m.Pond.Source; now.CopyPixels(after, now.PixelWidth * 4, 0); Ok("the pond is still moving after visiting every tab", !after.SequenceEqual(before));
@@ -195,6 +263,7 @@ static partial class Tests
         {
             Item it = hub.Wiki.Sorted[i]; long t0 = sw.ElapsedMilliseconds; try { wiki.Open(it); w.UpdateLayout(); } catch (Exception x) { bad.Add(it.Name + ": " + x.Message); }
             times.Add(new KeyValuePair<long, string>(sw.ElapsedMilliseconds - t0, it.Name));
+            CraftTree tree = Seek<CraftTree>((System.Windows.DependencyObject)w.FindName("WikiBody")).FirstOrDefault(); if (tree != null && !tree.Tidy) bad.Add(it.Name + ": its tree overlaps");
         }
         times = times.OrderByDescending(x => x.Key).ToList();
         Ok("part " + part + ": " + times.Count + " item pages draw, " + times[times.Count / 2].Key + " ms typical, slowest " + string.Join(", ", times.Take(3).Select(x => x.Value + " " + x.Key + " ms")) + " " + string.Join("; ", bad.Take(3)), bad.Count == 0);
@@ -249,7 +318,7 @@ static partial class Tests
     [STAThread] static int Main()
     {
         string[] parts = Environment.GetCommandLineArgs();
-        if (parts.Length == 3) { Tour(parts[2]); return fails; }
+        if (parts.Length > 2 && parts[1] == "tour") { Tour(parts[2], parts.Length > 3); return fails; }
         if (parts.Length == 4) { Everything(int.Parse(parts[2]), int.Parse(parts[3])); return fails; }
         Sim s = new Sim(); s.Run(120000);
         Check("fishes until bait runs out: 5 catches, 10 clicks, stops", s.F.Catches == 5 && s.Clicks == 10 && s.Stopped && s.Log.Last() == "Out of bait.", s);

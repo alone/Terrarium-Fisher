@@ -149,3 +149,26 @@ Gold Chest; Ivy Chest; Web Covered Chest; Shadow Chest	Take it once you've empti
 Dart Trap	Take it from the traps in caves. A {Wire Cutter} makes them safe first.
 Heart; Star	Dropped by enemies when you need health or mana. It's used the moment you touch it.
 Foxparks; Cattiva; Chillet; Chillet Ignis; Digtoise	A creature from the Palworld crossover. The official wiki explains where to find it.
+Water Bucket	Use an {Empty Bucket} on water.
+Lava Bucket	Use an {Empty Bucket} on lava.
+Honey Bucket	Use an {Empty Bucket} on honey, found in Bee Hives.
+Honey Block	Forms where honey touches water.
+Sky Mill	Sometimes found in the chests on Floating Islands.
+Ice Machine	Sometimes found in chests of the underground Snow biome.
+Honey Dispenser	Sometimes found in the chests of Jungle shrines.
+Can Of Worms; Herb Bag	Sometimes found in chests near the surface.
+Ebonsand Block; Ebonsandstone Block; Hardened Ebonsand Block	Dig it in a desert taken over by the Corruption.
+Crimsand Block; Crimsandstone Block; Hardened Crimsand Block	Dig it in a desert taken over by the Crimson.
+Sextant; Weather Radio; Fisherman's Pocket Guide	A reward from the Angler for finishing his fishing quests.
+Water Candle	Found on shelves in the Dungeon.
+Hay	Cut tall grass with a {Sickle}.
+Flying Carpet; Pharaoh's Robe; Pharaoh's Mask	Found in the chest of a Pyramid.
+Chain Lantern; Brass Lantern; Caged Lantern; Carriage Lantern; Alchemy Lantern; Diabolist Lamp; Oil Rag Sconce	Found hanging in the Dungeon.
+Sharpening Station	Sometimes found in cabins in the Underground Jungle.
+Lifeforce Potion; Teleportation Potion	Sometimes found in chests deep in the caverns and in the Underworld.
+Lucky Clover	A rare find when you cut tall grass.
+Sakura Sapling; Yellow Willow Sapling; Fairy Glowstick; Squirrel Hook	Sold by the Zoologist once you've filled in enough of the Bestiary.
+Silly Pink Balloon; Silly Green Balloon; Silly Purple Balloon; Silly Tied Balloon (Pink); Silly Tied Balloon (Green); Silly Tied Balloon (Purple)	Sold by the Party Girl while there's a party.
+Rainbow Boulder; Friendly Boulder	A rare find among the boulder traps underground.
+Defender Medal	Defend the Eternia Crystal in the Old One's Army event.
+Forest Pylon; Cavern Pylon; Desert Pylon; Jungle Pylon; Mushroom Pylon; Ocean Pylon; Snow Pylon; Underworld Pylon	Sold by most townspeople who are happy and live in that kind of place.

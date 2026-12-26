@@ -70,7 +70,7 @@ public class Item
 
 public class Need
 {
-    public Item Item; public int Count; public string Any; // Any: the group's name when others will do, such as "Any Wood"
+    public Item Item; public int Count; public string Any; public int[] Others = new int[0]; // Any: the group's name when others will do, such as "Any Wood"
     public string Label { get { return Any ?? Item.Name; } }
 }
 
@@ -103,6 +103,7 @@ public class Wiki
     public readonly Dictionary<int, Npc> Npcs = new Dictionary<int, Npc>();
     public readonly List<int[]> Sets = new List<int[]>();          // head, body, legs
     public readonly List<string> SetText = new List<string>();     // the matching set bonus' key
+    public readonly List<Item> Outfits = new List<Item>();         // the developers' own clothes, a rare extra in Hardmode bosses' bags
     readonly Dictionary<string, Item> byName = new Dictionary<string, Item>();
     readonly Dictionary<int, List<Recipe>> makes = new Dictionary<int, List<Recipe>>(), uses = new Dictionary<int, List<Recipe>>();
     readonly Dictionary<int, List<Source>> sources = new Dictionary<int, List<Source>>(), contents = new Dictionary<int, List<Source>>(), drops = new Dictionary<int, List<Source>>();
@@ -155,7 +156,7 @@ public class Wiki
                         string[] kv = part.Split(':'); Item needed = Items[N(kv[0])];
                         int g = any.FirstOrDefault(x => groups[x].Value.Contains(needed.Id) && groups[x].Value.Count > 1);
                         bool grouped = any.Any(x => groups[x].Value.Contains(needed.Id) && groups[x].Value.Count > 1);
-                        r.Needs.Add(new Need { Item = needed, Count = N(kv[1]), Any = grouped ? groups[g].Key : null });
+                        r.Needs.Add(new Need { Item = needed, Count = N(kv[1]), Any = grouped ? groups[g].Key : null, Others = grouped ? groups[g].Value.ToArray() : new int[0] });
                         foreach (int id in grouped ? groups[g].Value.ToArray() : new[] { needed.Id }) if (!Of(uses, id).Contains(r)) Add(uses, id, r);
                     }
                     Add(makes, r.Makes.Id, r);
@@ -196,7 +197,12 @@ public class Wiki
                     break;
                 case "travel": Add(sources, N(p[1]), new Source { Kind = "shop", Who = Npcs[368].Name, Npc = Npcs[368], Detail = Join(Coins(Items[N(p[1])].Value), "sometimes in stock") }); break;
                 case "bag":
-                    Item bag = Items[N(p[1])], inside = Items[N(p[2])]; string amount = Amount(N(p[3]), N(p[4]), "");
+                    Item bag = Items[N(p[1])], inside = Items[N(p[2])]; string amount = Amount(N(p[3]), N(p[4]), p[6] == "Rare" ? "" : p[6]);
+                    if (p[6] == "Rare") // all Hardmode bosses' bags share these, so they are kept once
+                    {
+                        if (Outfits.Contains(inside)) break;
+                        Outfits.Add(inside); Add(sources, inside.Id, new Source { Kind = "bag", Who = "the Treasure Bag of any Hardmode boss", Item = bag, Detail = "Part of the developers' outfits, a rare extra" }); break;
+                    }
                     Add(sources, inside.Id, new Source { Kind = "bag", Who = bag.Name, Item = bag, Chance = D(p[5]), Detail = amount });
                     Add(contents, bag.Id, new Source { Kind = "bag", Item = inside, Chance = D(p[5]), Detail = amount });
                     break;
@@ -209,8 +215,59 @@ public class Wiki
             foreach (string name in p[0].Split(';').Select(x => x.Trim()))
                 if (name.StartsWith("*") || name.EndsWith("*")) families.Add(new KeyValuePair<string, string>(name, p[1])); else places[name] = p[1];
         }
-        Sorted = Items.Values.OrderBy(x => char.IsLetter(x.Name[0]) ? 0 : 1).ThenBy(x => x.Name, StringComparer.OrdinalIgnoreCase).ThenBy(x => x.Id).ToList();
+        Sorted = Items.Values.Where(x => !x.Name.StartsWith("ItemName.")).OrderBy(x => char.IsLetter(x.Name[0]) ? 0 : 1).ThenBy(x => x.Name, StringComparer.OrdinalIgnoreCase).ThenBy(x => x.Id).ToList();
         foreach (List<Source> l in sources.Values) l.Sort((x, y) => x.Kind != y.Kind ? string.CompareOrdinal(x.Kind, y.Kind) : y.Chance.CompareTo(x.Chance));
+        Progress();
+    }
+
+    // ---- before or during Hardmode
+
+    // What the texts say when something has to wait for Hardmode.
+    static readonly Regex Late = new Regex("(?<!before )(Hardmode|mechanical boss|The Destroyer|The Twins|Skeletron Prime|Plantera|Golem|Queen Slime|Lunatic Cultist|Moon Lord|Solar Pillar|Martian|Pirate Invasion|Frost Legion|Solar Eclipse|after a Clown|after defeating the Wall of Flesh|Pumpkin Moon|Frost Moon)|the Hallow|Jungle Temple|\\{Strange Plant\\}|\\{Music Box\\}");
+    readonly HashSet<int> early = new HashSet<int>(), known = new HashSet<int>();
+
+    // true: only in Hardmode. null: the game's data doesn't say where it comes from.
+    public bool? Hardmode(Item i) { return early.Contains(i.Id) ? false : known.Contains(i.Id) ? true : (bool?)null; }
+
+    // An item is early when at least one way to get it is. Recipes depend on other items, so this repeats until nothing changes.
+    void Progress()
+    {
+        HashSet<string> late = new HashSet<string>(); Dictionary<string, bool> fixedItems = new Dictionary<string, bool>();
+        foreach (string line in Lines("hardmode.txt"))
+        {
+            int cut = line.IndexOf(' '); string key = line.Substring(0, cut); string[] names = line.Substring(cut + 1).Split(';').Select(x => x.Trim()).Where(x => x != "").ToArray();
+            if (key == "enemies") late.UnionWith(names); else foreach (string n in names) fixedItems[n] = key == "after";
+        }
+        Func<Source, bool> now = s =>
+        {
+            if ((s.Detail ?? "").Contains("Before Hardmode")) return true; // a Mimic's early loot, for one
+            if (Late.IsMatch(s.Detail ?? "")) return false;
+            switch (s.Kind)
+            {
+                case "bag": case "shimmer": return early.Contains(s.Item.Id);
+                case "fish": return true;
+                default: return s.Npc == null || !late.Contains(s.Npc.Name) && !late.Any(n => (s.Detail ?? "").Contains("while the " + n + " lives"));
+            }
+        };
+        Func<Recipe, bool> craft = r =>
+        {
+            Item st; if (StationItems.TryGetValue(r.Station, out st) && st != null && known.Contains(st.Id) && !early.Contains(st.Id)) return false; // altars, for one, aren't made
+            return !Late.IsMatch(r.Extra) && r.Needs.All(n => early.Contains(n.Item.Id) || n.Others.Any(early.Contains));
+        };
+        foreach (Item i in Items.Values)
+        {
+            string place = Place(i); bool after;
+            if (place != null || Recipes(i).Count > 0 || Sources(i).Count > 0) known.Add(i.Id);
+            if (fixedItems.TryGetValue(i.Name, out after)) { known.Add(i.Id); if (!after) early.Add(i.Id); }
+            else if (i.Name.EndsWith(" Banner") && late.Contains(i.Name.Substring(0, i.Name.Length - 7)) || Outfits.Contains(i)) { }
+            else if (place != null && !Late.IsMatch(place)) early.Add(i.Id);
+        }
+        for (bool more = true; more; )
+        {
+            more = false;
+            foreach (Item i in Items.Values)
+                if (!early.Contains(i.Id) && !fixedItems.ContainsKey(i.Name) && (Sources(i).Any(now) || Recipes(i).Any(craft))) { early.Add(i.Id); more = true; }
+        }
     }
 
     public Item Find(string name) { Item i; return byName.TryGetValue(name, out i) ? i : null; }
@@ -426,17 +483,17 @@ public class GameText
 // Pictures from the installed game, loaded when first shown and then kept.
 public class Pictures
 {
-    readonly SpriteLoader loader;
+    public readonly SpriteLoader Loader;
     readonly Dictionary<string, Sprite> sprites = new Dictionary<string, Sprite>();
     readonly Dictionary<string, BitmapSource> images = new Dictionary<string, BitmapSource>();
-    public Pictures(string exe) { if (exe != null) loader = new SpriteLoader(exe); }
+    public Pictures(string exe) { if (exe != null) Loader = new SpriteLoader(exe); }
 
     Sprite Sprite(string key, Func<Sprite> load)
     {
         lock (sprites)
         {
             Sprite s;
-            if (!sprites.TryGetValue(key, out s)) sprites[key] = s = loader == null ? null : load();
+            if (!sprites.TryGetValue(key, out s)) sprites[key] = s = Loader == null ? null : load();
             return s;
         }
     }
@@ -458,19 +515,19 @@ public class Pictures
         b.Freeze(); return b;
     }
 
-    public Sprite ItemSprite(int id) { return Sprite("i" + id, () => loader.Load(id)); }
+    public Sprite ItemSprite(int id) { return Sprite("i" + id, () => Loader.Load(id)); }
     public Sprite NpcSprite(Npc n)
     {
         // Bosses made of many parts have a ready-made portrait in the game's bestiary.
-        return Sprite("n" + n.Id, () => loader.Load("UI/Bestiary/NPCs/NPC_" + n.Type, 1) ?? Special(n) ?? loader.Load("NPC_" + n.Type, n.Frames));
+        return Sprite("n" + n.Id, () => Loader.Load("UI/Bestiary/NPCs/NPC_" + n.Type, 1) ?? Special(n) ?? Loader.Load("NPC_" + n.Type, n.Frames));
     }
 
     // Three bosses the game puts together while drawing.
     Sprite Special(Npc n)
     {
-        if (n.Type == 668) return Cell(loader.Load("NPC_668", 1), 5, 5);                                    // Deerclops: frames side by side too
-        if (n.Type == 50) return Crowned(loader.Load("NPC_50", n.Frames), loader.Load("Extra_39", 1));      // King Slime
-        if (n.Type == 657) return Crowned(Pink(Cell(loader.Load("NPC_657", 1), 2, 16)), loader.Load("Extra_177", 1)); // Queen Slime
+        if (n.Type == 668) return Cell(Loader.Load("NPC_668", 1), 5, 5);                                    // Deerclops: frames side by side too
+        if (n.Type == 50) return Crowned(Loader.Load("NPC_50", n.Frames), Loader.Load("Extra_39", 1));      // King Slime
+        if (n.Type == 657) return Crowned(Pink(Cell(Loader.Load("NPC_657", 1), 2, 16)), Loader.Load("Extra_177", 1)); // Queen Slime
         return null;
     }
 
@@ -483,7 +540,7 @@ public class Pictures
     }
 
     // Queen Slime's picture is a mask in red and green that the game's shader turns into her colours.
-    static Sprite Pink(Sprite s)
+    public static Sprite Pink(Sprite s)
     {
         if (s == null) return null;
         for (int i = 0; i < s.Pixels.Length; i++)
@@ -507,7 +564,7 @@ public class Pictures
     }
     public BitmapSource Item(int id) { return Image("i" + id, ItemSprite(id)); }
     public BitmapSource Npc(Npc n) { return Image("n" + n.Id, NpcSprite(n)); }
-    public BitmapSource Head(int n) { return n < 0 ? null : Image("h" + n, Sprite("h" + n, () => loader.Load("NPC_Head_Boss_" + n, 1))); }
+    public BitmapSource Head(int n) { return n < 0 ? null : Image("h" + n, Sprite("h" + n, () => Loader.Load("NPC_Head_Boss_" + n, 1))); }
 }
 
 public class Boss

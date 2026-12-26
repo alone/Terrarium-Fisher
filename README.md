@@ -40,13 +40,13 @@ The keys only exist while Terraria is in front and you're playing. In chat, menu
 
 ![The crafting tree of the Night's Edge](docs/wiki.png)
 
-Like showing an item to the Guide, for all 6,160 items: how to get it, a crafting tree with everything to gather, and what it makes. In a world, the **Carrying** filter shows just what you have on you.
+Like showing an item to the Guide, for all 6,156 items: how to get it, whether it needs Hardmode, and what it makes. Recipes grow as a tree: open a branch with **+**, drag to move around, and hold Ctrl with the wheel to zoom. Under it is a list of everything to gather. In a world, the **Carrying** filter shows just what you have on you.
 
 ## Bosses
 
-![Moon Lord: how to summon him and what to bring](docs/bosses.png)
+![Moon Lord and everything he drops](docs/bosses.png)
 
-Every boss in order, how to summon it, how to win, and what to bring for your class. Select any item to see how to get it.
+Every boss in order, how to summon it, how to win, what to bring for your class, and everything it drops. What comes out of its Treasure Bag has a box of its own. Select any item to see how to get it.
 
 ## What it needs
 
@@ -66,7 +66,7 @@ Totals and choices are kept in `AutoFisher.save`, next to the app. On someone el
 
 The app reads the bobber and your hotbar from the running game's memory and sends ordinary clicks and number keys. It has read-only access, so it can't change the game or your save. Pictures and item descriptions come from the installed game. Nothing is sent over the internet; the wiki's link to terraria.wiki.gg opens in your browser.
 
-Recipes, drops, shops and fishing conditions were taken from the game's own data. The boss tips and gear suggestions are written by hand, with the community wiki's class setups as a reference.
+Recipes, drops, shops and fishing conditions were taken from the game's own data. Whether an item needs Hardmode is worked out from those, and was checked against the community wiki. The boss tips and gear suggestions are written by hand, with the community wiki's class setups as a reference.
 
 ## Build it
 
@@ -78,8 +78,10 @@ Recipes, drops, shops and fishing conditions were taken from the game's own data
 | `src/Hotkeys.cs` | Hotkeys and switching slots |
 | `src/Wiki.cs` | Items, recipes, sources and the boss guide's data |
 | `src/Window.cs`, `src/*Tab.cs`, `src/Hub.cs`, `src/Window.xaml` | The window and its tabs |
-| `src/Scenes.cs` | The animated scenes |
+| `src/CraftTree.cs` | The crafting tree |
+| `src/Scenes.cs` | The pond |
+| `src/Stages.cs`, `src/BossStage.cs`, `src/Art.cs` | The other animated scenes, put together from the game's pictures |
 | `src/data.txt` | Facts from the game, made by `tools\extract.bat` |
-| `src/bosses.txt`, `src/places.txt` | The hand-written guides |
+| `src/bosses.txt`, `src/places.txt`, `src/hardmode.txt` | The hand-written guides |
 | `src/icon.py` | Draws the icon (needs Python with Pillow) |
 | `tests/` | A simulated fishing game, data checks and window checks |
