@@ -40,6 +40,7 @@ public abstract class Stage : FrameworkElement
     }
 
     // Reads pictures without holding up the window. One in an unknown format costs only the scene.
+    protected readonly object desk = new object(); // taken by scenes that change often, so that only one is put together at a time
     protected void Fetch<T>(Func<T> read, Action<T> done)
     {
         ThreadPool.QueueUserWorkItem(delegate { T got; try { got = read(); } catch (Exception) { return; } Dispatcher.BeginInvoke(new Action(delegate { done(got); })); });

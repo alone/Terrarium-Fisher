@@ -17,6 +17,15 @@ public class Art
 
     public Sprite Sheet(string file) { return loader.Load(file, 1) ?? None; }
 
+    public Sprite Item(int id) { return loader.Load(id) ?? None; }
+
+    // Light drawn in greys, coloured and made see-through where it is dark.
+    public Sprite Glow(Sprite s, int c)
+    {
+        Sprite r = Tint(s, c); for (int i = 0; i < r.Pixels.Length; i++) { int q = s.Pixels[i], light = Math.Max(q >> 16 & 255, Math.Max(q >> 8 & 255, q & 255)); r.Pixels[i] = r.Pixels[i] & 0xFFFFFF | light << 24; }
+        return r;
+    }
+
     public static Sprite Cut(Sprite s, int x0, int y0, int w, int h)
     {
         Sprite r = new Sprite { W = Math.Max(1, w), H = Math.Max(1, h) }; r.Pixels = new int[r.W * r.H];
@@ -114,7 +123,12 @@ public class Art
             {
                 if (!solid(i, j)) continue;
                 bool up = solid(i, j - 1), down = solid(i, j + 1), left = solid(i - 1, j), right = solid(i + 1, j); int v = r.Next(3), fx = 1 + v, fy = 1;
-                if (!up && !left && down && right) { fx = v * 2; fy = 3; }
+                if (!left && !right)
+                {
+                    if (up && down) { fx = 5; fy = v; } else if (down) { fx = 6 + v; fy = 0; } else if (up) { fx = 6 + v; fy = 3; } else { fx = 9 + v; fy = 3; }
+                }
+                else if (!up && !down) { if (left && right) { fx = 6 + v; fy = 4; } else { fx = right ? 9 : 12; fy = v; } }
+                else if (!up && !left && down && right) { fx = v * 2; fy = 3; }
                 else if (!up && !right && down && left) { fx = v * 2 + 1; fy = 3; }
                 else if (!down && !left && up && right) { fx = v * 2; fy = 4; }
                 else if (!down && !right && up && left) { fx = v * 2 + 1; fy = 4; }

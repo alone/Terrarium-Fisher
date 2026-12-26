@@ -1,0 +1,66 @@
+# How to meet the mobs that don't just walk up to you, or what to know about them. Names, a tab, then the note. Names are checked by the tests.
+Mimic	Looks like an ordinary chest until you come close or hit it. In Hardmode it waits underground.
+Ice Mimic	Looks like a frozen chest until you come close. In Hardmode it waits in the Ice caves.
+Corrupt Mimic; Crimson Mimic	Make a {Key of Night} from 15 Souls of Night and put it alone in an empty chest. Close the chest and it wakes up. A few also appear by themselves underground.
+Hallowed Mimic	Make a {Key of Light} from 15 Souls of Light and put it alone in an empty chest. Close the chest and it wakes up. A few also appear by themselves underground.
+Jungle Mimic	The game has it, but it never appears in an ordinary world.
+Nymph	Waits in the Caverns as a Lost Girl. Come close and she shows what she really is.
+Tim	A rare skeleton wizard in the Caverns. A {Lifeform Analyzer} tells you when he's near.
+Rune Wizard	A very rare wizard in the Caverns, much stronger than Tim. A {Lifeform Analyzer} tells you when he's near.
+Goblin Scout	Walks around near the far left and right ends of the world. It drops the {Tattered Cloth} for calling the Goblin Army.
+Pinky	A tiny, very bouncy pink slime. It can appear wherever ordinary slimes do, just rarely.
+Dungeon Guardian	Comes for you if you go deep into the Dungeon before beating Skeletron. Nearly every weapon does 1 damage to it.
+Dungeon Slime	One in the whole Dungeon now and then. It carries a {Golden Key}.
+Wyvern	Flies high in the sky in Hardmode. Fight it from a floating island, or on a long platform up there.
+Mothron	Comes during a Solar Eclipse, once you've beaten Plantera and all three mechanical bosses.
+Martian Probe	Shows up in the sky after Golem. If it sees you and gets away, the Martian Madness begins.
+Tortured Soul	Wanders the Underworld in Hardmode. Use {Purification Powder} on it and it turns into the Tax Collector.
+Mystic Frog	Hops around in the Jungle. Use {Purification Powder} on it and it turns into the Mystic Slime.
+Medusa	Lives in Marble caves in Hardmode. Her look turns you to stone, so turn your back when she glows.
+Truffle Worm	Crawls around in Underground Mushroom biomes in Hardmode, and digs away when you get near. Catch it with a bug net: it's the bait for Duke Fishron.
+Prismatic Lacewing	A bright butterfly that flies in the Hallow at night, after Plantera. Killing it calls the Empress of Light.
+Paladin	Patrols the Dungeon after Plantera. Shoot from behind a wall: his hammer goes through them, but he can't.
+Dungeon Spirit	Rises from Dungeon enemies you kill after Plantera. It drops {Ectoplasm}.
+Lava Slime	Can leave a pool of lava where it dies. Don't stand under it.
+Clown	Comes on Blood Moons in Hardmode and throws bombs that break blocks. Keep it away from your house.
+Meteor Head	Swarms around a fallen meteorite and flies through the ground.
+Voodoo Demon	Flies over the Underworld with a {Guide Voodoo Doll}. If the doll falls into lava, the Wall of Flesh wakes up.
+Dreadnautilus	Fish during a Blood Moon in Hardmode. It bites on the line like a fish.
+Hemogoblin Shark; Blood Eel	Fish during a Blood Moon in Hardmode. It bites on the line like a fish.
+Wandering Eye Fish; Zombie Merman	Fish during a Blood Moon. It bites on the line like a fish.
+Gnome	Lives in the Living Trees by day and comes out at night. Sunlight turns it into a {Garden Gnome}, which brings luck.
+Antlion Charger; Giant Antlion Charger; Antlion Swarmer; Giant Antlion Swarmer	Lives in the Underground Desert, and comes up to the surface in a Sandstorm.
+Doctor Bones	A rare zombie in the Jungle at night. He drops {Archaeologist's Hat}.
+The Groom	A rare zombie, out on any night.
+The Bride	A rare zombie, out on Blood Moon nights.
+Eater of Souls	Drops {Rotten Chunk}, which you need for {Worm Food}.
+Crimera; Face Monster	Drops {Vertebra}, which you need for {Bloody Spine}.
+Undead Miner	A skeleton with a lamp in the Caverns. He drops the Mining outfit and a few bombs.
+Lost Girl	She isn't lost. Come close, or hit her, and she turns into a Nymph.
+Bone Serpent	Burrows through the Underworld's ash and lava. Watch for it when you build a bridge.
+Rainbow Slime	Comes in the Hallow when it rains, in Hardmode. It splits into smaller slimes.
+Gold Bunny; Gold Bird; Gold Butterfly; Gold Dragonfly; Gold Frog; Gold Goldfish; Gold Grasshopper; Gold Ladybug; Gold Mouse; Gold Seahorse; Gold Squirrel; Gold Water Strider; Gold Worm	Very rare. Any place where the ordinary one lives can have it. Catch it with a bug net and sell it for 10 gold coins.
+Ancient Doom; Ancient Light	Lunatic Cultist calls these during his fight. Shoot them down or keep moving.
+Blazing Wheel	A trap of the Dungeon that rolls along the walls. It can't be killed, so go around it.
+Spike Ball	A trap of the Dungeon that swings on a chain. It can't be killed, so go around it.
+Bubble Shield	The shield around a Martian Officer. Break it first, then hit him.
+Burning Sphere	Fire Imps throw these. One hit destroys it.
+Chaos Ball	Goblin Sorcerers throw these through walls. One hit destroys it.
+Water Sphere	Dark Casters throw these through walls. One hit destroys it.
+Vile Spit	Corruptors spit these at you. One hit destroys it.
+Cattiva	A guest from the game Palworld. The item {Cattiva} calls one to fight for you.
+Foxparks	A guest from the game Palworld. The item {Foxparks} calls one to fight for you.
+Detonating Bubble	Duke Fishron blows these during his fight. Pop them before they reach you.
+Dutchman Cannon	One of the cannons of the Flying Dutchman. The ship sinks once all of them are gone.
+Pirate's Curse	Comes out of the Flying Dutchman during the fight.
+Martian Saucer Cannon; Martian Saucer Turret	A weapon on the Martian Saucer. Shoot it off to make the fight easier.
+Moon Leech Clot	Moon Lord's tongue sends these back to heal him. Kill them on their way.
+True Eye of Cthulhu	Leaves one of Moon Lord's eyes once you've broken it. It can't be hurt, only dodged.
+Mothron Egg	Mothron lays these. Break them before a Baby Mothron hatches.
+Plantera's Hook	Holds Plantera to the walls and pulls her along. There's no use in hitting it.
+Plantera's Tentacle	Grows around Plantera in the second half of the fight.
+Spore	Plantera lets these drift at you in the second half of the fight.
+Fungi Spore	Fungi Bulbs let these drift at you. One hit destroys it.
+Solar Flare; Solar Fragment	Thrown at you around the Solar Pillar. You can shoot them down.
+Spiked Slime	Jumps out of King Slime in Expert Mode.
+Golden Slime	A very rare slime made of gold.

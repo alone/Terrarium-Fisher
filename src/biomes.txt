@@ -1,0 +1,529 @@
+# The biome guide. {Item} becomes a link; other items, bosses and biomes that are named link themselves. Names are checked by the tests.
+# "=" starts a biome. late: only there in Hardmode. also: other names for it in the game's data and in texts. npcs: the Bestiary's names for it.
+# map: the game's own painting of it. spot: its place on the world map. water: how the fishing notes name it.
+
+= Forest
+also Surface
+npcs Surface; Daytime; Nighttime
+scene forest
+map 1
+spot forest
+pylon Forest Pylon
+cast Blue Slime hop 7FB0FF; Bunny walk; Zombie walk; Demon Eye fly
+about Where every world begins: grass, trees and gentle slimes. It's the best place for your first houses.
+ready You can live here from the first minute. Build a small house before the first night, when zombies and Demon Eyes come out.
+find In the middle of the world, right where you start.
+do Chop trees for Wood, and replant with every Acorn you find.
+do Collect each Fallen Star at night. Five of them make a Mana Crystal.
+do Search shallow caves for wooden chests, and a very big tree with a door in it: a Living Tree has a chest room below.
+do Build houses with a light, a table, a chair and walls, so townspeople move in.
+care Nights are much harder than days. Close your doors and stay inside until you have a sword and some armor.
+hard Possessed Armor, Wraiths and Werewolves come at night, and Wyverns fly high above.
+take Wood; Acorn; Fallen Star; Daybloom; Mushroom; Gel; Spear; Wooden Boomerang; Aglet; Climbing Claws; Radar; Umbrella
+blocks Dirt Block; Stone Block; Wood; Clay Block
+boss King Slime; Eye of Cthulhu
+
+= Underground
+also the underground layer
+npcs Underground
+scene underground
+map 2
+spot underground
+cast Red Slime hop FF8080; Giant Worm none; Blue Jellyfish none; Skeleton walk
+about The first layer below the grass: brown dirt, short tunnels and your first ores.
+ready Bring a stack of torches, some Rope and a pickaxe. Copper or Tin armor is enough to start.
+find Dig down anywhere, or walk into a cave. The wall behind you turns from sky to dirt.
+do Mine Iron Ore or Lead Ore first. An anvil and good tools come from it.
+do Break every pot. They hold torches, ropes, potions and coins.
+do Break each red crystal heart. A Life Crystal gives 20 more health for good.
+do Look for wooden cabins. Each one has a chest.
+care Pressure plates set off darts, boulders and explosives. Look for them on cave floors.
+care Never dig straight down without a rope or a way to break your fall.
+hard New ores appear down here once you smash altars with the Pwnhammer.
+take Iron Ore; Lead Ore; Silver Ore; Tungsten Ore; Life Crystal; Hermes Boots; Magic Mirror; Cloud in a Bottle; Band of Regeneration; Extractinator
+blocks Dirt Block; Stone Block; Clay Block; Silt Block
+
+= Snow biome
+also Snow; Snow Biome; snow biome
+npcs Snow; Blizzard
+scene snow
+map 12
+spot snow
+pylon Snow Pylon
+water in the Snow biome
+cast Ice Slime hop; Penguin walk; Frozen Zombie walk
+about Snowfields and boreal trees over deep ice caves. By day it's nearly as calm as the Forest.
+ready Go as soon as you like by day. At night the Frozen Zombies hit a little harder than ordinary ones.
+find On one side of the world, usually the same side as the Dungeon. The ground turns white.
+do Chop Boreal Wood and gather Shiverthorn for potions.
+do Use it as the way down to the Ice caves, where the better loot is.
+care In a blizzard the wind pushes you, and it's hard to see.
+hard Blizzards bring the Ice Golem. It drops the Frost Core for Frost armor.
+take Boreal Wood; Shiverthorn; Snow Block; Frost Core
+blocks Snow Block; Ice Block; Slush Block
+
+= Desert
+also the Desert biome
+npcs Desert; Sandstorm
+scene desert
+map 10
+spot desert
+pylon Desert Pylon
+water in the Desert
+cast Vulture fly; Sand Slime hop
+about Wide dunes with cactus, vultures and antlions waiting in the sand.
+ready Wait until you have a bow or another ranged weapon. Antlions sit still and spit sand, so shoot them from a distance.
+find Look for a wide stretch of sand away from the sea. The biggest one has a cave mouth leading to the Underground Desert.
+do Cut Cactus for early armor, a sword and a pickaxe.
+do Dig up Sand Block for Glass and bottles.
+do Look for the tip of a Pyramid sticking out of the sand. Not every world has one, and its chest is worth the trip.
+care Sand falls when nothing holds it up. Dig from the top, not from below.
+care A sandstorm blinds you, pushes you around and brings tougher enemies.
+hard Mummies walk the sand, and a sandstorm brings Sand Sharks and the Sand Elemental, which drops the Forbidden Fragment.
+take Cactus; Waterleaf; Sand Block; Antlion Mandible; Flying Carpet; Pharaoh's Robe; Forbidden Fragment
+blocks Sand Block; Hardened Sand Block; Sandstone Block
+
+= Ocean
+also the Ocean biome; the sea
+npcs Ocean
+scene ocean
+map 11
+spot ocean
+pylon Ocean Pylon
+water at the Ocean
+cast Crab walk; Crab walk
+about The sea at both ends of the world. Good fishing, palm trees and the Angler, asleep on the beach.
+ready Fine to visit early. Stay out of deep water until you can fight Sharks and breathe for longer.
+find Walk left or right until the land ends. There's one on each side.
+do Wake the Angler. He'll give you one fishing quest a day.
+do Dive for Water Chests. They hold Flipper, Breathing Reed and Trident.
+do Pick up Coral, Seashell and Starfish on the sand and the seabed.
+care Sharks and jellyfish are fast in water and you aren't. Gills Potion and Flipper help a lot.
+hard Duke Fishron rises if you fish here with a Truffle Worm.
+take Palm Wood; Coral; Seashell; Starfish; Flipper; Breathing Reed; Trident; Water Walking Boots; Shark Fin
+blocks Sand Block; Shell Pile
+boss Duke Fishron
+
+= Hidden places
+also Living Tree; Living Trees; Pyramid; Pyramids; Enchanted Sword Shrine; Living Mahogany Tree; sword shrine; sword shrines; Underground Cabin
+scene underground
+map 2
+spot underground
+cast Skeleton walk
+about Small structures that are easy to walk past. Not every world has all of them.
+ready Look for them as you explore. Most can be opened with your first tools.
+find Living Tree: a giant tree on the surface of the Forest. Its hollow trunk leads down to a chest.
+find Pyramid: a sandstone tip in the Desert. Dig in from the top and follow the corridor down.
+find Sword shrine: a small round cave underground with a sword stuck in a stone, often below a narrow shaft.
+find Living Mahogany Tree: its trunk and roots run through the Jungle and hide Ivy Chests.
+find Cabin: a few rooms of wood or stone in any cave. It has furniture you can take and a chest.
+do Open the Living Tree's chest for the Finch Staff, the first summoner weapon most players find.
+do Try every sword shrine. Most swords are fakes, but a real one gives the Enchanted Sword or, rarely, Terragrim.
+do Take a Pyramid's chest for the Flying Carpet, Sandstorm in a Bottle or Pharaoh's clothes.
+care A Pyramid is full of sand. Falling sand can bury you, so keep digging tools ready.
+take Finch Staff; Living Wood Wand; Leaf Wand; Enchanted Sword; Terragrim; Flying Carpet; Sandstorm in a Bottle; Pharaoh's Mask
+
+= Caverns
+also Cavern; the caverns; the cavern layer
+npcs Caverns
+scene caverns
+map 32
+spot caverns
+pylon Cavern Pylon
+water in the caverns
+cast Skeleton walk; Cave Bat fly; Undead Miner walk
+about The deep stone layer, and the biggest part of any world. Gems, gold and most small biomes are hidden here.
+ready Wear at least Iron or Lead armor, better Silver or Gold. Bring Rope, a Lesser Healing Potion or two and 100 torches.
+find Keep going down past the Underground layer until the dirt turns to grey stone.
+do Mine Gold Ore or Platinum Ore for the last armor before the evil biomes.
+do Open every Gold Chest. Hermes Boots, Magic Mirror and Cloud in a Bottle are all in them.
+do Collect gems for hooks and staffs. A Grappling Hook changes how you explore.
+do Break crystal hearts until you have 400 health.
+care Lava starts near the bottom. Look down before you jump, and keep water in mind: together they make Obsidian.
+care Skeletons, Giant Worms and Cave Bats come from every side. Block tunnels behind you when you need to rest.
+hard Mimics pretend to be chests, and Cobalt Ore, Mythril Ore, Adamantite Ore and their twins appear after you smash altars.
+take Gold Ore; Platinum Ore; Life Crystal; Diamond; Ruby; Emerald; Sapphire; Topaz; Amethyst; Hermes Boots; Lava Charm; Star Cloak
+blocks Stone Block; Silt Block; Obsidian
+
+= Ice caves
+also Underground Snow; the underground Snow biome; Ice biome; Underground Ice
+npcs Underground Snow
+scene icecave
+map 4
+spot icecave
+water in the Snow biome
+cast Ice Bat fly; Undead Viking walk; Snow Flinx walk
+about Blue ice below the Snow biome, with its own chests and slippery floors.
+ready Silver or Gold armor is comfortable. Bring a hook, because ice is slippery and thin ice breaks.
+find Dig or climb down anywhere in the Snow biome.
+do Open Frozen Chests for Ice Blade, Ice Boomerang, Ice Skates and Blizzard in a Bottle.
+do Fight Snow Flinxes for Flinx Fur. It makes an early summoner set.
+do Dig Slush Block and put it through an Extractinator for ores, gems and coins.
+care Thin ice shatters when you land on it. Ice Skates stop that.
+hard Ice Elementals, Icy Mermen and Pigrons live here, and any enemy can drop the Frozen Key.
+take Ice Blade; Ice Boomerang; Ice Skates; Blizzard in a Bottle; Flurry Boots; Snowball Cannon; Ice Mirror; Flinx Fur; Frozen Key
+blocks Ice Block; Slush Block; Snow Block
+
+= Underground Desert
+also Underground Desert deposits; desert deposit; desert deposits; Desert deposit; Desert deposits
+npcs Underground Desert
+scene udesert
+map 16
+spot udesert
+pylon Desert Pylon
+cast Antlion Charger walk; Antlion Swarmer fly
+about A maze of sandstone tunnels full of antlion eggs. It's the place for Amber and Desert Fossil.
+ready Go in with Gold or Platinum armor. Something that hits several enemies helps, because they come in swarms.
+find Enter by the wide pit in the biggest Desert. It reaches down into the Caverns.
+do Mine Desert Fossil and put it in an Extractinator. It gives Sturdy Fossil for Fossil armor, and sometimes Amber.
+do Open Sandstone Chests for Magic Conch, Storm Spear, Thunder Zapper and Ancient Chisel.
+do Collect Antlion Mandible from Antlion Swarmers and Chargers.
+care Antlion Chargers and Swarmers wake up in groups. Fight them in a narrow tunnel.
+care Bright pulsing eggs hatch more antlions when you break them.
+hard Ghouls, Basilisks, Lamias and Sand Poachers move in, and the Desert Key can drop.
+take Amber; Desert Fossil; Sturdy Fossil; Magic Conch; Storm Spear; Thunder Zapper; Ancient Chisel; Snake Charmer's Flute; Antlion Mandible; Desert Key
+blocks Sandstone Block; Hardened Sand Block; Desert Fossil
+
+= Floating islands
+also Floating Island; Floating Islands; floating islands; floating island; Sky; Sky Island
+npcs Sky
+scene sky
+map 33
+spot sky
+water high in the sky
+cast Harpy fly; Harpy fly
+about Small islands of cloud high above the surface, each with a house and a chest.
+ready You need a way up, and a bow for the Harpies. They shoot feathers and knock you off.
+find Go straight up from the surface. A Gravitation Potion lets you fall upwards and fly along the sky until you see one.
+find Without the potion, climb with Rope or build a tower, then walk along a bridge of platforms.
+do Open Skyware Chests for Starfury, Lucky Horseshoe, Shiny Red Balloon and Celestial Magnet.
+do Mine a few Cloud blocks. Landing on Cloud never hurts.
+do Fish in the lakes some islands have. Sky Crate comes from there.
+care It's a long fall. Keep a Lucky Horseshoe or a Featherfall Potion with you.
+hard Wyverns circle up here. They drop Soul of Flight, which makes wings.
+take Starfury; Lucky Horseshoe; Shiny Red Balloon; Celestial Magnet; Fledgling Wings; Sky Mill; Feather; Soul of Flight
+blocks Cloud; Rain Cloud; Sunplate Block
+
+= The Corruption
+also Corruption; Underground Corruption; Corrupt; Demon Altar; Demon Altars; Shadow Orb; Shadow Orbs; Corrupt Desert; Corrupt Cave Desert; Corrupt Ice
+npcs The Corruption; Underground Corruption; Corrupt Desert; Corrupt Cave Desert; Corrupt Ice
+scene corruption
+map 6
+spot evil
+water in the Corruption
+cast Eater of Souls fly; Eater of Souls fly
+about A dying purple land with deep vertical chasms. Your world has this or The Crimson, not both.
+ready Wear Gold or Platinum armor and carry a bow. Bring bombs or a hammer for the Shadow Orbs.
+find Purple grass on the surface. Chasms drop straight down, and glowing Shadow Orbs lie at the bottom.
+do Smash Shadow Orbs. They give Musket, Vilethorn, Ball O' Hurt and more, and every third one wakes Eater of Worlds.
+do Collect Rotten Chunk, Vile Mushroom and Deathweed.
+do After the boss, craft the Nightmare Pickaxe. It can mine Ebonstone Block and Hellstone.
+care Eaters of Souls fly through the chasms with you. Put platforms across the shaft and fight from there.
+care Falling is the biggest danger. Use Rope or platforms all the way down.
+hard It spreads through grass, stone, sand and ice. Dig a gap six blocks wide around places you care about.
+hard Deep down, enemies drop Soul of Night and Cursed Flame. Corrupt Mimics and the Corruption Key are here too.
+take Musket; Vilethorn; Ball O' Hurt; Band of Starpower; Shadow Scale; Demonite Ore; Rotten Chunk; Deathweed; Soul of Night; Cursed Flame; Corruption Key
+blocks Ebonstone Block; Ebonsand Block; Purple Ice Block; Ebonwood
+boss Eater of Worlds
+
+= The Crimson
+also Crimson; Underground Crimson; Crimson Heart; Crimson Altar; Crimson Altars; Crimson Desert; Crimson Cave Desert; Crimson Ice; Crimson Hearts
+npcs The Crimson; Underground Crimson; Crimson Desert; Crimson Cave Desert; Crimson Ice
+scene crimson
+map 7
+spot crimson
+water in the Crimson
+cast Crimera fly; Face Monster walk; Blood Crawler walk
+about Red flesh and bone with wide, winding caves. Your world has this or The Corruption, not both.
+ready Wear Gold or Platinum armor. Its enemies hit harder than those of The Corruption, but the caves are easier to walk.
+find Red grass on the surface. A cave opens into tunnels, with a beating Crimson Heart at the end of each.
+do Smash the hearts with a hammer or bombs. They give The Undertaker, The Rotted Fork, Crimson Rod and Panic Necklace. Every third one wakes Brain of Cthulhu.
+do Collect Vertebra, Vicious Mushroom and Deathweed.
+do After the boss, craft the Deathbringer Pickaxe. It can mine Crimstone Block and Hellstone.
+care Face Monsters and Crimeras hit hard early on. Fight at the cave's mouth, where you can step back.
+hard It spreads like The Corruption. Dig a gap six blocks wide around places you care about.
+hard Deep down, enemies drop Soul of Night and Ichor. Crimson Mimics and the Crimson Key are here too.
+take The Undertaker; The Rotted Fork; Crimson Rod; Panic Necklace; Tissue Sample; Crimtane Ore; Vertebra; Deathweed; Soul of Night; Ichor; Crimson Key
+blocks Crimstone Block; Crimsand Block; Red Ice Block; Shadewood
+boss Brain of Cthulhu
+
+= Jungle
+also The Jungle; the Jungle biome
+npcs The Jungle
+scene jungletop
+map 9
+spot jungle
+pylon Jungle Pylon
+water in the Jungle
+cast Jungle Slime hop 8FD75D; Jungle Bat fly
+about Thick green forest on mud. Even its surface is dangerous when you're new.
+ready Wear Silver or Gold armor for the surface, and more before you go below it.
+find On the side of the world opposite the Dungeon. The grass is bright green and the ground is mud.
+do Chop Rich Mahogany and pick Moonglow at night.
+do Look for cave mouths that lead to the Underground Jungle, where most of the good things are.
+do Fish here. Jungle water has its own crates and weapons.
+care Piranhas live in every pool. Don't swim to escape.
+care Snatchers and Man Eaters reach out of the walls on long vines.
+hard Giant Tortoises spin into you for huge damage. Derplings and Giant Flying Foxes are no easier.
+take Rich Mahogany; Moonglow; Bamboo; Mango; Pineapple; Jungle Rose
+blocks Mud Block; Rich Mahogany
+
+= Underground Jungle
+also Jungle Shrine; Jungle shrine; jungle shrines; Jungle shrines; jungle shrine
+npcs Underground Jungle
+scene ujungle
+map 13
+spot ujungle
+water in the Jungle
+cast Hornet fly; Hornet fly; Spiked Jungle Slime hop
+about The most dangerous place before the Dungeon, and one of the most rewarding all game.
+ready Wear armor from the evil biome's boss, or Gold with potions. A Bezoar or an Antidote for poison is worth a slot.
+find Go down through the Jungle's caves. It reaches all the way to the Underworld.
+do Fight Hornets for Stinger, and break glowing green plants for Jungle Spores. With Vine they make Jungle armor and Blade of Grass.
+do Open Ivy Chests in small shrines for Feral Claws, Anklet of the Wind and Boomstick.
+do Look for a Bee Hive, and for the brown brick of the Jungle Temple so you know where it is later.
+care Hornets shoot poison from off screen. Kill them first.
+care Open water and mud slow you. Clear a flat path before any fight.
+hard Chlorophyte Ore grows in the mud, and Life Fruit appears after a mechanical boss.
+hard After all three mechanical bosses a pink bulb grows here. Breaking it wakes Plantera, so build an arena first.
+take Stinger; Vine; Jungle Spores; Nature's Gift; Feral Claws; Anklet of the Wind; Boomstick; Staff of Regrowth; Chlorophyte Ore; Life Fruit; Jungle Key; Turtle Shell
+blocks Mud Block; Hive; Rich Mahogany
+boss Queen Bee; Plantera
+
+= Bee Hive
+also Bee Hives; beehive; beehives; the beehives; Hives
+scene hive
+map 13
+spot hive
+water in honey
+cast Hornet fly; Bee fly; Bee fly; Bee fly
+about A big yellow nest full of honey in the Underground Jungle. Queen Bee's Larva is inside.
+ready Come with armor from the evil biome's boss and about 200 health or more if you plan to break the Larva.
+find Look for a round shape of yellow Hive blocks in the Underground Jungle. Most worlds have several.
+do Stand in honey. It heals you faster, also for a while after you leave it.
+do Fill buckets with honey, and touch it to water for Honey Block.
+do Build platforms, then break the Larva to fight Queen Bee.
+care The Larva breaks from any hit, even a stray arrow or a boulder. Be ready before you go near it.
+care Hive blocks can let out bees and honey when you mine them.
+take Honey Bucket; Hive; Honey Block; Bee Wax; Bottled Honey; Beenade
+blocks Hive; Honey Block
+boss Queen Bee
+
+= Glowing Mushroom biome
+also Glowing Mushroom biomes; Surface Mushroom; Underground Mushroom; Mushroom biome; mushroom biome
+npcs Surface Mushroom; Underground Mushroom
+scene mushroom
+map 21
+spot mushroom
+pylon Mushroom Pylon
+water in a Glowing Mushroom biome
+cast Anomura Fungus walk; Spore Bat fly
+about Caves of mud that glow blue, with mushrooms as tall as trees.
+ready Safe enough with Silver or Gold armor. It's one of the calmer places in the Caverns.
+find Follow the blue light in the Caverns. Mushroom grass grows only on mud.
+do Pick Glowing Mushroom. It makes Healing Potion with a Lesser Healing Potion.
+do Take some Mushroom Grass Seeds and grow your own on mud, wherever you like.
+do Open the chests here for the Shroom Minecart.
+care Spore enemies fly at you slowly. Keep moving and shoot them.
+hard Grow this biome on the surface and build a house in it. The Truffle moves in and sells the Autohammer.
+hard Catch the Truffle Worm underground with a Bug Net. It's the bait for Duke Fishron.
+take Glowing Mushroom; Mushroom Grass Seeds; Shroom Minecart; Truffle Worm; Autohammer
+blocks Mud Block
+boss Duke Fishron
+
+= Granite cave
+also Granite; Granite Cave; Granite caves; Granite Caves
+npcs Granite
+scene granite
+map 17
+spot granite
+cast Granite Golem walk; Granite Elemental fly
+about Dark blue stone in smooth, flat shapes. Small, quiet and full of armored enemies.
+ready Gold armor is enough. Its enemies block hits, so bring something that hits often.
+find Watch for near-black blue walls in the Caverns. Most worlds have several.
+do Fight Granite Golems and Granite Elementals for Geode, Granite Block and the Night Vision Helmet.
+do Take Granite Block for one of the best looking building sets.
+care Granite Golems can't be hurt for two seconds while they crouch behind their arms. Wait, then hit.
+take Granite Block; Geode; Night Vision Helmet
+blocks Granite Block; Smooth Granite Block
+
+= Marble cave
+also Marble; Marble Cave; Marble caves; Marble Caves
+npcs Marble
+scene marble
+map 18
+spot marble
+cast Hoplite walk; Hoplite walk
+about Bright white caves where Greek soldiers still stand guard.
+ready Gold armor is enough. Hoplites throw javelins from far away, so close the distance or hide behind a corner.
+find White walls and tall open spaces in the Caverns.
+do Fight Hoplites for Gladiator armor, Gladius and Javelin.
+do Take Marble Block for building.
+care Hoplites come in groups and hold their shields up while they advance.
+hard Medusa turns you to stone when you look at her. Turn away as she glows, or use a Pocket Mirror.
+take Marble Block; Gladiator Helmet; Gladiator Breastplate; Gladiator Leggings; Gladius; Javelin; Medusa Head; Pocket Mirror
+blocks Marble Block; Smooth Marble Block
+
+= Spider cave
+also Spider Nest; Spider Cave; Spider caves; Spider Caves; Spider cave
+npcs Spider Nest
+scene spider
+map 19
+spot spider
+cast Wall Creeper walk; Wall Creeper walk
+about Caves wrapped in webs. Wall Creepers drop from the ceiling as soon as you walk in.
+ready Wear Gold armor and bring something that reaches the ceiling. Go back out if more than two attack at once.
+find Thick cobwebs in the Caverns. The walls behind them stay dark.
+do Free the Stylist if you find her stuck in a web. She moves into your town.
+do Cut Cobweb for Silk, and open the Web Covered Chest for the Web Slinger.
+care Webs slow you to a crawl. Swing your weapon to clear them before you go on.
+care Spiders poison you. An Antidote or Bezoar helps.
+hard Black Recluses hit very hard, but their Spider Fang makes Spider armor, the best early set for summoners.
+take Cobweb; Web Slinger; Web Covered Chest; Spider Fang; Poison Staff
+blocks Cobweb; Stone Block
+
+= Graveyard
+also graveyard; a Graveyard; Graveyards
+npcs Graveyard
+scene graveyard
+map 27
+spot forest
+cast Ghost fly; Zombie walk; Raven fly
+about A foggy place you make yourself, out of enough tombstones close together.
+ready Any time. It's as safe as the ground below it, plus ghosts.
+find It appears around seven tombstones that stand close together, whether you died there or placed them.
+do Collect tombstones and place them where you want it. Each Sunflower nearby takes one more tombstone.
+do Ask your townspeople what they sell. Some have extra things in a Graveyard, such as the Cyborg's Echo Block.
+do Look for Abigail's Flower growing beside the graves.
+care Zombies, Ghosts and Demon Eyes come here even by day, so don't let one grow in your town by accident.
+take Abigail's Flower; Tombstone; Gravedigger's Shovel; Echo Block
+blocks Tombstone; Grave Marker; Headstone
+
+= Meteorite crash
+also Meteor; Meteorite biome; a fallen meteor; Meteorite Crash
+npcs Meteor
+scene meteor
+map 26
+spot meteor
+cast Meteor Head fly; Meteor Head fly
+about A crater of glowing rock that falls from the sky, and the way to your first magic and space weapons.
+ready You need a Tungsten Pickaxe or better. Bring an Obsidian Skull, because the rock burns your feet.
+find The first one lands after you beat Eater of Worlds or Brain of Cthulhu. Later ones can fall on any night at midnight. Search the surface, and look on your map.
+do Mine all the Meteorite you can. It makes Meteor armor, Space Gun and the Phaseblades.
+do Dig in from the side in small steps, and mine from a spot of ordinary dirt.
+care Meteor Heads fly through walls and keep coming until most of the rock is gone.
+care Touching Meteorite burns you unless you wear an Obsidian Skull.
+take Meteorite; Meteorite Bar; Space Gun; Star Cannon; Meteor Hamaxe; Obsidian Skull
+blocks Meteorite; Meteorite Brick
+
+= Aether
+also the Aether; Shimmer; The Aether; Shimmer biome
+scene aether
+map 22
+spot aether
+cast Faeling fly; Faeling fly; Faeling fly
+about A hidden cave with a pool of Shimmer, a liquid that turns one thing into another.
+ready You can go as soon as you can travel the Caverns safely.
+find Far out toward the edge of the world, on the same side as the Jungle, about as deep as the Caverns. Follow the pink and purple glow.
+do Throw items in. Many turn into something else, and crafted things fall apart into what they were made of.
+do Drop in boss souvenirs, pets and torches just to see. The Wiki tab says what an item turns into.
+do Push a townsperson in for a new look.
+do Use permanent boosts made by Shimmer, such as Vital Crystal from a Life Crystal and Arcane Crystal from a Mana Crystal.
+care Falling in makes you sink through the ground until you reach open space below. It's harmless.
+hard After Moon Lord more things can be changed, such as the Rod of Discord into the Rod of Harmony.
+take Aetherium Block; Vital Crystal; Arcane Crystal; Aegis Fruit; Ambrosia; Gummy Worm; Galaxy Pearl; Rod of Harmony; Shellphone
+blocks Aetherium Block
+
+= The Dungeon
+also Dungeon; Dungeons
+npcs The Dungeon
+scene dungeon
+map 5
+spot dungeon
+water in the Dungeon
+cast Angry Bones walk; Cursed Skull fly; Dark Caster walk
+about A huge brick maze full of skeletons, traps and locked chests. Its guardian keeps you out until you beat Skeletron.
+ready Beat Skeletron first. Jungle, Molten or evil boss armor is right for the rooms below.
+find A tower of blue, green or pink brick near the edge of the world, on the side opposite the Jungle. The Old Man stands at the door.
+do Talk to the Old Man at night to fight Skeletron.
+do Collect every Golden Key. Each one opens a locked Gold Chest with Muramasa, Cobalt Shield, Handgun and more.
+do Find the Shadow Key. It opens the Shadow Chests of The Underworld.
+do Search bookshelves for the Water Bolt, and take Bone, an Alchemy Table and a Bewitching Table home.
+do Free the Mechanic. She sells wire.
+care Go in before Skeletron is beaten and a Dungeon Guardian kills you in one hit.
+care Watch for spikes, dart traps and floors that give way. Casters shoot through walls.
+hard After Plantera new enemies arrive with Ectoplasm, Paladin's Hammer, Magnet Sphere and more. This is the best farming place of late Hardmode.
+hard The five biome chests open with keys from their biomes, once Plantera is beaten.
+hard After Golem four Lunatic Cultist followers stand at the entrance. Beating them starts the last chapter.
+take Muramasa; Cobalt Shield; Aqua Scepter; Blue Moon; Magic Missile; Valor; Handgun; Shadow Key; Water Bolt; Bone; Alchemy Table; Bewitching Table; Ectoplasm
+blocks Blue Brick; Green Brick; Pink Brick; Spike
+boss Skeletron; Lunatic Cultist
+
+= The Underworld
+also Underworld
+npcs The Underworld
+scene underworld
+map 3
+spot underworld
+pylon Underworld Pylon
+water in lava
+cast Fire Imp walk; Demon fly; Lava Slime hop
+about Lakes of lava under a ceiling of ash, at the very bottom of the world.
+ready Wear armor from the evil biome's boss or the Jungle. Drink an Obsidian Skin Potion and lava can't hurt you.
+find Dig straight down to the bottom. A narrow shaft with Rope from your base makes every later trip quick.
+do Mine Hellstone with a Nightmare Pickaxe or Deathbringer Pickaxe. With Obsidian it makes Molten armor.
+do Pick up a Hellforge from the ruined houses. You need it to smelt Hellstone Bar.
+do Open Shadow Chests with the Shadow Key for Sunfury, Flamelash, Dark Lance and Hellwing Bow.
+do Build one long, flat bridge above the lava. You'll need it for Wall of Flesh.
+care Throwing or losing a Guide Voodoo Doll in lava starts Wall of Flesh at once and ends the easy part of the game. Demons that carry one drop it when they die.
+care Mining Hellstone lets out lava. Water is no help here, because it dries up.
+hard Red Devils appear after a mechanical boss, and drop the Unholy Trident and Fire Feather.
+take Hellstone; Obsidian; Hellforge; Fireblossom; Sunfury; Flamelash; Dark Lance; Hellwing Bow; Guide Voodoo Doll; Living Fire Block; Fire Feather
+blocks Ash Block; Hellstone; Obsidian Brick; Hellstone Brick
+boss Wall of Flesh
+
+= The Hallow
+late yes
+also Hallow; Underground Hallow; Hallow Desert; Hallow Cave Desert; Hallow Ice; the Hallow
+npcs The Hallow; Underground Hallow; Hallow Desert; Hallow Cave Desert; Hallow Ice
+scene hallow
+map 8
+spot hallow
+pylon Hallow Pylon
+water in the Hallow
+cast Pixie fly; Unicorn walk; Gastropod fly
+about A bright land of pastel trees, unicorns and rainbows. It's prettier than The Corruption, and nearly as deadly.
+ready Wear Cobalt or Palladium armor, better Mythril. Below ground, expect to need more.
+find It appears across the world the moment Wall of Flesh dies, usually opposite a new stripe of the evil biome.
+do Collect Pixie Dust from Pixies and Unicorn Horn from Unicorns.
+do Go underground for Soul of Light and Crystal Shard. Nearly every strong Hardmode recipe needs one of them.
+do Fight Chaos Elementals for the Rod of Discord, the best way to move in the game.
+do Break a pink Gelatin Crystal to get what summons Queen Slime.
+care Unicorns charge faster than you can run. Jump over them or fight from a platform.
+care Gastropods shoot lasers from above at night.
+hard It spreads as the evil biomes do, but it never harms your town. Townspeople can live here.
+hard At night, after Plantera, a Prismatic Lacewing flies here. Killing it calls Empress of Light.
+take Pixie Dust; Unicorn Horn; Soul of Light; Crystal Shard; Rod of Discord; Blessed Apple; Gelatin Crystal; Prismatic Lacewing; Hallowed Key; Light Shard
+blocks Pearlstone Block; Pearlsand Block; Pink Ice Block; Pearlwood
+boss Queen Slime; Empress of Light
+
+= Jungle Temple
+late yes
+also The Temple; the Temple; Lihzahrd Temple; Temple
+npcs The Temple
+scene temple
+map 14
+spot temple
+cast Lihzahrd walk; Flying Snake fly
+about A sealed brick fortress in the Underground Jungle, full of traps. Golem waits in its last room.
+ready Beat Plantera first. Turtle, Shroomite, Spectre or Spooky armor is right for this place.
+find A large block of brown Lihzahrd Brick somewhere in the Underground Jungle. Its door opens with the Temple Key that Plantera drops.
+do Follow the corridors to the big room with the altar.
+do Collect Lihzahrd Power Cell from chests and enemies. Each one lets you fight Golem once.
+do Take Solar Tablet Fragment. Eight of them make a Solar Tablet, which starts a Solar Eclipse.
+do Keep the traps you find. They're the strongest in the game.
+care Pressure plates shoot flames, spears and spiky balls. A Wire Cutter makes every trap safe.
+care Flying Snakes and Lihzahrds chase you through narrow halls. Clear each room before the next.
+take Temple Key; Lihzahrd Power Cell; Solar Tablet Fragment; Lihzahrd Furnace; Super Dart Trap; Flame Trap; Spiky Ball Trap; Spear Trap; Picksaw
+blocks Lihzahrd Brick; Wooden Spike
+boss Golem

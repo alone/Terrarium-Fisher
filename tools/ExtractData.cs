@@ -15,7 +15,7 @@ using Terraria.GameContent.ItemDropRules;
 using Terraria.ID;
 using Terraria.Localization;
 
-public static class ExtractData
+public static partial class ExtractData
 {
     const BindingFlags All = BindingFlags.Public | BindingFlags.NonPublic | BindingFlags.Instance | BindingFlags.Static;
     static StreamWriter o;
@@ -60,18 +60,20 @@ public static class ExtractData
         using (o = new StreamWriter(output, false, new UTF8Encoding(false)))
         {
             o.NewLine = "\n";
-            // Three parts, so extract.bat can run them side by side.
+            // Separate parts, so extract.bat can run them side by side.
             if (part == "facts")
             {
                 Line("version", typeof(Terraria.Main).Assembly.GetName().Version);
                 Step("items", Items); Step("recipes", Recipes); Step("npcs", Npcs); Step("drops", Drops); Step("any", Anywhere);
-                Step("fish", Fish); Step("shimmer", Shimmer); Step("sets", Sets);
+                Step("fish", Fish); Step("shimmer", Shimmer); Step("sets", Sets); Step("tiles", Tiles); Step("shots", Shots);
             }
             else
             {
                 Terraria.Main.netMode = 0; Terraria.Main.myPlayer = 0;
                 Terraria.Main.player[0] = player = new Player(); player.active = true;
-                if (part == "shops") Step("shops", Shops); else { share = part[4] - '0'; Step("bags", Bags); }
+                if (part == "mobs") Step("mobs", Mobs); else if (part == "moods") Step("moods", Moods); else if (part.StartsWith("arrivals")) { share = part[8] - '0'; Step("arrivals", Arrivals); }
+                else if (part.StartsWith("weapons")) Weapons(part[7] - '0', 4, null, output + ".bin");
+                else if (part == "angler") Step("angler", Angler); else if (part == "modifiers") Step("modifiers", Modifiers); else if (part == "shops") Step("shops", Shops); else { share = part[4] - '0'; Step("bags", Bags); }
             }
         }
     }
@@ -327,7 +329,7 @@ public static class ExtractData
 
     // ---- crates and bags: open each one many times and count what falls out
 
-    static int share; // bags1 to bags4 each open a quarter of the bags
+    static int share; // which piece of a part this is: bags1 to bags4 each open a quarter of the bags
 
     static void Bags()
     {

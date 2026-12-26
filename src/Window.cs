@@ -40,7 +40,7 @@ public class MainWindow
 
     public readonly Window Window;
     public readonly Pond Pond = new Pond();
-    readonly Engine engine; readonly Hub hub; readonly HotkeysTab hotkeys; readonly WikiTab wiki; readonly BossesTab bosses;
+    readonly Engine engine; readonly Hub hub; readonly HotkeysTab hotkeys; readonly WikiTab wiki; readonly BossesTab bosses; readonly BiomesTab biomes; readonly MobsTab mobs; readonly PeopleTab people; readonly EventsTab events;
     readonly string savePath;
     readonly Stats stats = new Stats();
     readonly Dictionary<int, ItemView> items = new Dictionary<int, ItemView>();
@@ -118,23 +118,27 @@ public class MainWindow
 
         hub = new Hub { Window = Window, Stats = stats, Save = Save };
         string known; stats.Other.TryGetValue("game", out known); engine.KnownExe = known;
-        hotkeys = new HotkeysTab(hub, engine); wiki = new WikiTab(hub); bosses = new BossesTab(hub);
-        tabs = new[] { "FishingTab", "HotkeysTab", "WikiTab", "BossesTab" }.Select(n => Get<RadioButton>(n)).ToArray();
-        pages = new[] { "FishingPage", "HotkeysPage", "WikiPage", "BossesPage" }.Select(n => Get<FrameworkElement>(n)).ToArray();
-        for (int n = 0; n < 4; n++) { int at = n; tabs[n].Checked += delegate { ShowPage(at); }; }
+        hotkeys = new HotkeysTab(hub, engine); wiki = new WikiTab(hub); bosses = new BossesTab(hub); biomes = new BiomesTab(hub); mobs = new MobsTab(hub); people = new PeopleTab(hub); events = new EventsTab(hub);
+        tabs = new[] { "FishingTab", "HotkeysTab", "WikiTab", "BossesTab", "BiomesTab", "MobsTab", "PeopleTab", "EventsTab" }.Select(n => Get<RadioButton>(n)).ToArray();
+        pages = new[] { "FishingPage", "HotkeysPage", "WikiPage", "BossesPage", "BiomesPage", "MobsPage", "PersonsPage", "EventsPage" }.Select(n => Get<FrameworkElement>(n)).ToArray();
+        for (int n = 0; n < tabs.Length; n++) { int at = n; tabs[n].Checked += delegate { ShowPage(at); }; }
         LabelTabs(); hub.Refreshed += LabelTabs;
         hub.Refreshed += delegate { Pictures p = hub.Pictures; System.Threading.ThreadPool.QueueUserWorkItem(delegate { Pond.Shoal = Shoal.Select(p.ItemSprite).Where(s => s != null).ToArray(); }); };
         hub.OpenItem = i => { Go(2); wiki.Open(i); };
         hub.OpenBoss = b => { Go(3); bosses.Open(b); };
+        hub.OpenBiome = b => { Go(4); biomes.Open(b); };
+        hub.OpenMob = m => { Go(5); mobs.Open(m); };
+        hub.OpenPerson = p => { Go(6); people.Open(p); };
+        hub.OpenAffair = a => { Go(7); events.Open(a); };
         Get<Button>("Status").Click += delegate { Go(0); };
         Window.PreviewKeyDown += (s, e) =>
         {
             if (Keyboard.Modifiers != ModifierKeys.Control || hotkeys.Listening) return;
-            int n = e.Key - Key.D1; if (n < 0 || n > 3) return;
+            int n = e.Key - Key.D1; if (n < 0 || n >= tabs.Length) return;
             Go(n); e.Handled = true;
         };
         int first; string saved;
-        if (stats.Other.TryGetValue("tab", out saved) && int.TryParse(saved, out first) && first > 0 && first < 4) Go(first);
+        if (stats.Other.TryGetValue("tab", out saved) && int.TryParse(saved, out first) && first > 0 && first < tabs.Length) Go(first);
         Window.Loaded += delegate { hub.FindGame(known); };
         double room = SystemParameters.WorkArea.Height; if (Window.Height > room) Window.Height = Math.Max(Window.MinHeight, room);
 
@@ -164,22 +168,22 @@ public class MainWindow
 
     void ShowPage(int page)
     {
-        for (int n = 0; n < 4; n++) if (n != page) pages[n].Visibility = Visibility.Collapsed;
+        for (int n = 0; n < pages.Length; n++) if (n != page) pages[n].Visibility = Visibility.Collapsed;
         pages[page].Visibility = Visibility.Visible;
         pages[page].BeginAnimation(UIElement.OpacityProperty, Hub.Tween(0, 1, .2));
         stats.Other["tab"] = page.ToString();
         hotkeys.Listen(false); ShowStatus();
-        if (page == 2) wiki.Shown(); else if (page == 3) bosses.Shown();
+        if (page == 2) wiki.Shown(); else if (page == 3) bosses.Shown(); else if (page == 4) biomes.Shown(); else if (page == 5) mobs.Shown(); else if (page == 6) people.Shown(); else if (page == 7) events.Shown();
     }
 
     void LabelTabs()
     {
-        string[] names = { "Fishing", "Hotkeys", "Wiki", "Bosses" }; int[] icons = { 2294, 1326, 149, 43 };
-        for (int n = 0; n < 4; n++)
+        string[] names = { "Fishing", "Hotkeys", "Wiki", "Bosses", "Biomes", "Mobs", "NPCs", "Events" }; int[] icons = { 2294, 1326, 149, 43, hub.Wiki.Find("World Globe").Id, hub.Wiki.Find("Zombie Banner").Id, hub.Wiki.Find("Wooden Door").Id, hub.Wiki.Find("Bloody Tear").Id };
+        for (int n = 0; n < tabs.Length; n++)
         {
             StackPanel p = new StackPanel { Orientation = Orientation.Horizontal };
             BitmapSource b = hub.Pictures.Item(icons[n]);
-            if (b != null) { Image i = Hub.Picture(b, 24, 24); i.Margin = new Thickness(0, 0, 8, 0); p.Children.Add(i); }
+            if (b != null) { Image i = Hub.Picture(b, 24, 24); i.Margin = new Thickness(0, 0, 6, 0); p.Children.Add(i); }
             p.Children.Add(new TextBlock { Text = names[n], VerticalAlignment = VerticalAlignment.Center });
             tabs[n].Content = p; tabs[n].ToolTip = "Ctrl+" + (n + 1);
         }
@@ -190,7 +194,7 @@ public class MainWindow
     {
         Button b = Get<Button>("Status");
         b.Visibility = view.Fishing && tabs[0].IsChecked != true ? Visibility.Visible : Visibility.Collapsed;
-        b.Content = "Fishing: " + Get<TextBlock>("Headline").Text.ToLower();
+        string now = Get<TextBlock>("Headline").Text.ToLower(); b.Content = Window.ActualWidth < 1160 ? "Fishing" : "Fishing: " + now; AutomationProperties.SetName(b, "Fishing: " + now);
     }
 
     void Ui(Action a) { Window.Dispatcher.BeginInvoke(a); }

@@ -6,7 +6,7 @@ Silver Ore; Tungsten Ore	Mine it in deeper caves. Your world has one of the two.
 Gold Ore; Platinum Ore	Mine it deep underground. Your world has one of the two.
 Demonite Ore	A few veins lie deep underground. Most comes from Eye of Cthulhu and Eater of Worlds.
 Crimtane Ore	A few veins lie deep underground. Most comes from Eye of Cthulhu and Brain of Cthulhu.
-Meteorite	Mine a fallen meteor with a gold-level pickaxe or better. One can land after you smash a Shadow Orb or Crimson Heart.
+Meteorite	Mine a fallen meteor with a Tungsten Pickaxe or better. The first lands after you beat Eater of Worlds or Brain of Cthulhu.
 Hellstone	Mine it in the Underworld with a Nightmare or Deathbringer Pickaxe or better. It burns to touch and releases lava.
 Obsidian	Forms where water meets lava. Mine it with a gold-level pickaxe or better.
 Cobalt Ore; Palladium Ore	Appears underground in Hardmode after you break altars with the Pwnhammer. Needs a Hellstone-level pickaxe.
@@ -32,8 +32,8 @@ Silt Block	Dig it up underground.
 Ash Block	Dig it up in the Underworld.
 Granite Block	Dig it up in a Granite cave.
 Marble Block	Dig it up in a Marble cave.
-Ebonstone Block	Mine it in the Corruption with a gold-level pickaxe or better.
-Crimstone Block	Mine it in the Crimson with a gold-level pickaxe or better.
+Ebonstone Block	Mine it in the Corruption with a Nightmare or Deathbringer Pickaxe or better.
+Crimstone Block	Mine it in the Crimson with a Nightmare or Deathbringer Pickaxe or better.
 Pearlstone Block	Mine it in the Hallow with a Hellstone-level pickaxe or better.
 Purple Ice Block	Mine it where the Corruption meets the Snow biome.
 Red Ice Block	Mine it where the Crimson meets the Snow biome.
@@ -136,8 +136,9 @@ Maggot; Rat	Catch it with a {Bug Net} in a Graveyard.
 Pink Fairy; Green Fairy; Blue Fairy	Catch it with a {Bug Net}. Fairies appear underground and lead you to treasure.
 Faeling	Catch it with a {Bug Net} in the Aether, the Shimmer biome near the Jungle side of the world.
 *Bunny; *Squirrel	Catch it with a {Bug Net} underground, near gems.
-Angler Hat; Angler Vest; Angler Pants; Fuzzy Carrot; Golden Fishing Rod; Hotline Fishing Hook; Fin Wings; Super Absorbant Sponge; Honey Absorbant Sponge; Fish Hook; Minecarp; Fishing Bobber; Seaweed Planter; Life Preserver; Ship's Wheel; Compass Rose; Wall Anchor; Treasure Map; Ship in a Bottle; Goldfish Trophy; Bunnyfish Trophy; Swordfish Trophy; Sharkteeth Trophy	A reward from the Angler for bringing him his daily quest fish.
-High Test Fishing Line; Angler Earring; Tackle Box; Fish Finder; Bottomless Water Bucket; Golden Bug Net	A reward from the Angler for bringing him his daily quest fish.
+Angler Hat; Angler Vest; Angler Pants; Fuzzy Carrot; Golden Fishing Rod; Super Absorbant Sponge; Honey Absorbant Sponge; Fish Hook; Minecarp; Fishing Bobber; Seaweed Planter; Life Preserver; Ship's Wheel; Compass Rose; Wall Anchor; Treasure Map; Ship in a Bottle; Goldfish Trophy; Bunnyfish Trophy; Swordfish Trophy; Sharkteeth Trophy	A reward from the Angler for bringing him his daily quest fish.
+Hotline Fishing Hook; Fin Wings	A reward from the Angler for bringing him his daily quest fish, once Hardmode has begun.
+High Test Fishing Line; Angler Earring; Tackle Box; Bottomless Water Bucket; Golden Bug Net	A reward from the Angler for bringing him his daily quest fish.
 Mechanical Cart	Collect the three parts from the mechanical bosses in Expert mode.
 Shifting Sands Dye; Gel Dye; Martian Dye; Living Flame Dye; Living Rainbow Dye; Living Ocean Dye; Wisp Dye; Pixie Dye; Chlorophyte Dye; Unicorn Wisp Dye; Infernal Wisp Dye	The Dye Trader gives it in exchange for a {Strange Plant}.
 Music Box (*	Carry a blank {Music Box} while that music plays. After a while it records it.
@@ -171,4 +172,4 @@ Sakura Sapling; Yellow Willow Sapling; Fairy Glowstick; Squirrel Hook	Sold by th
 Silly Pink Balloon; Silly Green Balloon; Silly Purple Balloon; Silly Tied Balloon (Pink); Silly Tied Balloon (Green); Silly Tied Balloon (Purple)	Sold by the Party Girl while there's a party.
 Rainbow Boulder; Friendly Boulder	A rare find among the boulder traps underground.
 Defender Medal	Defend the Eternia Crystal in the Old One's Army event.
-Forest Pylon; Cavern Pylon; Desert Pylon; Jungle Pylon; Mushroom Pylon; Ocean Pylon; Snow Pylon; Underworld Pylon	Sold by most townspeople who are happy and live in that kind of place.
+Forest Pylon; Cavern Pylon; Desert Pylon; Jungle Pylon; Mushroom Pylon; Ocean Pylon; Snow Pylon; Underworld Pylon	Sold by almost anyone with a shop who lives in that kind of place with a neighbour nearby.

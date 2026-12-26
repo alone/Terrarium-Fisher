@@ -71,6 +71,7 @@ public class Item
 public class Need
 {
     public Item Item; public int Count; public string Any; public int[] Others = new int[0]; // Any: the group's name when others will do, such as "Any Wood"
+    public List<Need> Swaps;    // everything that does the same job, this one first; null when nothing else will do
     public string Label { get { return Any ?? Item.Name; } }
 }
 
@@ -83,24 +84,60 @@ public class Npc
 {
     public int Id, Type, Frames, Head; public string Name, Where; public bool Town, Boss;
     public string[] Life, Damage; public int Defence; // normal, expert, master
+    // Fields from the game's Bestiary. Push: how far a hit throws it back, in percent. Walk: the frames of its own animation, each with how long it stays.
+    public int Order, Stars, Ai, W, H, Value, Push, Kills, Becomes = -1, Face = -1, Alpha, Scale = 100, Drift, Turn = -1; public bool Hidden, Placeless; public HashSet<string> Is = new HashSet<string>();
+    public int[] Immune = new int[0], Causes = new int[0], Color, Walk = { 0, 60 }; public string Flavor, Key; public Item Banner, Catch, Gives;
+    // What makes this kind different from others of its name: "Small Bald Zombie".
+    public string Kind { get { return Key == null ? Name : Regex.Replace(Key, "(?<=[a-z0-9])(?=[A-Z])|(?<=[A-Z])(?=[A-Z][a-z])", " "); } }
 }
 
 public class Source
 {
-    public string Kind, Who, Detail; public double Chance = -1; public Npc Npc; public Item Item;
+    public string Kind, Who, Detail; public int Price; public double Chance = -1; public Npc Npc; public Item Item;
+}
+
+// What the Angler asks for, and what he pays. Odds, Lo and Hi are for the 1st, the 50th and the 150th quest; after that they stay.
+public class Quest { public Item Fish; public bool Hardmode, Boss; public string Place, Depth = ""; } // Boss: only after a first boss
+public class Pay { public Item Item; public string Kind; public bool Hardmode; public int From; public double[] Odds; public int[] Lo, Hi; }
+// In percent, except for the last three. Speed and Mana are better when they're below zero.
+public class Modifier
+{
+    public string Name; public int Damage, Knockback, Speed, Size, Shot, Mana, Crit, Tag, Pierce;
+    public List<KeyValuePair<string, string>> Does()
+    {
+        List<KeyValuePair<string, string>> all = new List<KeyValuePair<string, string>>(); Action<int, string, string> add = (n, unit, what) => { if (n != 0) all.Add(new KeyValuePair<string, string>((n > 0 ? "+" : "") + n + unit, what)); };
+        add(Damage, "%", "Damage"); add(Crit, "%", "Critical chance"); add(-Speed, "%", "Speed"); add(Size, "%", "Size"); add(Shot, "%", "Shot speed"); add(Pierce, "", "Armor penetration"); add(Tag, "", "Summon tag damage"); add(Knockback, "%", "Knockback"); add(Mana, "%", "Mana cost"); return all;
+    }
 }
 
 // One line of a crafting tree.
 public class Node
 {
-    public Need Need; public Recipe Recipe; public List<Node> Parts = new List<Node>();
+    public Need Need; public Recipe Recipe; public string Extra = ""; public List<Node> Parts = new List<Node>();
 }
+
+// What a townsperson thinks of a biome or of someone living nearby. Level: 2 loves, 1 likes, -1 dislikes, -2 hates.
+public class Mood { public int Who, Level, Other = -1; public string Place; }
+
+// How something looks once it's placed: a plain block, or a piece cut from its sheet.
+public class Placed { public bool Block, Solid; public int X, Y, Wide, High, Stands, CellW = 16, Gap = 2, Drop; public int[] CellH = { 16 }; } // Stands: 0 on the floor, 1 from the ceiling, 2 on a wall
+// Something that flies: its picture's frames, the kind of movement, and its size.
+public class Shot { public int Frames, Moves, W, H; }
 
 public class Wiki
 {
     public readonly Dictionary<int, Item> Items = new Dictionary<int, Item>();
     public readonly List<Item> Sorted;
     public readonly Dictionary<int, Npc> Npcs = new Dictionary<int, Npc>();
+    public readonly Dictionary<int, Placed> Tiles = new Dictionary<int, Placed>(); // by item
+    public readonly Dictionary<int, string> Buffs = new Dictionary<int, string>();
+    public readonly List<Mood> Moods = new List<Mood>(); public readonly Dictionary<int, string> Arrivals = new Dictionary<int, string>(); // by who feels it; what each townsperson waits for
+    public readonly List<Quest> Quests = new List<Quest>(); public readonly SortedDictionary<int, Item> Gifts = new SortedDictionary<int, Item>(); // what he always pays for one quest
+    public readonly List<Pay> Pays = new List<Pay>(); public Item[] Pieces; public double[] PieceOdds; // he picks from the pieces you don't have
+    readonly Dictionary<int, Modifier> modifiers = new Dictionary<int, Modifier>(); readonly Dictionary<int, int[]> best = new Dictionary<int, int[]>();
+    public List<Modifier> Best(Item i) { int[] ids; return best.TryGetValue(i.Id, out ids) ? ids.Where(x => x > 0).Select(x => modifiers[x]).ToList() : new List<Modifier>(); } // the best one first, then the runner-up
+    readonly Dictionary<int, List<Source>> stock = new Dictionary<int, List<Source>>();
+    public readonly Dictionary<int, Shot> Shots = new Dictionary<int, Shot>();     // by projectile
     public readonly List<int[]> Sets = new List<int[]>();          // head, body, legs
     public readonly List<string> SetText = new List<string>();     // the matching set bonus' key
     public readonly List<Item> Outfits = new List<Item>();         // the developers' own clothes, a rare extra in Hardmode bosses' bags
@@ -171,6 +208,14 @@ public class Wiki
                     n.Life = modes.Select(m => m[0]).ToArray(); n.Damage = modes.Select(m => m[1]).ToArray(); n.Defence = N(modes[0][2]);
                     Npcs[n.Id] = n;
                     break;
+                case "mob":
+                    Npc life = Npcs[N(p[1])]; life.Order = N(p[2]); life.Stars = N(p[3]); life.Ai = N(p[4]); life.W = N(p[5]); life.H = N(p[6]); life.Value = N(p[7]); life.Push = N(p[8]); life.Is.UnionWith(p[9].Split(' ')); life.Immune = Ids(p[10]); life.Causes = Ids(p[11]); life.Flavor = p[12];
+                    Items.TryGetValue(N(p[13]), out life.Banner); life.Kills = N(p[14]); if (N(p[15]) > 0) Items.TryGetValue(N(p[15]), out life.Catch); life.Becomes = N(p[16]); if (N(p[17]) > 0) Items.TryGetValue(N(p[17]), out life.Gives); life.Face = N(p[18]);
+                    string[] look = p[20].Split(' '); life.Hidden = look[0] == "1"; life.Color = look[1] == "" ? null : Ids(look[1]); life.Alpha = N(look[2]); life.Scale = N(look[3]); life.Drift = N(look[4]); life.Turn = N(look[5]); if (look[7] != "") life.Walk = look[7].Split(',', ':').Select(N).ToArray(); life.Key = p[21]; life.Placeless = life.Where == "";
+                    break;
+                case "buff": if (!p[2].StartsWith("BuffName.")) Buffs[N(p[1])] = p[2]; break;
+                case "mood": Moods.Add(new Mood { Who = N(p[1]), Level = p[2] == "Love" ? 2 : p[2] == "Like" ? 1 : p[2] == "Dislike" ? -1 : -2, Other = p[3] == "npc" ? N(p[4]) : -1, Place = p[3] == "npc" ? null : p[4] }); break;
+                case "arrive": Arrivals[N(p[1])] = p[2]; break;
                 case "drop":
                     Npc from; if (!Npcs.TryGetValue(N(p[1]), out from) || !Items.ContainsKey(N(p[2]))) break;
                     Source d = new Source { Kind = "drop", Who = from.Name, Npc = from, Item = Items[N(p[2])], Chance = D(p[5]), Detail = Amount(N(p[3]), N(p[4]), p[6]) };
@@ -189,13 +234,28 @@ public class Wiki
                     shimmer[a.Id] = b; Add(sources, b.Id, new Source { Kind = "shimmer", Who = a.Name, Item = a });
                     break;
                 case "set": Sets.Add(new[] { N(p[1]), N(p[2]), N(p[3]) }); SetText.Add(p[4]); break;
+                case "tile":
+                    Placed on = new Placed { Block = p[2] == "block" }; Tiles[N(p[1])] = on; if (on.Block) { on.Solid = p[3] == "1"; break; }
+                    on.X = N(p[3]); on.Y = N(p[4]); on.Wide = N(p[5]); on.High = N(p[6]); on.Stands = N(p[7]); on.CellW = N(p[8]); on.Gap = N(p[9]); on.Drop = N(p[10]); on.CellH = p.Skip(11).Select(N).ToArray(); break;
+                case "shot": Shots[N(p[1])] = new Shot { Frames = Math.Max(1, N(p[2])), Moves = N(p[3]), W = N(p[4]), H = N(p[5]) }; break;
+                case "quest": Quests.Add(new Quest { Fish = Items[N(p[1])], Hardmode = p[2] == "1", Boss = p[4] == "1" }); break;
+                case "gift": Gifts[N(p[1])] = Items[N(p[2])]; break;
+                case "pay":
+                    string[][] times = p[5].Split(' ').Select(x => x.Split(':')).ToArray();
+                    Pays.Add(new Pay { Kind = p[1], Item = Items[N(p[2])], Hardmode = p[3] == "1", From = N(p[4]), Odds = times.Select(x => D(x[0])).ToArray(), Lo = times.Select(x => N(x[1])).ToArray(), Hi = times.Select(x => N(x[2])).ToArray() }); break;
+                case "lastpiece": Pieces = Ids(p[1]).Select(x => Items[x]).ToArray(); PieceOdds = p[2].Split(' ').Select(D).ToArray(); break;
+                case "best": best[N(p[1])] = new[] { N(p[2]), N(p[3]) }; break;
+                case "modifier": int[] by = p.Skip(4).Select(N).ToArray(); modifiers[N(p[1])] = new Modifier { Name = p[2], Damage = by[0], Knockback = by[1], Speed = by[2], Size = by[3], Shot = by[4], Mana = by[5], Crit = by[6], Tag = by[7], Pierce = by[8] }; break;
                 case "shop":
                     int shop = N(p[1]); if (shop == 19 || shop >= Keepers.Length) break; // 19 is the Travelling Merchant, below
                     Npc keeper = Npcs[Keepers[shop]];
                     if (!Of(sources, N(p[2])).Any(x => x.Kind == "shop" && x.Npc == keeper))
-                        Add(sources, N(p[2]), new Source { Kind = "shop", Who = keeper.Name, Npc = keeper, Detail = Join(Coins(N(p[3])), Stock(p[5].Split(','), N(p[4]))) });
+                    {
+                        string when = Stock(p[5].Split(','), N(p[4])); Add(sources, N(p[2]), new Source { Kind = "shop", Who = keeper.Name, Npc = keeper, Detail = Join(Coins(N(p[3])), when) });
+                        if (Items.ContainsKey(N(p[2]))) Add(stock, keeper.Id, new Source { Kind = "stock", Item = Items[N(p[2])], Detail = when, Price = N(p[3]), Npc = keeper });
+                    }
                     break;
-                case "travel": Add(sources, N(p[1]), new Source { Kind = "shop", Who = Npcs[368].Name, Npc = Npcs[368], Detail = Join(Coins(Items[N(p[1])].Value), "sometimes in stock") }); break;
+                case "travel": Add(stock, 368, new Source { Kind = "stock", Item = Items[N(p[1])], Detail = "", Price = Items[N(p[1])].Value, Npc = Npcs[368] }); Add(sources, N(p[1]), new Source { Kind = "shop", Who = Npcs[368].Name, Npc = Npcs[368], Detail = Join(Coins(Items[N(p[1])].Value), "sometimes in stock") }); break;
                 case "bag":
                     Item bag = Items[N(p[1])], inside = Items[N(p[2])]; string amount = Amount(N(p[3]), N(p[4]), p[6] == "Rare" ? "" : p[6]);
                     if (p[6] == "Rare") // all Hardmode bosses' bags share these, so they are kept once
@@ -208,6 +268,12 @@ public class Wiki
                     break;
             }
         }
+        foreach (Quest q in Quests)
+        {
+            List<string> at = Of(fish, q.Fish.Id); Whereabouts(q, at[at.Count - 1]); if (at.Count > 1) at.RemoveRange(0, at.Count - 1); // a desert taken over by the Hallow is still a desert
+            at[0] += q.Hardmode ? ", which is only in Hardmode" : q.Boss ? ", which is only after you've defeated a boss" : "";
+        }
+        Rewards();
         foreach (int id in fish.Keys) foreach (string f in fish[id]) Add(sources, id, new Source { Kind = "fish", Who = "Fishing", Detail = f });
         foreach (string line in Lines("places.txt"))
         {
@@ -220,10 +286,34 @@ public class Wiki
         Progress();
     }
 
+    // ---- the Angler
+
+    static readonly string[,] Waters = { { "in honey", "Bee Hive" }, { "at the Ocean", "Ocean" }, { "in the Corruption", "The Corruption" }, { "in the Crimson", "The Crimson" }, { "in the Hallow", "The Hallow" }, { "in the Jungle", "Jungle" }, { "in the Snow biome", "Snow biome" }, { "in the Desert", "Desert" }, { "in a Glowing Mushroom biome", "Glowing Mushroom biome" },
+        { "high in the sky", "Floating islands" }, { "on the surface", "Forest" }, { "underground", "Underground" }, { "in the caverns", "Caverns" }, { "", "Forest" } };
+    static void Whereabouts(Quest q, string detail)
+    {
+        int k = 0; while (!detail.Contains(Waters[k, 0])) k++; q.Place = Waters[k, 1];
+        q.Depth = detail.Contains("or in the sky") ? "surface or sky" : detail.Contains("or just below") ? "or just below" : k > 8 ? "" : detail.Contains("on the surface") ? "on the surface" : detail.Contains("underground") ? "underground" : "";
+    }
+
+    public static string Nth(int n) { return n + (n % 100 / 10 == 1 ? "th" : n % 10 == 1 ? "st" : n % 10 == 2 ? "nd" : n % 10 == 3 ? "rd" : "th"); }
+
+    void Rewards()
+    {
+        Npc angler = Npcs[369];
+        foreach (Pay p in Pays.Where(x => x.Kind != "coins"))
+        {
+            int gift = Gifts.FirstOrDefault(g => g.Value == p.Item).Key; double most = p.Odds.Max(); string when = (gift > 0 ? "Always for your " + Nth(gift) + " quest. After that a chance" : "A chance") + (p.From > 1 ? " from your " + Nth(p.From) + " quest on" : " with every quest") + (p.Hardmode ? " in Hardmode" : "") + (p.Odds[2] > p.Odds[0] * 1.5 ? ", which grows until your 150th" : "") + ".";
+            Add(sources, p.Item.Id, new Source { Kind = "quest", Who = angler.Name, Npc = angler, Chance = gift > 0 ? 1 : most, Detail = when });
+        }
+        foreach (KeyValuePair<int, Item> g in Gifts.Where(x => !Pays.Any(p => p.Item == x.Value))) Add(sources, g.Value.Id, new Source { Kind = "quest", Who = angler.Name, Npc = angler, Chance = 1, Detail = "Always for your " + Nth(g.Key) + " quest." });
+    }
+
     // ---- before or during Hardmode
 
     // What the texts say when something has to wait for Hardmode.
     static readonly Regex Late = new Regex("(?<!before )(Hardmode|mechanical boss|The Destroyer|The Twins|Skeletron Prime|Plantera|Golem|Queen Slime|Lunatic Cultist|Moon Lord|Solar Pillar|Martian|Pirate Invasion|Frost Legion|Solar Eclipse|after a Clown|after defeating the Wall of Flesh|Pumpkin Moon|Frost Moon)|the Hallow|Jungle Temple|\\{Strange Plant\\}|\\{Music Box\\}");
+    HashSet<string> lateFoes = new HashSet<string>(); public bool LateEnemy(Npc n) { return lateFoes.Contains(n.Name); }
     readonly HashSet<int> early = new HashSet<int>(), known = new HashSet<int>();
 
     // true: only in Hardmode. null: the game's data doesn't say where it comes from.
@@ -232,7 +322,7 @@ public class Wiki
     // An item is early when at least one way to get it is. Recipes depend on other items, so this repeats until nothing changes.
     void Progress()
     {
-        HashSet<string> late = new HashSet<string>(); Dictionary<string, bool> fixedItems = new Dictionary<string, bool>();
+        HashSet<string> late = lateFoes; Dictionary<string, bool> fixedItems = new Dictionary<string, bool>();
         foreach (string line in Lines("hardmode.txt"))
         {
             int cut = line.IndexOf(' '); string key = line.Substring(0, cut); string[] names = line.Substring(cut + 1).Split(';').Select(x => x.Trim()).Where(x => x != "").ToArray();
@@ -275,6 +365,7 @@ public class Wiki
     public List<Recipe> UsedIn(Item i) { return Of(uses, i.Id); }
     public List<Source> Sources(Item i) { return Of(sources, i.Id); }
     public List<Source> Contents(Item i) { return Of(contents, i.Id); }
+    public List<Source> Stock(int npc) { return Of(stock, npc); } // what a shopkeeper sells
     public List<Source> Drops(int npc) { return Of(drops, npc); }
     public Item ShimmersInto(Item i) { Item r; return shimmer.TryGetValue(i.Id, out r) ? r : null; }
 
@@ -326,7 +417,36 @@ public class Wiki
         return all.FirstOrDefault(r => !r.Needs.Any(n => n.Item == i || Recipes(n.Item).Any(back => back.Needs.Any(x => x.Item == i)))) ;
     }
 
-    public Node Tree(Item item, int count) { return Grow(new Need { Item = item, Count = count }, new HashSet<int>()); }
+    // The same recipe with something else in it, such as Night's Edge with the Crimson's sword instead of the Corruption's.
+    public List<Recipe> Versions(Recipe r)
+    {
+        return Recipes(r.Makes).Where(v => v == r || v.Count == r.Count && v.Station == r.Station && v.Needs.Count == r.Needs.Count && Enumerable.Range(0, r.Needs.Count).Count(k => v.Needs[k].Item == r.Needs[k].Item && v.Needs[k].Count == r.Needs[k].Count) >= Math.Min(1, r.Needs.Count - 1)).OrderBy(v => v == r ? 0 : 1).ToList();
+    }
+    // "Corruption world" says nothing once both versions are shown.
+    public string Extra(Recipe r) { return Versions(r).All(v => v.Extra == r.Extra) ? r.Extra : ""; }
+
+    public Node Tree(Item item, int count) { Node n = Grow(new Need { Item = item, Count = count }, new HashSet<int>()); Swap(n); return n; }
+
+    void Swap(Node n)
+    {
+        if (n.Recipe == null) return; List<Recipe> versions = Versions(n.Recipe); n.Extra = Extra(n.Recipe);
+        for (int k = 0; k < n.Parts.Count; k++)
+        {
+            Node part = n.Parts[k]; Need own = n.Recipe.Needs[k]; if (part.Need.Swaps != null) { Swap(part); continue; }
+            Func<Item, int, Need> like = (i, count) => new Need { Item = i, Count = part.Need.Count / Math.Max(1, own.Count) * count, Any = part.Need.Any };
+            List<Need> swaps = versions.Count > 1 && versions.Any(v => v.Needs[k].Item != own.Item) ? versions.Select(v => like(v.Needs[k].Item, v.Needs[k].Count)).ToList()
+                : own.Others.Length > 1 ? new[] { own.Item.Id }.Concat(own.Others.Where(i => i != own.Item.Id)).Where(Items.ContainsKey).Select(i => like(Items[i], own.Count)).ToList() : null;
+            part.Need.Swaps = swaps; if (swaps != null) Follow(part, swaps.Select(s => s.Item == part.Need.Item ? part : Grow(s, new HashSet<int>())).ToList()); Swap(part);
+        }
+    }
+
+    // What hangs below follows along, as long as all versions are made in the same number of steps.
+    static bool Alike(Node a, Node b) { return a.Parts.Count == b.Parts.Count && a.Parts.Zip(b.Parts, Alike).All(x => x); }
+    static void Follow(Node n, List<Node> all)
+    {
+        if (!all.All(x => Alike(n, x))) return;
+        for (int k = 0; k < n.Parts.Count; k++) { List<Node> below = all.Select(x => x.Parts[k]).ToList(); if (below.All(x => x.Need.Item == n.Parts[k].Need.Item)) continue; n.Parts[k].Need.Swaps = below.Select(x => x.Need).ToList(); Follow(n.Parts[k], below); }
+    }
 
     Node Grow(Need need, HashSet<int> above)
     {
@@ -413,7 +533,7 @@ public class Wiki
             else if (n.StartsWith("moon:"))
             {
                 int mask = N(n.Substring(5)); List<string> on = Enumerable.Range(0, 8).Where(m => (mask >> m & 1) == 1).Select(m => Moons[m]).ToList();
-                words.Add(on.Count > 4 ? "depends on the moon" : "during " + string.Join(", ", on));
+                words.Add(on.Count > 3 ? "depends on the moon" : "during " + string.Join(" or ", on));
             }
         }
         if (words.Count == 0 && seen < 470) words.Add("not always in stock");
@@ -451,7 +571,7 @@ public class GameText
 
     public GameText(GameInfo info)
     {
-        foreach (string file in new[] { "en-US.json", "en-US.Items.json", "en-US.Game.json" }) Parse(Encoding.UTF8.GetString(info.Resource("Content." + file)), text);
+        foreach (string file in new[] { "en-US.json", "en-US.Items.json", "en-US.Game.json", "en-US.NPCs.json" }) Parse(Encoding.UTF8.GetString(info.Resource("Content." + file)), text);
     }
 
     // The game's files have trailing commas and comments, so this reads just the names, strings and braces.
@@ -478,6 +598,7 @@ public class GameText
 
     public string Tooltip(Item i) { return Get("ItemTooltip." + i.Key, 0); }
     public string SetBonus(string key) { return Get(key, 0); }
+    public string Flavor(Npc n) { return Get(n.Flavor, 0); } // what the Bestiary says about it
 }
 
 // Pictures from the installed game, loaded when first shown and then kept.
@@ -519,17 +640,52 @@ public class Pictures
     public Sprite NpcSprite(Npc n)
     {
         // Bosses made of many parts have a ready-made portrait in the game's bestiary.
-        return Sprite("n" + n.Id, () => Loader.Load("UI/Bestiary/NPCs/NPC_" + n.Type, 1) ?? Special(n) ?? Loader.Load("NPC_" + n.Type, n.Frames));
+        return Sprite("n" + n.Id, () => { Sprite own = Loader.Load("UI/Bestiary/NPCs/NPC_" + n.Type, 1) ?? Special(n); if (own != null) return own; Sprite s = Sheet(n); return s == null ? null : Skin(n, Art.Cut(s, 0, n.Walk[0] * (s.H / n.Frames), s.W, s.H / n.Frames)); });
     }
+    Sprite Sheet(Npc n) { string pet; return Loader.Load("NPC_" + n.Type, 1) ?? (Pets.TryGetValue(n.Type, out pet) ? Loader.Load("TownNPCs/" + pet, 1) : null); }
+    static readonly Dictionary<int, string> Pets = new Dictionary<int, string> { { 637, "Cat_Siamese" }, { 638, "Dog_Labrador" }, { 656, "Bunny_White" } }; // the ones that come in several breeds
+
+    // Slimes and the like are drawn in greys, then coloured and made see-through the way the game does it.
+    public static Sprite Skin(Npc n, Sprite s)
+    {
+        int alpha = n.Alpha > 200 ? 0 : Math.Min(130, n.Alpha); if (alpha == 0 && n.Color == null) return s; // the ones that fade in are shown as they are in the end
+        double show = (255 - alpha) / 255.0; int[] c = n.Color ?? new[] { 0, 0, 0, 0 }; double cover = 1 - c[3] / 255.0; double[] by = { c[2] / 255.0 + show * cover, c[1] / 255.0 + show * cover, c[0] / 255.0 + show * cover, c[3] / 255.0 + show * cover };
+        Sprite r = new Sprite { W = s.W, H = s.H, Pixels = new int[s.Pixels.Length] };
+        for (int i = 0; i < r.Pixels.Length; i++) { int q = s.Pixels[i], a = Math.Min(255, (int)((q >> 24 & 255) * by[3])), p = a << 24; for (int b = 0; b < 3; b++) p |= Math.Min(a, (int)((q >> b * 8 & 255) * by[b])) << b * 8; r.Pixels[i] = p; }
+        return r;
+    }
+
+    // The frames it moves through, each with how long it stays, in sixtieths of a second.
+    public List<KeyValuePair<Sprite, int>> Alive(Npc n)
+    {
+        List<KeyValuePair<Sprite, int>> all = new List<KeyValuePair<Sprite, int>>(); int[] grid; if (Grids.TryGetValue(n.Type, out grid)) { for (int i = 0; i < grid[4]; i++) { Sprite one = Grid(n.Type, i); if (one != null) all.Add(new KeyValuePair<Sprite, int>(one, 7)); } return all; } Sprite s = Loader.Load("UI/Bestiary/NPCs/NPC_" + n.Type, 1) != null || n.Type == 668 || n.Type == 50 || n.Type == 657 ? null : Sheet(n);
+        if (s == null) { Sprite one = NpcSprite(n); if (one != null) all.Add(new KeyValuePair<Sprite, int>(one, 60)); return all; }
+        for (int i = 0; i < n.Walk.Length; i += 2) all.Add(new KeyValuePair<Sprite, int>(Skin(n, Art.Cut(s, 0, n.Walk[i] * (s.H / n.Frames), s.W, s.H / n.Frames)), Math.Max(1, n.Walk[i + 1]))); return all;
+    }
+
+    public BitmapSource Buff(int id) { return Image("b" + id, Sprite("b" + id, () => Loader.Load("Buff_" + id, 1))); }
+    public BitmapSource Portrait(string name) { return name == null ? null : Image("p" + name, Sprite("p" + name, () => Snug(Loader.Load("TownNPCs/Portraits/Portrait_" + name, 1)))); }
+    // Without the empty edges, which are wide on some portraits.
+    static Sprite Snug(Sprite s)
+    {
+        if (s == null) return null; int l = s.W, t = s.H, r = -1, b = -1; for (int y = 0; y < s.H; y++) for (int x = 0; x < s.W; x++) if ((uint)s.Pixels[y * s.W + x] >> 24 > 20) { l = Math.Min(l, x); r = Math.Max(r, x); t = Math.Min(t, y); b = Math.Max(b, y); }
+        return r < 0 ? s : Art.Cut(s, l, t, r - l + 1, b - t + 1);
+    }
+    public BitmapSource Face(int n) { return n < 0 ? null : Image("f" + n, Sprite("f" + n, () => Loader.Load("NPC_Head_" + n, 1))); } // a townsperson, as on the map
 
     // Three bosses the game puts together while drawing.
     Sprite Special(Npc n)
     {
+        if (Grids.ContainsKey(n.Type)) return Grid(n.Type, 0);
         if (n.Type == 668) return Cell(Loader.Load("NPC_668", 1), 5, 5);                                    // Deerclops: frames side by side too
         if (n.Type == 50) return Crowned(Loader.Load("NPC_50", n.Frames), Loader.Load("Extra_39", 1));      // King Slime
         if (n.Type == 657) return Crowned(Pink(Cell(Loader.Load("NPC_657", 1), 2, 16)), Loader.Load("Extra_177", 1)); // Queen Slime
         return null;
     }
+
+    // Pictures with several movements side by side: columns, rows, the column and first row of the walk, and how many frames it has.
+    static readonly Dictionary<int, int[]> Grids = new Dictionary<int, int[]> { { 564, new[] { 5, 9, 0, 0, 5 } }, { 565, new[] { 5, 9, 0, 0, 5 } }, { 576, new[] { 5, 10, 0, 1, 9 } }, { 577, new[] { 5, 10, 0, 1, 9 } }, { 677, new[] { 4, 5, 3, 0, 5 } }, { 696, new[] { 6, 27, 0, 0, 8 } } };
+    Sprite Grid(int type, int frame) { int[] g = Grids[type]; Sprite s = Loader.Load("NPC_" + type, 1); return s == null ? null : Art.Cut(s, g[2] * (s.W / g[0]), (g[3] + frame) * (s.H / g[1]), s.W / g[0], s.H / g[1]); }
 
     static Sprite Cell(Sprite s, int columns, int rows)
     {
@@ -564,11 +720,13 @@ public class Pictures
     }
     public BitmapSource Item(int id) { return Image("i" + id, ItemSprite(id)); }
     public BitmapSource Npc(Npc n) { return Image("n" + n.Id, NpcSprite(n)); }
+    public BitmapSource Painting(int n) { return Image("m" + n, Sprite("m" + n, () => Loader.Load("MapBG" + n, 1))); } // the game's own little picture of a biome
     public BitmapSource Head(int n) { return n < 0 ? null : Image("h" + n, Sprite("h" + n, () => Loader.Load("NPC_Head_Boss_" + n, 1))); }
 }
 
 public class Boss
 {
+    public override string ToString() { return Name; }
     public string Name, Scene, Stage, Note, Gear, Where, After; public bool Optional;
     public int[] Npcs = new int[0]; public Item Summon, Icon;
     public List<string> How = new List<string>(), Tips = new List<string>();

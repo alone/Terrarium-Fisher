@@ -81,11 +81,11 @@ public class CraftTree : Grid
     Knot Grow(Node n, Knot parent, string path, int depth)
     {
         Knot k = new Knot { Node = n, Parent = parent, Path = path, Depth = depth, Open = n.Recipe != null && (depth == 0 || open.Contains(path)) };
-        if (n.Recipe != null) k.SignWide = Measure(At(n.Recipe)) + 34; k.Under = k.Size + 7 + (Measure(n.Need.Label) > Wide - 4 ? 29 : 14.5);
+        if (n.Recipe != null) k.SignWide = Measure(At(n)) + 34; k.Under = k.Size + 7 + ((n.Need.Any != null || n.Need.Swaps == null ? Measure(n.Need.Label) : n.Need.Swaps.Max(s => Measure(s.Label))) > Wide - 4 ? 29 : 14.5);
         if (k.Open) Fill(k); return k;
     }
     void Fill(Knot k) { if (k.Parts.Count == 0) for (int i = 0; i < k.Node.Parts.Count; i++) { Knot p = Grow(k.Node.Parts[i], k, k.Path + "/" + i, k.Depth + 1); p.Low = k.Node.Parts.Count > 7 && i % 2 == 1; k.Parts.Add(p); } }
-    string At(Recipe r) { return (r.Station < 0 ? "By hand" : hub.Wiki.Station(r.Station)) + (r.Extra == "" ? "" : ", " + r.Extra); }
+    string At(Node n) { return (n.Recipe.Station < 0 ? "By hand" : hub.Wiki.Station(n.Recipe.Station)) + (n.Extra == "" ? "" : ", " + n.Extra); }
     static readonly Typeface Face = new Typeface("Trebuchet MS");
     static double Measure(string text) { return new FormattedText(text, System.Globalization.CultureInfo.InvariantCulture, FlowDirection.LeftToRight, Face, 12, Brushes.White).Width; }
     static bool Folded(Knot k) { return k.Crafted && (!k.Open || k.Parts.Any(Folded)); }
@@ -168,10 +168,11 @@ public class CraftTree : Grid
     {
         Need need = k.Node.Need; string label = need.Label; Item i = need.Item; double size = k.Size; Canvas c = new Canvas { Width = Wide, Height = k.High, RenderTransform = new TransformGroup { Children = { new ScaleTransform(1, 1, Wide / 2, 0), new TranslateTransform() } } };
         Grid g = new Grid(); Image pic = Hub.Picture(hub.Pictures.Item(i.Id), size - 16, size - 16); g.Children.Add(pic);
-        if (need.Count > 1) { TextBlock n = hub.Words(need.Count.ToString(), 14, null, true); n.HorizontalAlignment = HorizontalAlignment.Right; n.VerticalAlignment = VerticalAlignment.Bottom; n.Margin = new Thickness(0, 0, 4, 1); n.Effect = new System.Windows.Media.Effects.DropShadowEffect { ShadowDepth = 0, BlurRadius = 4, Opacity = 1, Color = Colors.Black }; g.Children.Add(n); }
-        Button b = hub.Slot(i, 1, size); b.Style = (Style)hub.Window.FindResource("TreeSlot"); b.Content = g; b.Margin = new Thickness(0); b.BorderBrush = k.Crafted ? Wood.Light : Wood.Leaf; b.Cursor = Cursors.Hand;
-        AutomationProperties.SetName(b, need.Count + " " + label + (k.Crafted ? ", made " + hub.Wiki.At(k.Node.Recipe) : ", gathered")); Canvas.SetLeft(b, (Wide - size) / 2); c.Children.Add(b);
+        TextBlock n = null; if (need.Count > 1) { n = hub.Words(need.Count.ToString(), 14, null, true); n.HorizontalAlignment = HorizontalAlignment.Right; n.VerticalAlignment = VerticalAlignment.Bottom; n.Margin = new Thickness(0, 0, 4, 1); n.Effect = new System.Windows.Media.Effects.DropShadowEffect { ShadowDepth = 0, BlurRadius = 4, Opacity = 1, Color = Colors.Black }; g.Children.Add(n); }
+        Item now = i; Button b = hub.Slot(i, 1, size, () => now); b.Style = (Style)hub.Window.FindResource("TreeSlot"); b.Content = g; b.Margin = new Thickness(0); b.BorderBrush = k.Crafted ? Wood.Light : Wood.Leaf; b.Cursor = Cursors.Hand;
+        AutomationProperties.SetName(b, need.Count + " " + (need.Swaps == null ? label : Hub.Swappable(need)) + (k.Crafted ? ", made " + hub.Wiki.At(k.Node.Recipe) : ", gathered")); Canvas.SetLeft(b, (Wide - size) / 2); c.Children.Add(b);
         TextBlock name = hub.Words(label, 12); name.Width = Wide; name.TextAlignment = TextAlignment.Center; name.MaxHeight = 32; name.TextTrimming = TextTrimming.CharacterEllipsis; name.LineHeight = 14.5; name.LineStackingStrategy = LineStackingStrategy.BlockLineHeight; name.Foreground = Hub.Rarity(i); name.IsHitTestVisible = false; Canvas.SetTop(name, size + 4); c.Children.Add(name);
+        if (need.Swaps != null) hub.Turns(c, need.Swaps.Count, at => { Need s = need.Swaps[at]; now = s.Item; pic.Source = hub.Pictures.Item(now.Id); if (n != null) n.Text = s.Count.ToString(); if (need.Any == null) { name.Text = now.Name; name.Foreground = Hub.Rarity(now); } b.ToolTip = hub.Tip(now); }, pic, need.Any == null ? name : null);
         if (k.Crafted && k.Parent != null)
         {
             k.Fold = new Button { Style = (Style)hub.Window.FindResource("Fold"), Width = 24, Height = 24, Cursor = Cursors.Hand }; k.Fold.Click += delegate { Toggle(k); }; Canvas.SetLeft(k.Fold, (Wide + size) / 2 - 14); Canvas.SetTop(k.Fold, -9); c.Children.Add(k.Fold);
@@ -181,7 +182,7 @@ public class CraftTree : Grid
         // the station hangs where the branches part
         StackPanel p = new StackPanel { Orientation = Orientation.Horizontal, VerticalAlignment = VerticalAlignment.Center, HorizontalAlignment = HorizontalAlignment.Center }; Item st; hub.Wiki.StationItems.TryGetValue(k.Node.Recipe.Station, out st); ImageSource art = st == null ? null : hub.Pictures.Item(st.Id);
         if (art != null) { Image im = Hub.Picture(art, 18, 16); im.Margin = new Thickness(0, 0, 5, 0); p.Children.Add(im); }
-        TextBlock t = hub.Words(At(k.Node.Recipe), 12); t.Foreground = Wood.Pale; t.TextWrapping = TextWrapping.NoWrap; t.VerticalAlignment = VerticalAlignment.Center; p.Children.Add(t);
+        TextBlock t = hub.Words(At(k.Node), 12); t.Foreground = Wood.Pale; t.TextWrapping = TextWrapping.NoWrap; t.VerticalAlignment = VerticalAlignment.Center; p.Children.Add(t);
         Border sign = new Border { Height = Pill, Width = k.SignWide, CornerRadius = new CornerRadius(4), BorderThickness = new Thickness(2), Background = Wood.Dark, BorderBrush = Wood.Light, Child = p, IsHitTestVisible = false, RenderTransform = new TranslateTransform() }; k.Sign = sign; world.Children.Add(sign);
     }
 
