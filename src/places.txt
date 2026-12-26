@@ -1,0 +1,151 @@
+# Where to find things the game's recipes, drops and shops don't explain. Items, a tab, then the place.
+# "*" at the start or end of a name matches a whole family. Names are checked by the tests.
+Copper Ore; Tin Ore	Mine it near the surface and in shallow caves. Your world has one of the two.
+Iron Ore; Lead Ore	Mine it in caves. Your world has one of the two.
+Silver Ore; Tungsten Ore	Mine it in deeper caves. Your world has one of the two.
+Gold Ore; Platinum Ore	Mine it deep underground. Your world has one of the two.
+Demonite Ore	A few veins lie deep underground. Most comes from Eye of Cthulhu and Eater of Worlds.
+Crimtane Ore	A few veins lie deep underground. Most comes from Eye of Cthulhu and Brain of Cthulhu.
+Meteorite	Mine a fallen meteor with a gold-level pickaxe or better. One can land after you smash a Shadow Orb or Crimson Heart.
+Hellstone	Mine it in the Underworld with a Nightmare or Deathbringer Pickaxe or better. It burns to touch and releases lava.
+Obsidian	Forms where water meets lava. Mine it with a gold-level pickaxe or better.
+Cobalt Ore; Palladium Ore	Appears underground in Hardmode after you break altars with the Pwnhammer. Needs a Hellstone-level pickaxe.
+Mythril Ore; Orichalcum Ore	Appears underground in Hardmode after you break altars with the Pwnhammer. Needs a Cobalt or Palladium pickaxe.
+Adamantite Ore; Titanium Ore	Appears deep underground in Hardmode after you break altars with the Pwnhammer. Needs a Mythril or Orichalcum pickaxe.
+Chlorophyte Ore	Grows in Underground Jungle mud in Hardmode. Needs a {Pickaxe Axe} or {Drax}.
+Luminite	Dropped by Moon Lord.
+Amethyst; Topaz; Sapphire; Emerald; Ruby; Diamond	Mine it from gem deposits underground, or shake and cut gem trees.
+Amber	Found in Underground Desert deposits, or by putting Desert Fossil in an Extractinator.
+Wood	Chop down ordinary trees.
+Ebonwood	Chop trees in the Corruption.
+Shadewood	Chop trees in the Crimson.
+Rich Mahogany	Chop trees in the Jungle and Underground Jungle.
+Boreal Wood	Chop trees in the Snow biome.
+Palm Wood	Chop palm trees at the Ocean.
+Pearlwood	Chop trees in the Hallow, in Hardmode.
+Ash Wood	Chop trees in the Underworld.
+Dirt Block; Stone Block; Clay Block; Mud Block	Dig it up. It's everywhere.
+Sand Block; Hardened Sand Block	Dig it up in the Desert.
+Snow Block; Ice Block	Dig it up in the Snow biome.
+Slush Block	Dig it up underground in the Snow biome.
+Silt Block	Dig it up underground.
+Ash Block	Dig it up in the Underworld.
+Granite Block	Dig it up in a Granite cave.
+Marble Block	Dig it up in a Marble cave.
+Ebonstone Block	Mine it in the Corruption with a gold-level pickaxe or better.
+Crimstone Block	Mine it in the Crimson with a gold-level pickaxe or better.
+Pearlstone Block	Mine it in the Hallow with a Hellstone-level pickaxe or better.
+Purple Ice Block	Mine it where the Corruption meets the Snow biome.
+Red Ice Block	Mine it where the Crimson meets the Snow biome.
+Pink Ice Block	Mine it where the Hallow meets the Snow biome.
+Desert Fossil	Mine it in the Underground Desert.
+Cobweb	Cut webs in caves. Spider caves are full of them.
+Hive	Mine it from the beehives in the Underground Jungle.
+Crystal Shard	Break the crystals that grow in the Underground Hallow, in Hardmode.
+Gelatin Crystal	Break a bright pink crystal in the Underground Hallow, in Hardmode.
+Fallen Star	Falls from the sky at night, all over the surface. Collect them before morning.
+Coral; Starfish; Seashell	Lies on the sand and seabed at the Ocean.
+Junonia Shell; Lightning Whelk Shell; Tulip Shell	Lies on the beach at the Ocean. It's a rare find.
+Jungle Spores	Break the glowing green plants in the Underground Jungle.
+Nature's Gift	Break a rare blue glowing flower in the Underground Jungle.
+Vine; Stinger	Dropped by enemies in the Jungle.
+Daybloom	Grows on grass on the surface. It blooms by day.
+Blinkroot	Grows on dirt and mud underground. It blooms at random.
+Moonglow	Grows on Jungle grass. It blooms at night.
+Deathweed	Grows in the Corruption and Crimson. It blooms during a Blood Moon or full moon.
+Waterleaf	Grows in the Desert. It blooms when it rains.
+Fireblossom	Grows on ash in the Underworld. It blooms as the sun sets, unless it rains.
+Shiverthorn	Grows in the Snow biome. It blooms after it has grown for a while.
+Mushroom	Grows on surface grass in the Forest.
+Glowing Mushroom	Grows in Glowing Mushroom biomes underground.
+Vile Mushroom	Grows on grass in the Corruption.
+Vicious Mushroom	Grows on grass in the Crimson.
+Strange Plant	A rare plant you can find while exploring. The Dye Trader trades dyes for it.
+Life Crystal	Break the red crystal hearts underground. They're common in caves.
+Life Fruit	Grows in the Underground Jungle in Hardmode, once you've beaten a mechanical boss.
+Pumpkin	Plant {Pumpkin Seed} on grass and wait for it to grow.
+Cactus	Chop cactus in the Desert.
+Bamboo	Cut bamboo in the Jungle.
+Apple; Apricot; Grapefruit; Lemon; Peach	Shake Forest trees.
+Cherry; Plum	Shake trees in the Snow biome.
+Banana; Coconut	Shake palm trees at the Ocean.
+Mango; Pineapple	Shake trees in the Jungle.
+Blackcurrant; Elderberry	Shake trees in the Corruption.
+Blood Orange; Rambutan	Shake trees in the Crimson.
+Dragon Fruit; Star Fruit	Shake trees in the Hallow.
+Spicy Pepper; Pomegranate	Shake trees in the Underworld.
+Eucalyptus Sap	A rare find when you shake Forest trees.
+Teal Mushroom; Green Mushroom; Sky Blue Flower; Yellow Marigold; Blue Berries; Lime Kelp; Pink Prickly Pear; Orange Bloodroot	A dye plant. Look on the surface, in caves, in water or in the biome its name suggests.
+Hermes Boots; Magic Mirror; Cloud in a Bottle; Band of Regeneration; Shoe Spikes; Lucky Horseshoe; Shiny Red Balloon	Found in chests: Gold Chests underground, or Skyware Chests on floating islands for the horseshoe and balloon.
+Starfury; Celestial Magnet	Found in Skyware Chests on floating islands.
+Fledgling Wings	Found in Skyware Chests on floating islands.
+Enchanted Sword; Terragrim	Break a sword stuck in a small stone shrine underground. Most are fakes, so it can take a few tries.
+Arkhalis	No longer found in new worlds. It came from sword shrines in older versions.
+Spear; Blowpipe; Wooden Boomerang; Glowstick; Throwing Knife	Found in wooden chests near the surface.
+Leather Whip; Dusty Rawhide Saddle; Royal Gilded Saddle; Black Studded Saddle; Digging Molecart	The Zoologist sells it once you have filled in enough of your Bestiary.
+Golf Cart Keys	The Golfer sells it once your golf score is high enough.
+Flare; Blue Flare	The Merchant sells it while you carry a {Flare Gun}.
+Seed	Cut tall grass while you carry a {Blowpipe} or {Blowgun}.
+Cooked Marshmallow	Hold a {Marshmallow on a Stick} near a campfire.
+Vine Rope	Cut vines while you carry a {Guide to Plant Fiber Cordage}.
+Umbrella; Aglet; Climbing Claws; Radar; Step Stool	Found in wooden chests near the surface.
+Finch Staff; Sunflower Minecart; Ladybug Minecart; Living Wood Wand; Leaf Wand	Found in the chest inside a hollow Living Tree.
+Ice Boomerang; Ice Blade; Ice Skates; Blizzard in a Bottle; Flurry Boots; Snowball Cannon	Found in Frozen Chests underground in the Snow biome.
+Ice Mirror	Found in Frozen Chests underground in the Snow biome.
+Feral Claws; Anklet of the Wind; Staff of Regrowth; Boomstick; Fiberglass Fishing Pole; Flower Boots	Found in Ivy Chests in the Underground Jungle and jungle shrines.
+Bee Minecart	Found in chests in the Underground Jungle.
+Living Mahogany Wand; Rich Mahogany Leaf Wand	Found in the chest of a Living Mahogany Tree.
+Desert Minecart	Found in chests in the Underground Desert.
+Shroom Minecart	Found in chests in Glowing Mushroom biomes.
+Muramasa; Cobalt Shield; Aqua Scepter; Blue Moon; Magic Missile; Valor; Handgun	Found in locked Gold Chests in the Dungeon. Golden Keys come from Dungeon enemies.
+Shadow Key	Found in a locked Gold Chest in the Dungeon. It opens every Shadow Chest.
+Water Bolt	Look along the Dungeon's bookshelves for a book that's a slightly different blue.
+Sunfury; Flamelash; Dark Lance; Hellwing Bow; Flower of Fire	Found in Shadow Chests in the ruined houses of the Underworld. You need the {Shadow Key}.
+Hellforge	Found in the ruined houses of the Underworld. Break it with a Nightmare or Deathbringer Pickaxe or better.
+Alchemy Table; Bewitching Table; Bone Welder	Found standing in rooms of the Dungeon.
+Spike	Mine it in the Dungeon.
+Wooden Spike	Mine it in the Jungle Temple with a {Picksaw}.
+Lihzahrd Power Cell; Lihzahrd Furnace	Found in the Jungle Temple's chests.
+Piranha Gun	In the Jungle Chest in the Dungeon. Open it with a {Jungle Key} after beating Plantera.
+Scourge of the Corruptor	In the Corruption Chest in the Dungeon. Open it with a {Corruption Key} after beating Plantera.
+Vampire Knives	In the Crimson Chest in the Dungeon. Open it with a {Crimson Key} after beating Plantera.
+Rainbow Gun	In the Hallowed Chest in the Dungeon. Open it with a {Hallowed Key} after beating Plantera.
+Staff of the Frost Hydra	In the Ice Chest in the Dungeon. Open it with a {Frozen Key} after beating Plantera.
+Desert Tiger Staff	In the Desert Chest in the Dungeon. Open it with a {Desert Key} after beating Plantera.
+Abigail's Flower	Grows beside graves in a Graveyard.
+Truffle Worm	Catch it with a {Bug Net} in an underground Glowing Mushroom biome, in Hardmode. It runs away, so approach quickly.
+Prismatic Lacewing	Catch it with a {Bug Net} on the surface of the Hallow, early in the night, after beating Plantera.
+Nail; Stake; Candy Corn; Explosive Jack O' Lantern	The Arms Dealer sells it while you carry the weapon that uses it.
+Gray Zapinator	The Travelling Merchant sometimes sells it before Hardmode.
+Firefly	Catch it with a {Bug Net} in the Forest at night.
+Lightning Bug	Catch it with a {Bug Net} in the Hallow at night.
+Lavafly; Hell Butterfly; Magma Snail	Catch it in the Underworld with a {Lavaproof Bug Net} or {Golden Bug Net}.
+*Butterfly	Catch it with a {Bug Net} on the surface by day.
+*Dragonfly	Catch it with a {Bug Net} near water by day.
+Gold Bird; Gold Bunny; Gold Frog; Gold Grasshopper; Gold Mouse; Gold Squirrel; Gold Goldfish; Gold Ladybug; Gold Water Strider; Gold Seahorse; Gold Worm	A very rare version of the normal critter. Catch it with a {Bug Net}.
+Bunny; Bird; Blue Jay; Cardinal; Squirrel; Red Squirrel; Grasshopper; Ladybug; Stinkbug	Catch it with a {Bug Net} in the Forest.
+Duck; Mallard Duck; Grebe; Turtle; Goldfish; Water Strider	Catch it with a {Bug Net} near water in the Forest.
+Frog; Grubby; Sluggy; Buggy; Scarlet Macaw; Blue Macaw; Toucan; Yellow Cockatiel; Gray Cockatiel; Jungle Turtle	Catch it with a {Bug Net} in the Jungle.
+Snail; Mouse	Catch it with a {Bug Net} in caves.
+Glowing Snail	Catch it with a {Bug Net} in a Glowing Mushroom biome.
+Scorpion; Black Scorpion; Pupfish	Catch it with a {Bug Net} in the Desert.
+Penguin	Catch it with a {Bug Net} in the Snow biome.
+Seagull; Seahorse; Pufferfish	Catch it with a {Bug Net} at the Ocean.
+Owl	Catch it with a {Bug Net} in the Forest at night.
+Maggot; Rat	Catch it with a {Bug Net} in a Graveyard.
+Pink Fairy; Green Fairy; Blue Fairy	Catch it with a {Bug Net}. Fairies appear underground and lead you to treasure.
+Faeling	Catch it with a {Bug Net} in the Aether, the Shimmer biome near the Jungle side of the world.
+*Bunny; *Squirrel	Catch it with a {Bug Net} underground, near gems.
+Angler Hat; Angler Vest; Angler Pants; Fuzzy Carrot; Golden Fishing Rod; Hotline Fishing Hook; Fin Wings; Super Absorbant Sponge; Honey Absorbant Sponge; Fish Hook; Minecarp; Fishing Bobber; Seaweed Planter; Life Preserver; Ship's Wheel; Compass Rose; Wall Anchor; Treasure Map; Ship in a Bottle; Goldfish Trophy; Bunnyfish Trophy; Swordfish Trophy; Sharkteeth Trophy	A reward from the Angler for bringing him his daily quest fish.
+High Test Fishing Line; Angler Earring; Tackle Box; Fish Finder; Bottomless Water Bucket; Golden Bug Net	A reward from the Angler for bringing him his daily quest fish.
+Mechanical Cart	Collect the three parts from the mechanical bosses in Expert mode.
+Shifting Sands Dye; Gel Dye; Martian Dye; Living Flame Dye; Living Rainbow Dye; Living Ocean Dye; Wisp Dye; Pixie Dye; Chlorophyte Dye; Unicorn Wisp Dye; Infernal Wisp Dye	The Dye Trader gives it in exchange for a {Strange Plant}.
+Music Box (*	Carry a blank {Music Box} while that music plays. After a while it records it.
+*Banner	Earned by defeating many of that enemy. Dungeon, Underworld and sky banners hang in the world and can be taken.
+Blue Dungeon*; Green Dungeon*; Pink Dungeon*	Take it from a Dungeon of that colour.
+*Statue	Found underground, often as part of a trap or a small shrine.
+Tombstone; Grave Marker; Cross Grave Marker; Headstone; Gravestone; Obelisk	Left behind where a player dies.
+Gold Chest; Ivy Chest; Web Covered Chest; Shadow Chest	Take it once you've emptied one, with a pickaxe.
+Dart Trap	Take it from the traps in caves. A {Wire Cutter} makes them safe first.
+Heart; Star	Dropped by enemies when you need health or mana. It's used the moment you touch it.
+Foxparks; Cattiva; Chillet; Chillet Ignis; Digtoise	A creature from the Palworld crossover. The official wiki explains where to find it.
