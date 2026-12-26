@@ -149,8 +149,9 @@ static partial class Tests
         Ok("hotkeys: warns when replacing one of Terraria's keys", text("KeyNote").Contains("your mount"));
         give(2, 0x52);
         Ok("hotkeys: a key moves rather than being on two slots", !hub.Stats.Other.ContainsKey("hotkey.1") && hub.Stats.Other["hotkey.2"] == "82,0,0" && text("KeyNote").Contains("was on slot 2"));
-        keys.Listen(true); assign.Invoke(keys, new object[] { 0x31 }); Pump(200); Shot(w, dir + "/h3.png");
-        Ok("hotkeys: number keys are refused with a reason", keys.Listening && text("KeyNote").Contains("number keys")); keys.Listen(false);
+        keys.Listen(true); assign.Invoke(keys, new object[] { 0x31 }); bool still = keys.Listening; // read now: losing the focus to another window rightly stops it
+        Pump(200); Shot(w, dir + "/h3.png");
+        Ok("hotkeys: number keys are refused with a reason", still && text("KeyNote").Contains("number keys")); keys.Listen(false);
 
         go("WikiTab"); Pump(400); Shot(w, dir + "/k1.png");
         int n2 = 2; foreach (string name in new[] { "Night's Edge", "Rod of Discord", "Wood", "Zenith", "Shroomite Helmet", "Golden Crate", "Hermes Boots" })
@@ -192,6 +193,14 @@ static partial class Tests
         {
             hub.OpenItem(hub.Wiki.Find(name)); Pump(500); CraftTree tree = Seek<CraftTree>((System.Windows.DependencyObject)w.FindName("WikiBody")).First(); int few = tree.Count; tree.OpenAll(); w.UpdateLayout(); Ok("tree: " + name + " opens from " + few + " to " + tree.Count + " items without overlap", tree.Tidy && tree.Count >= few);
             if (name == "Zenith" || name == "Terraspark Boots") { tree.BringIntoView(); Pump(400); Shot(w, dir + "/all_" + name.Split(' ')[0] + ".png"); }
+        }
+
+        // The price is shown in coins, in the game's order.
+        foreach (string name in new[] { "Static Hook", "Zenith", "Wood", "Hermes Boots", "Night's Edge", "Copper Shortsword", hub.Wiki.Sorted.OrderByDescending(x => Wiki.Coins(x.Value / 5).Length).First().Name })
+        {
+            Item it = hub.Wiki.Find(name); hub.OpenItem(it); Pump(400); var price = Seek<System.Windows.Controls.StackPanel>((System.Windows.DependencyObject)w.FindName("WikiBody")).FirstOrDefault(x => System.Windows.Automation.AutomationProperties.GetName(x).StartsWith("Sells for"));
+            string coins = price == null ? "" : string.Join(" ", Seek<System.Windows.Controls.TextBlock>(price).Skip(1).Select(x => x.Text)), want = it.Value < 5 ? "" : string.Join(" ", System.Text.RegularExpressions.Regex.Matches(Wiki.Coins(it.Value / 5), "\\d+").Cast<System.Text.RegularExpressions.Match>().Select(x => x.Value));
+            Ok("price of " + name + ": " + (it.Value < 5 ? "none" : Wiki.Coins(it.Value / 5)), coins == want && (price == null || Seek<System.Windows.Controls.Image>(price).Count() == want.Split(' ').Length)); Shot(w, dir + "/p_" + name.Split(' ')[0] + ".png"); Shot(w, dir + "/p_last.png");
         }
 
         // Opening and closing branches, also halfway through the last one.

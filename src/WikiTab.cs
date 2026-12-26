@@ -154,6 +154,7 @@ public class WikiTab
         StackPanel words = new StackPanel(); TextBlock name = hub.Words(i.Name, 25, null, true); name.Foreground = Hub.Rarity(i); words.Children.Add(name);
         StackPanel kind = new StackPanel { Orientation = Orientation.Horizontal, Margin = new Thickness(0, 4, 0, 0) }; bool? late = wiki.Hardmode(i); if (late != null) kind.Children.Add(Stage(late.Value));
         TextBlock what = hub.Words(i.Kind + (hub.Carried != null && hub.Carried.Contains(i.Id) ? ", you're carrying it" : ""), 14, "Muted"); what.VerticalAlignment = VerticalAlignment.Center; kind.Children.Add(what); words.Children.Add(kind);
+        if (i.Value >= 5) words.Children.Add(Price(i.Value / 5));
         string about = hub.Text == null ? "" : hub.Text.Tooltip(i);
         if (about != "") { TextBlock t = hub.Words(about, 14); t.Margin = new Thickness(0, 7, 0, 0); words.Children.Add(t); }
         top.Children.Add(words); body.Children.Add(top);
@@ -202,6 +203,20 @@ public class WikiTab
             : sources.Count > 0 && sources[0].Kind == "shop" ? i.Name + "? Talk to the " + sources[0].Who + "." : inside.Count > 0 ? "Open " + i.Name + " to see what you get. The odds are below." : "You can't craft anything with " + i.Name + ".");
     }
 
+    // What a shopkeeper pays, in the game's own coins.
+    UIElement Price(int copper)
+    {
+        StackPanel p = new StackPanel { Orientation = Orientation.Horizontal, Margin = new Thickness(0, 7, 0, 0) }; string all = Wiki.Coins(copper); AutomationProperties.SetName(p, "Sells for " + all);
+        TextBlock t = hub.Words("Sells for", 14, "Muted"); t.Margin = new Thickness(0, 0, 8, 0); t.VerticalAlignment = VerticalAlignment.Center; p.Children.Add(t); int size = 1000000;
+        for (int coin = 74; coin >= 71; coin--, size /= 100) // platinum down to copper
+        {
+            int n = copper / size; copper %= size; if (n == 0) continue; ImageSource art = hub.Pictures.Item(coin);
+            if (art != null) { Image im = Hub.Picture(art, art.Width, art.Height); RenderOptions.SetBitmapScalingMode(im, BitmapScalingMode.NearestNeighbor); im.VerticalAlignment = VerticalAlignment.Center; im.Margin = new Thickness(0, 0, 5, 0); im.ToolTip = hub.Wiki.Items[coin].Name; p.Children.Add(im); }
+            TextBlock v = hub.Words(n + (art == null ? " " + hub.Wiki.Items[coin].Name.Replace(" Coin", "").ToLowerInvariant() : ""), 15, null, true); v.VerticalAlignment = VerticalAlignment.Center; v.Margin = new Thickness(0, 0, 12, 0); p.Children.Add(v);
+        }
+        return p;
+    }
+
     // When you can first have it.
     Border Stage(bool late)
     {
@@ -237,7 +252,6 @@ public class WikiTab
         if (i.Get("pole") > 0) add("Fishing power", i.Get("pole") + "%");
         if (i.Get("bait") > 0) add("Bait power", i.Get("bait") + "%");
         if (i.Get("heal") > 0 || i.Get("life") > 0) add("Heals", Math.Max(i.Get("heal"), i.Get("life")).ToString());
-        if (i.Value >= 5) add("Sells for", Wiki.Coins(i.Value / 5));
         if (f.Count == 0) return null;
         WrapPanel p = new WrapPanel();
         foreach (KeyValuePair<string, string> x in f)
