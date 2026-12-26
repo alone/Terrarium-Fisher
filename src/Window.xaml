@@ -20,7 +20,7 @@
     <SolidColorBrush x:Key="Line" Color="#7F8DC8"/>
     <SolidColorBrush x:Key="Text" Color="#F2F4FF"/>
     <SolidColorBrush x:Key="Muted" Color="#B9C4EA"/>
-    <SolidColorBrush x:Key="Gold" Color="#FFD84A"/>
+    <SolidColorBrush x:Key="Gold" Color="#FFD84A"/><SolidColorBrush x:Key="Place" Color="#8FE8C8"/><SolidColorBrush x:Key="Danger" Color="#FF7A6B"/><SolidColorBrush x:Key="Beast" Color="#FFB08A"/><SolidColorBrush x:Key="Folk" Color="#9CCBFF"/><SolidColorBrush x:Key="Occasion" Color="#E9B4FF"/>
     <SolidColorBrush x:Key="Ink" Color="#1B2347"/>
     <SolidColorBrush x:Key="EarlyText" Color="#C9F5B4"/><SolidColorBrush x:Key="EarlyFill" Color="#23492F"/><SolidColorBrush x:Key="EarlyLine" Color="#5FAE4B"/>
     <SolidColorBrush x:Key="LateText" Color="#FFD3DE"/><SolidColorBrush x:Key="LateFill" Color="#5E1F3A"/><SolidColorBrush x:Key="LateLine" Color="#D9577F"/>
@@ -222,7 +222,7 @@
           <ControlTemplate TargetType="RadioButton">
             <Grid Background="Transparent">
               <Border x:Name="Over" Background="#33FFFFFF" Opacity="0"/>
-              <ContentPresenter VerticalAlignment="Center" Margin="16,0"/>
+              <ContentPresenter VerticalAlignment="Center" Margin="10,0"/>
               <Border x:Name="On" Background="{StaticResource Gold}" Height="4" VerticalAlignment="Bottom" RenderTransformOrigin="0.5,0.5">
                 <Border.RenderTransform><ScaleTransform ScaleX="0"/></Border.RenderTransform>
               </Border>
@@ -280,6 +280,7 @@
 
     <!-- An item: a square like the game's inventory, or a square and its name -->
     <Style x:Key="Slot" TargetType="Button">
+      <Setter Property="BorderBrush" Value="#55101733"/>
       <Setter Property="Cursor" Value="Hand"/>
       <Setter Property="Foreground" Value="{StaticResource Text}"/>
       <Setter Property="FocusVisualStyle" Value="{StaticResource Focus}"/>
@@ -287,7 +288,7 @@
       <Setter Property="Template">
         <Setter.Value>
           <ControlTemplate TargetType="Button">
-            <Border x:Name="B" Background="{DynamicResource Raised}" BorderBrush="#55101733" BorderThickness="2" CornerRadius="4">
+            <Border x:Name="B" Background="{DynamicResource Raised}" BorderBrush="{TemplateBinding BorderBrush}" BorderThickness="2" CornerRadius="4">
               <ContentPresenter/>
             </Border>
             <ControlTemplate.Triggers>
@@ -613,7 +614,7 @@
     <Grid x:Name="BossesPage" Visibility="Collapsed" Background="{DynamicResource Bed}">
       <Grid.RowDefinitions><RowDefinition Height="300"/><RowDefinition/></Grid.RowDefinitions>
       <Border x:Name="BossHost"/><Border x:Name="BossGround" Grid.Row="1"/>
-      <StackPanel x:Name="BossWords" Style="{StaticResource Shade}" Margin="24,58,0,0" Width="560" HorizontalAlignment="Left" IsHitTestVisible="False">
+      <StackPanel x:Name="BossWords" Style="{StaticResource Shade}" Margin="24,58,0,0" Width="560" HorizontalAlignment="Left">
         <StackPanel.RenderTransform><TranslateTransform/></StackPanel.RenderTransform>
         <TextBlock x:Name="BossName" FontSize="30" FontWeight="Bold" TextWrapping="Wrap" AutomationProperties.LiveSetting="Polite"/>
         <TextBlock x:Name="BossStage" FontSize="15" Foreground="{StaticResource Gold}" Margin="1,2,0,0"/>
@@ -630,13 +631,132 @@
       </Grid>
     </Grid>
 
+    <!-- ============ Biomes ============ -->
+    <Grid x:Name="BiomesPage" Visibility="Collapsed" Background="{DynamicResource Bed}">
+      <Grid.RowDefinitions><RowDefinition Height="300"/><RowDefinition/></Grid.RowDefinitions>
+      <Border x:Name="BiomeHost"/><Border x:Name="BiomeGround" Grid.Row="1"/>
+      <StackPanel x:Name="BiomeWords" Style="{StaticResource Shade}" Margin="24,58,0,0" Width="560" HorizontalAlignment="Left">
+        <StackPanel.RenderTransform><TranslateTransform/></StackPanel.RenderTransform>
+        <TextBlock x:Name="BiomeName" FontSize="30" FontWeight="Bold" TextWrapping="Wrap" AutomationProperties.LiveSetting="Polite"/>
+        <Border x:Name="BiomeStage" HorizontalAlignment="Left" Margin="1,4,0,0" Padding="7,1,7,2" CornerRadius="3" BorderThickness="1" Background="{StaticResource LateFill}" BorderBrush="{StaticResource LateLine}"><TextBlock Text="Hardmode" FontSize="13" Foreground="{StaticResource LateText}"/></Border>
+        <TextBlock x:Name="BiomeWhere" FontSize="15" Margin="1,8,0,0" TextWrapping="Wrap"/>
+      </StackPanel>
+      <Grid Grid.Row="1" Margin="16">
+        <Grid.ColumnDefinitions><ColumnDefinition Width="264"/><ColumnDefinition Width="14"/><ColumnDefinition/></Grid.ColumnDefinitions>
+        <Border Background="{DynamicResource Panel}" CornerRadius="6" Padding="3">
+          <ScrollViewer x:Name="AtlasScroll" VerticalScrollBarVisibility="Auto" Focusable="False"><StackPanel x:Name="Atlas"/></ScrollViewer>
+        </Border>
+        <Border Background="{DynamicResource Panel}" CornerRadius="6" Padding="18,0,4,0" Grid.Column="2"><ScrollViewer x:Name="BiomeScroll" VerticalScrollBarVisibility="Auto" Focusable="False">
+          <StackPanel x:Name="BiomeBody" Margin="0,14,12,18"><StackPanel.RenderTransform><TranslateTransform/></StackPanel.RenderTransform></StackPanel>
+        </ScrollViewer></Border>
+      </Grid>
+    </Grid>
+
+    <!-- ============ Mobs ============ -->
+    <Grid x:Name="MobsPage" Visibility="Collapsed" Background="{DynamicResource Bed}">
+      <Grid.RowDefinitions><RowDefinition Height="260"/><RowDefinition/></Grid.RowDefinitions>
+      <Border x:Name="MobHost"/><Border x:Name="MobGround" Grid.Row="1"/>
+      <StackPanel x:Name="MobWords" Style="{StaticResource Shade}" Margin="24,56,0,0" Width="520" HorizontalAlignment="Left">
+        <StackPanel.RenderTransform><TranslateTransform/></StackPanel.RenderTransform>
+        <TextBlock x:Name="MobName" FontSize="30" FontWeight="Bold" TextWrapping="Wrap" AutomationProperties.LiveSetting="Polite"/>
+        <StackPanel Orientation="Horizontal" Margin="1,4,0,0">
+          <Border x:Name="MobStage" Margin="0,0,10,0" Padding="7,1,7,2" CornerRadius="3" BorderThickness="1" Background="{StaticResource LateFill}" BorderBrush="{StaticResource LateLine}"><TextBlock Text="Hardmode" FontSize="13" Foreground="{StaticResource LateText}"/></Border>
+          <TextBlock x:Name="MobWhat" FontSize="15" Foreground="{StaticResource Gold}"/>
+        </StackPanel>
+        <TextBlock x:Name="MobAbout" FontSize="15" Margin="1,8,0,0" TextWrapping="Wrap"/>
+      </StackPanel>
+      <Grid Grid.Row="1" Margin="16">
+        <Grid.ColumnDefinitions><ColumnDefinition Width="318"/><ColumnDefinition Width="14"/><ColumnDefinition/></Grid.ColumnDefinitions>
+        <Border Background="{DynamicResource Panel}" CornerRadius="6" Padding="10"><DockPanel>
+          <Grid DockPanel.Dock="Top">
+            <TextBox x:Name="MobSearch" AutomationProperties.Name="Search mobs, places or drops"/>
+            <TextBlock x:Name="MobSearchHint" Text="Search mobs, places or drops" Margin="13,0" VerticalAlignment="Center" Foreground="{DynamicResource Muted}" IsHitTestVisible="False"/>
+          </Grid>
+          <WrapPanel x:Name="MobKinds" DockPanel.Dock="Top" Margin="0,8,0,8"/>
+          <Border Background="{DynamicResource Inset}" CornerRadius="3" Padding="3">
+            <Grid>
+              <ListBox x:Name="MobList" VirtualizingPanel.ScrollUnit="Pixel" VirtualizingPanel.VirtualizationMode="Recycling" Background="Transparent" BorderThickness="0" ScrollViewer.HorizontalScrollBarVisibility="Disabled" AutomationProperties.Name="Mobs">
+                <ListBox.ItemTemplate>
+                  <DataTemplate>
+                    <DockPanel>
+                      <Image Width="44" Height="36" Margin="2,0,10,0" Source="{Binding Image}" Stretch="Uniform" StretchDirection="DownOnly" RenderOptions.BitmapScalingMode="HighQuality"/>
+                      <StackPanel VerticalAlignment="Center">
+                        <TextBlock Text="{Binding Name}" TextTrimming="CharacterEllipsis"/>
+                        <TextBlock FontSize="12" TextTrimming="CharacterEllipsis"><Run Text="{Binding Late, Mode=OneWay}" Foreground="{StaticResource LateText}"/><Run Text="{Binding Rest, Mode=OneWay}" Foreground="{DynamicResource Muted}"/></TextBlock>
+                      </StackPanel>
+                    </DockPanel>
+                  </DataTemplate>
+                </ListBox.ItemTemplate>
+              </ListBox>
+              <TextBlock x:Name="MobEmpty" Margin="20" TextWrapping="Wrap" TextAlignment="Center" VerticalAlignment="Center" Foreground="{DynamicResource Muted}"/>
+            </Grid>
+          </Border>
+        </DockPanel></Border>
+        <Border Background="{DynamicResource Panel}" CornerRadius="6" Padding="18,0,4,0" Grid.Column="2"><ScrollViewer x:Name="MobScroll" VerticalScrollBarVisibility="Auto" Focusable="False">
+          <StackPanel x:Name="MobBody" Margin="0,14,12,18"><StackPanel.RenderTransform><TranslateTransform/></StackPanel.RenderTransform></StackPanel>
+        </ScrollViewer></Border>
+      </Grid>
+    </Grid>
+
+    <!-- ============ NPCs ============ -->
+    <Grid x:Name="PersonsPage" Visibility="Collapsed" Background="{DynamicResource Bed}">
+      <Grid.RowDefinitions><RowDefinition Height="260"/><RowDefinition/></Grid.RowDefinitions>
+      <Border x:Name="PersonHost"/><Border x:Name="PersonGround" Grid.Row="1"/>
+      <StackPanel x:Name="PersonWords" Style="{StaticResource Shade}" Margin="24,56,0,0" Width="520" HorizontalAlignment="Left">
+        <StackPanel.RenderTransform><TranslateTransform/></StackPanel.RenderTransform>
+        <TextBlock x:Name="PersonName" FontSize="30" FontWeight="Bold" TextWrapping="Wrap" AutomationProperties.LiveSetting="Polite"/>
+        <StackPanel Orientation="Horizontal" Margin="1,4,0,0">
+          <Border x:Name="PersonStage" Margin="0,0,10,0" Padding="7,1,7,2" CornerRadius="3" BorderThickness="1" Background="{StaticResource LateFill}" BorderBrush="{StaticResource LateLine}"><TextBlock Text="Hardmode" FontSize="13" Foreground="{StaticResource LateText}"/></Border>
+          <TextBlock x:Name="PersonWhat" FontSize="15" Foreground="{StaticResource Gold}"/>
+        </StackPanel>
+        <TextBlock x:Name="PersonAbout" FontSize="15" Margin="1,8,0,0" TextWrapping="Wrap"/>
+      </StackPanel>
+      <Grid Grid.Row="1" Margin="16">
+        <Grid.ColumnDefinitions><ColumnDefinition Width="264"/><ColumnDefinition Width="14"/><ColumnDefinition/></Grid.ColumnDefinitions>
+        <Border Background="{DynamicResource Panel}" CornerRadius="6" Padding="3">
+          <ScrollViewer x:Name="PeopleScroll" VerticalScrollBarVisibility="Auto" Focusable="False"><StackPanel x:Name="People"/></ScrollViewer>
+        </Border>
+        <Border Background="{DynamicResource Panel}" CornerRadius="6" Padding="18,0,4,0" Grid.Column="2"><ScrollViewer x:Name="PersonScroll" VerticalScrollBarVisibility="Auto" Focusable="False">
+          <StackPanel x:Name="PersonBody" Margin="0,14,12,18"><StackPanel.RenderTransform><TranslateTransform/></StackPanel.RenderTransform></StackPanel>
+        </ScrollViewer></Border>
+      </Grid>
+    </Grid>
+
+    <!-- ============ Events ============ -->
+    <Grid x:Name="EventsPage" Visibility="Collapsed" Background="{DynamicResource Bed}">
+      <Grid.RowDefinitions><RowDefinition Height="260"/><RowDefinition/></Grid.RowDefinitions>
+      <Border x:Name="EventHost"/><Border x:Name="EventGround" Grid.Row="1"/>
+      <StackPanel x:Name="EventWords" Style="{StaticResource Shade}" Margin="24,56,0,0" Width="520" HorizontalAlignment="Left">
+        <StackPanel.RenderTransform><TranslateTransform/></StackPanel.RenderTransform>
+        <TextBlock x:Name="EventName" FontSize="30" FontWeight="Bold" TextWrapping="Wrap" AutomationProperties.LiveSetting="Polite"/>
+        <StackPanel Orientation="Horizontal" Margin="1,4,0,0">
+          <Border x:Name="EventStage" Margin="0,0,10,0" Padding="7,1,7,2" CornerRadius="3" BorderThickness="1" Background="{StaticResource LateFill}" BorderBrush="{StaticResource LateLine}"><TextBlock Text="Hardmode" FontSize="13" Foreground="{StaticResource LateText}"/></Border>
+          <TextBlock x:Name="EventWhat" FontSize="15" Foreground="{StaticResource Gold}"/>
+        </StackPanel>
+        <TextBlock x:Name="EventAbout" FontSize="15" Margin="1,8,0,0" TextWrapping="Wrap"/>
+      </StackPanel>
+      <Grid Grid.Row="1" Margin="16">
+        <Grid.ColumnDefinitions><ColumnDefinition Width="264"/><ColumnDefinition Width="14"/><ColumnDefinition/></Grid.ColumnDefinitions>
+        <Border Background="{DynamicResource Panel}" CornerRadius="6" Padding="3">
+          <ScrollViewer x:Name="AffairScroll" VerticalScrollBarVisibility="Auto" Focusable="False"><StackPanel x:Name="Affairs"/></ScrollViewer>
+        </Border>
+        <Border Background="{DynamicResource Panel}" CornerRadius="6" Padding="18,0,4,0" Grid.Column="2"><ScrollViewer x:Name="EventScroll" VerticalScrollBarVisibility="Auto" Focusable="False">
+          <StackPanel x:Name="EventBody" Margin="0,14,12,18"><StackPanel.RenderTransform><TranslateTransform/></StackPanel.RenderTransform></StackPanel>
+        </ScrollViewer></Border>
+      </Grid>
+    </Grid>
+
     <!-- ============ Title bar ============ -->
     <DockPanel Height="44" VerticalAlignment="Top" Background="#A60E1533" LastChildFill="False">
-      <StackPanel x:Name="Tabs" Orientation="Horizontal" Margin="8,0,0,0">
+      <StackPanel x:Name="Tabs" Orientation="Horizontal" Margin="6,0,0,0">
         <RadioButton x:Name="FishingTab" Style="{StaticResource Tab}" IsChecked="True" AutomationProperties.Name="Fishing"/>
         <RadioButton x:Name="HotkeysTab" Style="{StaticResource Tab}" AutomationProperties.Name="Hotkeys"/>
         <RadioButton x:Name="WikiTab" Style="{StaticResource Tab}" AutomationProperties.Name="Wiki"/>
         <RadioButton x:Name="BossesTab" Style="{StaticResource Tab}" AutomationProperties.Name="Bosses"/>
+        <RadioButton x:Name="BiomesTab" Style="{StaticResource Tab}" AutomationProperties.Name="Biomes"/>
+        <RadioButton x:Name="MobsTab" Style="{StaticResource Tab}" AutomationProperties.Name="Mobs"/>
+        <RadioButton x:Name="PeopleTab" Style="{StaticResource Tab}" AutomationProperties.Name="NPCs"/>
+        <RadioButton x:Name="EventsTab" Style="{StaticResource Tab}" AutomationProperties.Name="Events"/>
       </StackPanel>
       <StackPanel DockPanel.Dock="Right" Orientation="Horizontal" VerticalAlignment="Top">
         <Button x:Name="Minimise" Style="{StaticResource Caption}" Tag="M0,5 H11" AutomationProperties.Name="Minimise"/>

@@ -1,0 +1,419 @@
+# The events guide. {Item} becomes a link; other names link themselves. Names are checked by the tests.
+# "=" starts an event. kind: shown under its name. late: Hardmode only. npcs: the Bestiary's names for it, which decide who appears on its page. cast: who walks through its scene.
+# start: what makes it happen. call: the item that starts it. time and end: when, and what stops it. do: how to win or make the most of it. care: what to watch out for. prize: worth having. after: what it changes. brings: who can move in then.
+
+= Blood Moon
+kind Night event
+also Blood Moons
+npcs Blood Moon
+scene bloodmoon
+cast Zombie; Drippler; Blood Zombie; Demon Eye
+icon Bloody Tear
+about The moon turns red and the dead come for your doors. Many more enemies than on a normal night.
+start About one night in nine, once someone in the world has more than 120 health. Never on a new moon.
+start Use a {Bloody Tear} at night. Enemies drop it during a Blood Moon.
+call Bloody Tear
+time From dusk at 7:30 PM until dawn at 4:30 AM, on the surface.
+end It always lasts the whole night. You can also spend it deep underground, where nothing changes.
+do Zombies can open doors tonight. Put a block behind each door, or stand on a platform above the ground.
+do Fish during it. Special monsters bite, and they drop some of the best early loot.
+do Collect money and banners: a small arena with campfires and spikes earns a lot of both.
+care Bunnies, penguins and goldfish turn evil too.
+care Townspeople can die. Stay near them or shut them in.
+prize Money Trough; Shark Tooth Necklace; Blood Rain Bow; Vampire Frog Staff; Bloody Tear; Sanguine Staff; Chum Caster; Blood Moon Monolith
+
+= Goblin Army
+kind Invasion
+also Goblin Invasion; goblin army
+npcs Goblin Invasion
+scene goblins
+cast Goblin Peon; Goblin Thief; Goblin Warrior; Goblin Archer
+icon Goblin Battle Standard
+about The first invasion most worlds see. A long line of goblins marches to the middle of the world.
+start It can come on any morning once you've smashed a Shadow Orb or Crimson Heart and have at least 200 health.
+start Use a {Goblin Battle Standard}. Goblin Scouts near the ends of the world drop the cloth for it.
+call Goblin Battle Standard
+time They walk in from the left or right edge and arrive at your spawn point.
+end Kill 80 goblins, and 40 more for every player with at least 200 health. A bar shows how far you are.
+do Fight on a platform a few blocks above the ground. Most goblins can't reach you there.
+do Weapons that go through several enemies are best, since they come in a line.
+care Goblin Sorcerers teleport and throw balls through walls. Hit them first.
+prize Harpoon; Spiky Ball; Tattered Cloth; Shadowflame Knife; Shadowflame Bow; Shadowflame Hex Doll
+after The Goblin Tinkerer can now be found tied up in the Caverns.
+after In Hardmode the army brings Goblin Warlocks, which drop much better things.
+brings Goblin Tinkerer
+
+= Slime Rain
+kind Day event
+also slime rain
+scene slimerain
+cast Blue Slime; Green Slime; Purple Slime; Pinky
+icon Slime Crown
+about Slimes fall from the sky by the dozen, and enough of them bring their king.
+start It can begin by itself in the morning, once someone has more than 140 health and at least 8 defense.
+start Throw a {Slime Crown} into Shimmer.
+time By day, on the surface. It lasts up to 15 minutes.
+end Kill 150 slimes and King Slime comes. After you've beaten him once, 75 are enough. The rain stops when he dies.
+do Good for collecting Gel, and for a first try at King Slime.
+do Stand on a platform. Slimes land around you, and anything that hits an area works well.
+care Don't start mining. Slimes keep landing next to you wherever you are on the surface.
+prize Slime Staff; Slimy Saddle; Slime Gun; Slime Hook; Solidifier; Gel
+boss King Slime
+
+= Old One's Army
+kind Arena defence
+also Old Ones Army
+npcs Old One's Army
+scene oldone
+cast Etherian Goblin; Etherian Wyvern; Kobold; Etherian Javelin Thrower
+icon Eternia Crystal
+about Waves of creatures from another world attack a crystal, and you defend it with sentries.
+start Defeat Eater of Worlds or Brain of Cthulhu, then find the Tavernkeep and buy an {Eternia Crystal Stand} and an {Eternia Crystal}.
+start Put the stand in the middle of flat ground, about 60 blocks free on each side, and place the crystal on it.
+call Eternia Crystal
+time Any time of day, on any flat ground.
+end It has 5 waves at first. After a mechanical boss it's stronger and has 7, and after Golem it ends with Betsy.
+end You lose if the crystal breaks.
+do Build sentries near both portals first. Enemies drop the {Etherian Mana} that pays for them.
+do Buy sentries and armor with {Defender Medal}. Losing a game still pays if you got far enough.
+do Don't put walls in the way. Enemies must be able to walk to the crystal.
+care The {Eternia Crystal} is used up each time you play.
+care Flying wyverns ignore the ground. Keep one weapon ready just for them.
+prize Defender Medal; Brand of the Inferno; Phantom Phoenix; Tome of Infinite Wisdom; Sky Dragon's Fury; Betsy's Wrath; Flying Dragon; Betsy's Wings
+
+= The Torch God
+kind Secret challenge
+also Torch God
+scene torchgod
+icon Torch God's Favor
+about Too many torches in one cave make the God of Torches angry, and he throws them at you.
+start Go underground and place more than 100 torches close together, all within about 20 blocks of you.
+time Only underground.
+end It stops when nearly all the torches have fired. Dying or leaving the caves ends it with nothing.
+do Dig a long, open tunnel and keep running up and down it. The fireballs come from the torches.
+do Bring at least 200 health and heal between volleys.
+care The screen goes dark while he attacks.
+prize Torch God's Favor
+after {Torch God's Favor} makes every torch you place match the biome you're in, for good.
+
+= Meteorite landing
+kind Night event
+also meteorite landing; meteorites; Meteorites
+npcs Meteor
+scene meteor
+cast Meteor Head
+icon Meteorite
+about A rock from space crashes somewhere on the surface and leaves a crater of burning ore.
+start The first one always lands after you beat Eater of Worlds or Brain of Cthulhu.
+start After that it's a small chance every midnight, and a larger one when you beat another boss.
+time Around midnight. A message tells you it has landed.
+end The crater stays until you mine it.
+do Mine it with a {Nightmare Pickaxe}, {Deathbringer Pickaxe} or better.
+do Stand on ordinary blocks, or drink an {Obsidian Skin Potion}. The ore burns your feet.
+care Meteor Heads fly through the ground and keep coming until most of the ore is gone.
+prize Meteorite; Meteorite Bar; Space Gun; Star Cannon; Meteor Helmet
+after No new meteorite lands while a lot of the last one is still in the ground.
+
+= Solar Eclipse
+kind Day event
+also Eclipse; solar eclipse; eclipse
+late yes
+npcs Eclipse
+scene eclipse
+cast Frankenstein; Swamp Thing; Vampire; Eyezor
+icon Solar Tablet
+about The sun goes dark for a day, and monsters from old films walk the surface.
+start About one morning in twenty, once you've beaten The Destroyer, The Twins or Skeletron Prime.
+start Use a {Solar Tablet} by day.
+call Solar Tablet
+time From sunrise at 4:30 AM to sunset at 7:30 PM, on the surface.
+end It ends at sunset. Killing more doesn't make it shorter.
+do Fight in a small room with a gap to shoot through, or on high platforms with a way to escape.
+do After Plantera, Mothron joins in. She drops the piece you need for {Terra Blade}.
+care Reapers and Vampires hit very hard. Bring your best armor.
+care Mothron leaves eggs. Break them before they hatch.
+prize Broken Hero Sword; Moon Stone; Neptune's Shell; Death Sickle; Deadly Sphere Staff; Toxic Flask; Nail Gun; Psycho Knife; The Eye of Cthulhu; Mothron Wings
+
+= Pirate Invasion
+kind Invasion
+also pirates' invasion; pirate invasion
+late yes
+npcs Pirate Invasion
+scene pirates
+cast Pirate Deckhand; Pirate Corsair; Pirate Captain; Parrot
+icon Pirate Map
+about Pirates land and march on your town, with a flying ship behind them.
+start Smash at least one altar in Hardmode. After that they can turn up on any morning, though it's rare.
+start Use a {Pirate Map}. Any enemy at the Ocean can drop one in Hardmode.
+call Pirate Map
+time They walk in from the edge of the world and arrive at your spawn point.
+end Defeat 120 pirates, and 60 more for every player with at least 200 health.
+do Weapons that go through a crowd earn the most here.
+do Shoot the cannons of the Flying Dutchman. The ship itself can't be hurt.
+care Pirate Captains fire both bullets and cannonballs. Get behind something solid.
+prize Coin Gun; Lucky Coin; Discount Card; Gold Ring; Pirate Staff; Cutlass
+after The Pirate can move in.
+brings Pirate
+
+= Frost Legion
+kind Invasion
+late yes
+npcs Frost Legion
+scene snow
+cast Snowman Gangsta; Mister Stabby; Snow Balla
+icon Snow Globe
+about Three gangs of armed snowmen, straight out of a cartoon.
+start Use a {Snow Globe}. It comes out of a {Present} in Hardmode, and enemies only drop those at Christmas.
+call Snow Globe
+time They walk in from the edge of the world.
+end Defeat 80 snowmen, and 40 more for every player with at least 200 health.
+do They hit hard but don't jump well. A platform a few blocks up keeps most of them away.
+care Snowman Gangstas shoot from far off.
+prize Snow Block
+after Santa Claus can move in while it's Christmas.
+brings Santa Claus
+
+= Pumpkin Moon
+kind Night event
+late yes
+npcs Pumpkin Moon
+scene pumpkinmoon
+cast Scarecrow; Splinterling; Hellhound; Poltergeist
+icon Pumpkin Moon Medallion
+about A night of Halloween monsters in waves, each harder than the last.
+start Beat Plantera first, so that the Dungeon holds {Ectoplasm}. Then make a {Pumpkin Moon Medallion} and use it at night.
+call Pumpkin Moon Medallion
+time From the moment you use it until dawn at 4:30 AM.
+end It ends at dawn. There are 20 waves, and every enemy you kill brings the next one closer.
+do Start right at dusk, so that you have the whole night.
+do Build a flat arena with platforms, and stand where Mourning Wood and Pumpking come from one side only.
+care Pumpking's hands reach through walls.
+prize The Horseman's Blade; Raven Staff; Bat Scepter; Candy Corn Rifle; Jack O' Lantern Launcher; Stake Launcher; Necromantic Scroll; Spooky Wood; Spider Egg; Black Fairy Dust
+after Reach wave 15 and the next day is Halloween.
+
+= Frost Moon
+kind Night event
+late yes
+npcs Frost Moon
+scene frostmoon
+cast Zombie Elf; Gingerbread Man; Elf Archer; Krampus
+icon Naughty Present
+about The Christmas version of the Pumpkin Moon, and a bit harder.
+start Beat Plantera first, so that the Dungeon holds {Ectoplasm}. Then make a {Naughty Present} and use it at night.
+call Naughty Present
+time From the moment you use it until dawn at 4:30 AM.
+end It ends at dawn. There are 20 waves, and every enemy you kill brings the next one closer.
+do Start right at dusk, so that you have the whole night.
+do Bring weapons that hit many at once, and a way to fly. Santa-NK1 and the Ice Queen don't stand still.
+care The Ice Queen's icicles rain down everywhere. Keep moving under her.
+prize Chain Gun; Elf Melter; North Pole; Blizzard Staff; Razorpine; Snowman Cannon; Christmas Tree Sword; Festive Wings; Reindeer Bells; Baby Grinch's Mischief Whistle
+after Reach wave 15 and the next day is Christmas.
+
+= Martian Madness
+kind Invasion
+also Martian Invasion; Martians
+late yes
+npcs Martian Madness
+scene martians
+cast Martian Walker; Ray Gunner; Scutlix Gunner; Martian Officer
+icon Cosmic Car Key
+about Aliens invade with ray guns, tanks and a flying saucer the size of a house.
+start Beat Golem. Then look for a Martian Probe high in the air over the outer thirds of the world.
+start Let it see you and fly away. If you kill it first, nothing happens. No item can call them.
+time They start arriving shortly after the probe has escaped, at your spawn point.
+end Defeat 160 martians, and 40 more for every player with at least 200 health.
+do Build a roof over your head. The Martian Saucer's great beam comes straight down.
+do Destroy the saucer's turrets and cannons first, then its core.
+care Tesla Turrets shoot through a whole room. Break them as soon as they're placed.
+prize Cosmic Car Key; Influx Waver; Xenopopper; Xeno Staff; Laser Machinegun; Electrosphere Launcher; Laser Drill; Charged Blaster Cannon; Anti-Gravity Hook; Martian Conduit Plating
+
+= Lunar Events
+kind The last fight
+also Lunar Event; lunar events; Celestial Pillars; celestial pillars
+late yes
+npcs Solar Pillar; Vortex Pillar; Nebula Pillar; Stardust Pillar
+scene pillars
+cast Selenian; Vortexian; Predictor; Star Cell
+icon Celestial Sigil
+about Four pillars from space land across the world, each with its own army. Break them all and Moon Lord wakes.
+start Defeat Lunatic Cultist at the Dungeon's entrance. The pillars appear at once.
+time They stay until you destroy them, day or night.
+end Kill 100 enemies near a pillar to break its shield, then the pillar itself. After your first win over Moon Lord it takes only 50.
+end One minute after the last pillar falls, Moon Lord arrives. Get ready before you break it.
+do Stay on the ground at the Solar Pillar. Crawltipedes only attack you in the air.
+do Each pillar drops the fragments for one class. Start with your own and make the weapon before the next.
+care Your screen changes near each pillar. That's normal, and it tells you that you're close.
+prize Solar Fragment; Vortex Fragment; Nebula Fragment; Stardust Fragment
+boss Moon Lord
+after With {Ancient Manipulator} the fragments become the strongest weapons and armor for each class.
+
+= Rain
+kind Weather
+npcs Rain
+scene rain
+cast Umbrella Slime; Flying Fish; Zombie
+icon Umbrella
+about It simply rains. A few creatures only come out then, and fish bite better.
+start It starts by itself on any day.
+time By day or night, on the surface.
+end It passes by itself, sometimes within minutes.
+do Go fishing. Your fishing power is a fifth higher while it rains.
+do Collect Waterleaf in the Desert. It only blooms in the rain.
+do Watch for falling coins. Once in a while a shower rains money.
+care In Hardmode, Angry Nimbus clouds rain down harm of their own.
+prize Umbrella Hat; Rain Hat; Rain Coat; Nimbus Rod
+
+= Thunderstorm
+kind Weather
+also thunderstorm; thunderstorms
+scene storm
+cast Angry Dandelion; Windy Balloon; Umbrella Slime
+icon Nimbus Rod
+about Rain and strong wind together bring lightning, and it hurts whoever stands under it.
+start It happens by itself when it rains on a Windy Day.
+time On the surface, for as long as both rain and wind last.
+end It ends when the wind or the rain dies down.
+do Go inside or underground until it has passed. Lightning can also strike your enemies.
+care Lightning does a lot of damage. It strikes less often while you're fishing or sleeping.
+
+= Blizzard
+kind Weather
+also blizzard; blizzards
+npcs Blizzard
+scene snow
+cast Ice Slime; Frozen Zombie; Wolf; Ice Golem
+icon Snowball
+about Rain turns into a snowstorm in the Snow biome, with creatures that only come out in it.
+start It happens in the Snow biome whenever it rains.
+time On the surface of the Snow biome.
+end It ends when the rain does.
+do In Hardmode it's the time to hunt the Ice Golem for its {Frost Core}.
+care Deerclops can appear at night during a blizzard, if you haven't beaten it yet.
+prize Frost Core
+boss Deerclops
+
+= Sandstorm
+kind Weather
+also sandstorm; sandstorms
+npcs Sandstorm
+scene sandstorm
+cast Angry Tumbler; Sand Shark; Dune Splicer
+icon Forbidden Fragment
+about The wind whips up the Desert. You can hardly see, and it pushes you around.
+start It starts by itself, only when the wind is strong. No item can start it.
+time On the surface of the Desert, for about 8 to 24 minutes.
+end It ends by itself, sooner if the wind drops.
+do In Hardmode, look for the Sand Elemental. It drops the {Forbidden Fragment} for Forbidden armor.
+care In Hardmode, Sand Sharks swim through the sand below you. Fight from solid ground.
+prize Forbidden Fragment
+
+= Windy Day
+kind Weather
+also windy day; Windy Days
+npcs Windy Day
+scene windy
+cast Angry Dandelion; Windy Balloon; Blue Slime
+icon Blue Kite
+about A strong wind blows, slimes drift by on balloons and it's the day to fly a kite.
+start It starts by itself on some days, once someone has used a {Life Crystal}.
+time By day, on the surface.
+end It ends when the wind drops, or in the late afternoon.
+do Pop a Windy Balloon to get what the slime carries.
+do Fly a kite. The Merchant sells them on windy days.
+care Angry Dandelions look like flowers until you come close.
+
+= Starfall
+kind Night sky
+also starfall
+scene starfall
+cast Bunny; Firefly
+icon Fallen Star
+about Far more stars fall than on a normal night.
+start It happens by itself, about one night in ten.
+time At night, on the surface.
+end It's over by morning, and stars left on the ground disappear at sunrise.
+do Run along the surface and collect every {Fallen Star}. They become Mana Crystals and ammo for {Star Cannon}.
+do A long row of platforms or blocks in the sky catches stars for you.
+prize Fallen Star; Mana Crystal; Star Cannon
+
+= Meteor Shower
+kind Night sky
+also meteor shower
+scene meteorshower
+cast Zombie; Demon Eye
+icon Meteor Staff
+about Thousands of small, burning rocks rain down on the surface for a moment.
+start It can happen when a meteorite finds no place to land.
+time At night. It lasts well under a minute.
+end It stops by itself.
+do Get under a solid roof at once, then come out and pick up the Meteorite that is left.
+care Every meteor hurts a lot, and there are very many of them.
+prize Meteorite
+
+= Party
+kind Celebration
+also Parties
+npcs Party
+scene party
+cast Bunny; Penguin
+icon Party Center
+about Your townspeople put on hats and celebrate, with balloons and confetti all over town.
+start It can start by itself on some mornings, once the Party Girl and at least four others live in town.
+start Buy a {Party Center} from the Party Girl and click it.
+call Party Center
+time From the morning until dusk at 7:30 PM.
+end It ends at dusk. Click the {Party Center} again to stop one you started.
+do Buy party clothes and balloons. The Party Girl and the Clothier sell more on this day.
+do Look for a {Slice of Cake}. A little piece makes you faster and lets you mine faster.
+do Have an empty house ready. The Cool Slime moves in during a party that starts by itself.
+prize Slice of Cake; Party Center; Silly Balloon Machine; Party Hat
+brings Cool Slime
+
+= Lantern Night
+kind Celebration
+also Lantern Nights
+scene lanterns
+cast Bunny; Firefly
+icon Release Lantern
+about Hundreds of lanterns drift up into the night, and everyone in the world gets lucky.
+start It always comes on the night after you beat a boss or an invasion for the first time.
+start After Moon Lord it also happens by itself, about one night in fourteen.
+time At night, on the surface.
+end It ends at dawn.
+do Do things that depend on luck: open crates and bags, fish, or hunt for rare drops.
+do Buy a {Release Lantern} from the Party Girl and let your own go.
+care An invasion or a Blood Moon on that night pushes it back to the next one.
+prize Release Lantern
+
+= Halloween
+kind Season
+also halloween
+npcs Halloween
+scene night
+cast Zombie; Raven; Ghost
+icon Goodie Bag
+about Zombies and slimes wear costumes, and enemies drop bags full of sweets.
+start It's on from 10 October to 1 November, by your computer's calendar.
+start Reach wave 15 of the Pumpkin Moon and it's Halloween for the next day, at any time of year.
+time All day and night while the season lasts.
+end On 1 November, or after one day if a Pumpkin Moon started it.
+do Kill anything and collect every {Goodie Bag}. Costumes, pets and pictures come out of them.
+do Buy a {Pumpkin Seed} from the Dryad to grow pumpkins.
+prize Goodie Bag; Unlucky Yarn; Bat Hook; Rotten Egg; Pumpkin Seed
+
+= Christmas
+kind Season
+also christmas
+npcs Christmas
+scene christmas
+cast Zombie; Slime; Penguin
+icon Present
+about Enemies wear Christmas clothes and drop presents, and Santa may move in.
+start It's on from 15 to 31 December, by your computer's calendar.
+start Reach wave 15 of the Frost Moon and it's Christmas for the next day, at any time of year.
+time All day and night while the season lasts.
+end On 31 December, or after one day if a Frost Moon started it.
+do Kill anything and open every {Present}. In Hardmode one of them can hold a {Snow Globe}.
+do Use the {Snow Globe} to call the Frost Legion, so that Santa Claus can move in.
+prize Present; Candy Cane Hook; Red Ryder; Snow Globe; Hand Warmer; Toolbox; Reindeer Antlers; Holly
+brings Santa Claus

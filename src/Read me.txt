@@ -1,5 +1,5 @@
 Terrarium Fisher 2
-Fishing, hotkeys, a wiki and a boss guide for Terraria
+Fishing, hotkeys, and a wiki with guides for Terraria
 
 1. Keep this folder somewhere, then open "Terrarium Fisher".
    Windows may say it "protected your PC", because the app isn't signed by a
@@ -16,8 +16,9 @@ HOTKEYS
    Pick a hotbar slot, give it a key, and choose whether the key switches to
    the item or uses it once and switches back.
 
-WIKI AND BOSSES
-   These work without the game running.
+WIKI, BOSSES, BIOMES, MOBS, NPCS AND EVENTS
+   These work without the game running. Names in the texts are links.
+   The NPCs tab begins with how to build your first houses.
 
 Needs Windows 10 or 11 and the regular PC version of Terraria, fully updated.
 It was tested with Terraria 1.4.6.2. tModLoader isn't supported.

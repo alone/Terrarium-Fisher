@@ -1,0 +1,366 @@
+# The townspeople guide. {Item} becomes a link; other names link themselves. Names are checked by the tests.
+# "=" starts a person. id: its number in the game. face: its portrait. role: a few words for the list. tag: how it joins you, if it doesn't simply move in. late: Hardmode only.
+# move: how to get it. does: what it does besides selling. tip: good to know. Shops, likes and dislikes come from the game's data.
+
+= Guide
+id 22
+face Guide
+role Tips and recipes
+about He's there from the first minute and knows every recipe.
+move He stands next to you when a new world begins. Build him a house and he moves in.
+does Show him any item and he lists everything it can be made into.
+does Talk to him for a hint about what to do next.
+tip Don't lose him before Hardmode. Dropping a {Guide Voodoo Doll} into lava in the Underworld kills him and wakes the Wall of Flesh.
+tip If he dies he comes back, as long as his house is still there.
+
+= Merchant
+id 17
+face Merchant
+role Torches, potions and tools
+about The first shop you'll get. He keeps you in torches, arrows and healing potions.
+move Have at least 50 silver coins on you.
+tip Sell him what you don't need. Any shopkeeper buys anything.
+tip Buy a {Piggy Bank} from him early. Your coins are safe in it when you die.
+
+= Nurse
+id 18
+face Nurse
+role Heals you for coins
+about She heals you at once for a few coins, even in the middle of a fight.
+move Use a {Life Crystal}, so that you have more than 100 health.
+move The Merchant has to live in your world first.
+does Heals all your health and removes most bad effects. The more you're hurt, the more it costs.
+tip Build her a room beside the place where you fight bosses.
+
+= Demolitionist
+id 38
+face Demolitionist
+role Bombs and dynamite
+about He sells everything that explodes, which is the quickest way to dig.
+move Have a {Bomb}, {Grenade} or {Dynamite} on you. Pots and chests underground often hold some.
+move The Merchant has to live in your world first.
+tip Bombs don't break chests, so you can blast around them safely.
+
+= Dye Trader
+id 207
+face DyeTrader
+role Dyes and the Dye Vat
+about He sells what you need to colour your clothes and armor.
+move Have any dye or a {Strange Plant} on you.
+move Four other people have to live in your world.
+does Trades each {Strange Plant} you bring for a rare dye you can't make.
+tip The strange dyes get better after you beat more Hardmode bosses.
+
+= Angler
+id 369
+face Angler
+role Fishing quests
+about A rude boy who wants a different fish every day, and pays well for it.
+move Find him asleep at the Ocean, on either end of the world, and talk to him.
+does Gives you one fishing quest a day. A new one comes every morning at 4:30.
+does Rewards include {Golden Fishing Rod}, {Fish Finder} parts, bait and coins.
+tip You don't need his quest to fish. The fish he asks for only bites on the day he wants it.
+
+= Zoologist
+id 633
+face Zoologista
+role Pets, mounts and critter things
+about She studies every creature in the world and sells more the more of them you've met.
+move Fill about a tenth of the Bestiary. Fight new enemies and walk past small animals to add them.
+does Shows how complete your Bestiary is.
+tip She sells the licenses that bring a Cat, a Dog and a Bunny to town.
+tip At a full moon she turns into a fox and fights much harder.
+
+= Dryad
+id 20
+face Dryad
+role Seeds, purification and world health
+about The last of her kind. She keeps an eye on how far evil has spread.
+move Defeat Eye of Cthulhu, Eater of Worlds, Brain of Cthulhu or Skeletron.
+does Tells you how much of the world is Corruption, Crimson and Hallow.
+does Protects people near her with a blessing when enemies come.
+tip Her {Purification Powder} cleans small patches of evil, and {Sunflower} keeps it from crossing grass.
+
+= Painter
+id 227
+face Painter
+role Paint and pictures
+about He sells every colour of paint and the tools to put it on walls and blocks.
+move Eight other people have to live in your world.
+tip Some of his pictures are only sold in certain biomes. Move him around, or visit with a second house.
+
+= Golfer
+id 588
+face Golfer
+role Golf clubs and golf things
+about He's happiest on a green. Buy clubs from him and build your own course.
+move Find him in the Underground Desert and talk to him.
+does Keeps your golf score. Better scores fill his shop.
+
+= Arms Dealer
+id 19
+face ArmsDealer
+role Guns and bullets
+about He sells guns and, more importantly, all the bullets you want.
+move Have a gun or bullets on you. {Musket} and {The Undertaker} come from Shadow Orbs and Crimson Hearts.
+tip {Minishark} is one of the best guns before Hardmode, and it's simply for sale.
+
+= Tavernkeep
+id 550
+face Tavernkeep
+role Ale and the Old One's Army
+about A visitor from another world. He sells what you need to call the Old One's Army and to stop it.
+move Defeat Eater of Worlds or Brain of Cthulhu.
+move Then look around the world. He lies unconscious somewhere, and talking to him wakes him.
+tip Most of his shop costs {Defender Medal}, which you earn by fighting the Old One's Army.
+
+= Stylist
+id 353
+face Stylist
+role Haircuts and hair dyes
+about She changes your hair as often as you like.
+move Find her tied up in webs in a Spider cave and talk to her.
+does Changes your hairstyle and hair colour for coins.
+tip Her hair dyes change colour with your health, mana, speed or the biome you're in.
+
+= Goblin Tinkerer
+id 107
+face GoblinTinkerer
+role Reforging and combining accessories
+about One of the most useful people in town. He makes your gear stronger and sells the workshop for combining accessories.
+move Beat a Goblin Army.
+move Then look in the Caverns. He's tied up somewhere there, and talking to him frees him.
+does Reforges weapons and accessories for coins, giving them a new random bonus.
+tip Buy {Tinkerer's Workshop} first. Boots, shields and balloons are all combined there.
+tip Reforging costs a lot. Make him happy and it gets cheaper.
+
+= Witch Doctor
+id 228
+face WitchDoctor
+role Summoner gear and fountains
+about He sells things for summoners, and for potions and flasks.
+move Defeat Queen Bee.
+tip He has much more for sale in the Jungle and in Hardmode.
+tip {Imbuing Station} makes flasks that add fire, poison or worse to your swords.
+
+= Clothier
+id 54
+face Clothier
+role Clothes and costumes
+about The old man from the Dungeon, free of his curse.
+move Defeat Skeletron.
+tip He sells {Black Thread}, which many costumes need.
+
+= Mechanic
+id 124
+face Mechanic
+role Wires, switches and traps
+about She sells everything for machines: wires, levers and the wrenches to connect them.
+move Defeat Skeletron, so that you can enter the Dungeon safely.
+move Then find her tied up in the Dungeon and talk to her.
+tip {Red Wrench} and {Wire} turn a statue into something that never stops spawning.
+
+= Party Girl
+id 208
+face PartyGirl
+role Balloons, confetti and parties
+about She sells everything a good party needs, and knows when the next one is.
+move Fourteen other people have to live in your world. Town pets count too.
+move After that it's down to luck. She has a small chance to come each day.
+does Changes the music to the older soundtrack if you ask.
+tip {Party Center} from her shop starts a Party whenever you like.
+
+= Princess
+id 663
+face Princess
+role Loves everyone
+about Everyone likes her and she likes everyone, wherever you put her.
+move Everyone else has to live in your world. Santa Claus isn't needed.
+tip Put her beside people who are hard to please. She makes any house happier.
+late yes
+
+= Wizard
+id 108
+face Wizard
+role Magic things
+about An old wizard who forgot where he put everything, including himself.
+move In Hardmode, look in the Caverns. He's tied up there, and talking to him frees him.
+tip {Crystal Ball} gives you more magic damage and mana for a while each time you click it.
+late yes
+
+= Tax Collector
+id 441
+face TaxCollector
+role Collects coins for you
+about He collects rent from everyone in town and hands it to you.
+move In Hardmode, find the Tortured Soul in the Underworld and use {Purification Powder} on it.
+does Collects coins over time for every person with a house. Talk to him to take them.
+tip He stops collecting once he holds a lot, so visit now and then.
+late yes
+
+= Truffle
+id 160
+face Truffle
+role Mushroom weapons
+about A living mushroom, and the only one who sells {Autohammer}.
+move In Hardmode, build a house in a Glowing Mushroom biome on the surface.
+move There's rarely one on the surface, so make it: put mud high up, plant {Mushroom Grass Seeds} and give it time.
+tip {Autohammer} appears after Plantera and turns Chlorophyte into {Shroomite Bar}.
+late yes
+
+= Pirate
+id 229
+face Pirate
+role Cannons and pirate clothes
+about A pirate who stayed behind.
+move Beat a Pirate Invasion.
+late yes
+
+= Steampunker
+id 178
+face Steampunker
+role Teleporters and biome changing
+about She sells the {Clentaminator}, which turns one biome into another.
+move Defeat The Destroyer, The Twins or Skeletron Prime.
+tip Which solutions she sells depends on the biome and the moon. {Green Solution} cleans everything.
+late yes
+
+= Cyborg
+id 209
+face Cyborg
+role Rockets and nanites
+about Half machine, with a shop full of rockets.
+move Defeat Plantera.
+late yes
+
+= Santa Claus
+id 142
+face Santa
+role Christmas things
+about He visits for Christmas and leaves when it's over.
+move Beat the Frost Legion.
+move He only comes while it's Christmas in the game, from the middle to the end of December.
+tag Visits
+late yes
+
+= Traveling Merchant
+id 368
+face TravellingMerchant
+role Rare things, never the same twice
+about He turns up some mornings with a small, random shop and leaves in the evening.
+move Two other people have to live in your world.
+move He comes on some mornings and doesn't need a house. A message tells you when he arrives.
+tip Check every visit. Some of his things show up very rarely.
+tag Visits
+
+= Skeleton Merchant
+id 453
+face SkeletonMerchant
+role Odd things underground
+about A friendly skeleton who sells useful things deep underground.
+move Walk around in the Caverns. He appears by himself and doesn't move into a house.
+tip His shop changes with the moon and the time, so what he sells is different each time you meet.
+tag Lives underground
+
+= Old Man
+id 37
+face OldMan
+role Cursed to guard the Dungeon
+about He stands at the Dungeon's door and carries Skeletron's curse.
+move He's there from the start, at the entrance of the Dungeon.
+does Talk to him at night to fight Skeletron.
+tip Win, and he comes back as the Clothier.
+tag At the Dungeon
+
+= Cat
+id 637
+face Cat_Siamese
+role A pet for your town
+about Lives in town and lets you pet it.
+move Buy a {Cat License} from the Zoologist and use it.
+tip It comes in several breeds. Use another license to change which one you have.
+tag Town pet
+
+= Dog
+id 638
+face Dog_Labrador
+role A pet for your town
+about Lives in town and lets you pet it.
+move Buy a {Dog License} from the Zoologist and use it. She sells it once more of your Bestiary is filled.
+tip It comes in several breeds. Use another license to change which one you have.
+tag Town pet
+
+= Bunny
+id 656
+face Bunny_White
+role A pet for your town
+about Lives in town and lets you pet it.
+move Buy a {Bunny License} from the Zoologist and use it. She sells it once more of your Bestiary is filled.
+tip It comes in several breeds. Use another license to change which one you have.
+tag Town pet
+
+= Nerdy Slime
+id 670
+face SlimeNerdy
+role A slime for your town
+about The first town slime most people get.
+move Defeat King Slime.
+tag Town slime
+
+= Cool Slime
+id 678
+face SlimeCool
+role A slime for your town
+about It only shows up where the fun is.
+move Wait for a Party that starts by itself, and have an empty house ready.
+tag Town slime
+
+= Elder Slime
+id 679
+face SlimeElder
+role A slime for your town
+about It has been locked in a chest for a very long time.
+move Defeat Skeletron, then look for an Old Shaking Chest in the Caverns.
+move Open it with a {Golden Key}.
+tag Town slime
+
+= Clumsy Slime
+id 680
+face SlimeClumsy
+role A slime for your town
+about It drifted off with a balloon and can't get down.
+move Look for a slime hanging from a balloon in the air and pop the balloon.
+tag Town slime
+
+= Diva Slime
+id 681
+face SlimeDiva
+role A slime for your town
+about It shines in every colour, and knows it.
+move Buy a {Sparkle Slime Balloon} from the Party Girl in Hardmode and throw it into Shimmer.
+tag Town slime
+late yes
+
+= Surly Slime
+id 682
+face SlimeSurly
+role A slime for your town
+about It looks angry, but it won't hurt you.
+move Fish during a Blood Moon until it bites.
+tag Town slime
+
+= Mystic Slime
+id 683
+face SlimeMystic
+role A slime for your town
+about It has been a frog until now.
+move Find a Mystic Frog in the Jungle and use {Purification Powder} on it.
+tag Town slime
+
+= Squire Slime
+id 684
+face SlimeSquire
+role A slime for your town
+about A brave little knight in copper.
+move Drop a {Copper Helmet} or {Copper Shortsword} onto an ordinary slime. Step back so that you don't pick it up again.
+tag Town slime

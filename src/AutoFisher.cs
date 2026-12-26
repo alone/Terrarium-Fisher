@@ -15,8 +15,8 @@ using System.Threading;
 [assembly: AssemblyTitle("Terrarium Fisher")]
 [assembly: AssemblyProduct("Terrarium Fisher")]
 [assembly: AssemblyDescription("Automatic fishing, hotkeys and guides for Terraria")]
-[assembly: AssemblyVersion("2.0.0.0")]
-[assembly: AssemblyFileVersion("2.0.0.0")]
+[assembly: AssemblyVersion("2.2.0.0")]
+[assembly: AssemblyFileVersion("2.2.0.0")]
 
 public class Bobber
 {

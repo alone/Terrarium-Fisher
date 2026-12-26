@@ -213,7 +213,7 @@ static partial class Tests
         // The smallest window and a big one.
         foreach (var size in new[] { new System.Windows.Size(960, 640), new System.Windows.Size(1700, 950) })
         {
-            w.Width = size.Width; w.Height = size.Height; foreach (string tab in new[] { "HotkeysTab", "WikiTab", "BossesTab" }) { go(tab); Shot(w, dir + "/s" + size.Width + tab + ".png"); }
+            w.Width = size.Width; w.Height = size.Height; foreach (string tab in new[] { "HotkeysTab", "WikiTab", "BossesTab", "BiomesTab" }) { go(tab); Shot(w, dir + "/s" + size.Width + tab + ".png"); }
         }
         w.Width = 1080; w.Height = 760; Pump(200);
 
@@ -246,11 +246,11 @@ static partial class Tests
     }
 
     // The other tabs. They don't need the game to be running.
-    static void Tour(string dir, bool closer)
+    static void Tour(string dir, string part)
     {
-        var faults = Faults(); string save = dir + (closer ? "/closer.save" : "/tour.save"); System.IO.File.Delete(save); var m = new MainWindow(new Engine(), save); var w = m.Window;
+        var faults = Faults(); string save = dir + "/tour" + part + ".save"; System.IO.File.Delete(save); var m = new MainWindow(new Engine(), save); var w = m.Window;
         w.WindowStartupLocation = System.Windows.WindowStartupLocation.Manual; w.Left = -4000; w.Top = 0; w.ShowInTaskbar = false; w.ShowActivated = false; w.Show();
-        if (closer) { Closer(w, m, dir); w.Close(); NoFaults(faults); return; }
+        if (part != "") { if (part == "closer") Closer(w, m, dir); else if (part == "life") Alive(w, m, dir); else Places(w, m, dir, part == "things"); w.Close(); NoFaults(faults); return; }
         Pages(w, m, dir);
         System.Reflection.FieldInfo soon = typeof(Pond).GetField("nextJump", System.Reflection.BindingFlags.NonPublic | System.Reflection.BindingFlags.Instance); var jumpers = (System.Collections.ICollection)typeof(Pond).GetField("jumpers", System.Reflection.BindingFlags.NonPublic | System.Reflection.BindingFlags.Instance).GetValue(m.Pond);
         soon.SetValue(m.Pond, 0.0); Pump(560); Ok("a fish leaps in the pond", jumpers.Count > 0 && m.Pond.Shoal.Length == 16); Shot(w, dir + "/w6.png"); Pump(330); Shot(w, dir + "/w7.png"); soon.SetValue(m.Pond, 1e9); Pump(1900); Ok("and is gone again", jumpers.Count == 0); soon.SetValue(m.Pond, 3.0);
@@ -270,17 +270,22 @@ static partial class Tests
         var sw = System.Diagnostics.Stopwatch.StartNew(); var bad = new List<string>(); var times = new List<KeyValuePair<long, string>>(); WikiTab wiki = Hidden<WikiTab>(m, "wiki");
         for (int i = part; i < hub.Wiki.Sorted.Count; i += of)
         {
+            if (i / of % 10 == 0) Pump(1); // a real window handles what is waiting between two clicks
             Item it = hub.Wiki.Sorted[i]; long t0 = sw.ElapsedMilliseconds; try { wiki.Open(it); w.UpdateLayout(); } catch (Exception x) { bad.Add(it.Name + ": " + x.Message); }
             times.Add(new KeyValuePair<long, string>(sw.ElapsedMilliseconds - t0, it.Name));
             CraftTree tree = Seek<CraftTree>((System.Windows.DependencyObject)w.FindName("WikiBody")).FirstOrDefault(); if (tree != null && !tree.Tidy) bad.Add(it.Name + ": its tree overlaps");
         }
         times = times.OrderByDescending(x => x.Key).ToList();
         Ok("part " + part + ": " + times.Count + " item pages draw, " + times[times.Count / 2].Key + " ms typical, slowest " + string.Join(", ", times.Take(3).Select(x => x.Value + " " + x.Key + " ms")) + " " + string.Join("; ", bad.Take(3)), bad.Count == 0);
+        Pump(200); GC.Collect(); long used = System.Diagnostics.Process.GetCurrentProcess().PrivateMemorySize64 / 1048576; Ok("part " + part + ": " + used + " MB in use after all those pages", used < 700);
+        var art = new Art(hub.Pictures.Loader); var world = hub.Wiki.Sorted.Where(InWorld.Has).Where((x, i) => i % of == part).ToList(); var failed = new List<string>(); int empty = 0; sw.Restart();
+        foreach (Item it in world) try { Sprite s = InWorld.Draw(it, hub.Wiki, art); if (s == null) empty++; else if (s.W != InWorld.Wide || s.H != InWorld.High) failed.Add(it.Name + " is " + s.W + "x" + s.H); } catch (Exception x) { failed.Add(it.Name + ": " + x.Message); }
+        Ok("part " + part + ": " + world.Count + " things drawn in the world, " + empty + " without a picture, " + sw.ElapsedMilliseconds / Math.Max(1, world.Count) + " ms each " + string.Join("; ", failed.Take(3)), failed.Count == 0 && empty < world.Count / 20);
         if (part == 0)
         {
             BossesTab bosses = Hidden<BossesTab>(m, "bosses"); ((System.Windows.Controls.RadioButton)w.FindName("BossesTab")).IsChecked = true;
-            for (int c = 0; c < 4; c++) { typeof(BossesTab).GetField("role", System.Reflection.BindingFlags.NonPublic | System.Reflection.BindingFlags.Instance).SetValue(bosses, c); foreach (Boss b in hub.Guide.Bosses) { bosses.Open(b); w.UpdateLayout(); } }
-            Ok("every boss page draws for every class", true);
+            for (int c = 0; c < 4; c++) { typeof(BossesTab).GetField("role", System.Reflection.BindingFlags.NonPublic | System.Reflection.BindingFlags.Instance).SetValue(bosses, c); foreach (Boss b in hub.Guide.Bosses) { bosses.Open(b); w.UpdateLayout(); Pump(1); } }
+            Ok("every boss page draws for every class, " + System.Diagnostics.Process.GetCurrentProcess().PrivateMemorySize64 / 1048576 + " MB in use", true); foreach (Biome b in hub.Atlas.Biomes) { hub.OpenBiome(b); w.UpdateLayout(); Pump(1); } Ok("every biome page draws", true);
         }
         w.Close();
     }
@@ -327,7 +332,7 @@ static partial class Tests
     [STAThread] static int Main()
     {
         string[] parts = Environment.GetCommandLineArgs();
-        if (parts.Length > 2 && parts[1] == "tour") { Tour(parts[2], parts.Length > 3); return fails; }
+        if (parts.Length > 2 && parts[1] == "tour") { Tour(parts[2], parts.Length > 3 ? parts[3] : ""); return fails; }
         if (parts.Length == 4) { Everything(int.Parse(parts[2]), int.Parse(parts[3])); return fails; }
         Sim s = new Sim(); s.Run(120000);
         Check("fishes until bait runs out: 5 catches, 10 clicks, stops", s.F.Catches == 5 && s.Clicks == 10 && s.Stopped && s.Log.Last() == "Out of bait.", s);
@@ -341,7 +346,7 @@ static partial class Tests
         Check("enemy bites are let go", s.Clicks == 1 && !s.Stopped && s.Log.Count(l => l.Contains("enemy")) == 4, s);
         s = new Sim { Hook = -586 }; s.Set.Enemies = true; s.Run(15000);
         Check("enemies are reeled in when asked, and not called a snapped line", s.Clicks >= 3 && s.Log.Contains("Reeled in an enemy.") && !s.Log.Any(l => l.Contains("snapped")), s);
-        Saved(); Choices(); Bar(); Loop(); Knowledge();
+        Saved(); Choices(); Bar(); Loop(); Knowledge(); Lands(); Folk();
         s = new Sim(555); s.Run(30000);
         Check("only-this-item: others let go, no bait used, no recast", s.Clicks == 1 && s.S.BaitLeft == 5 && !s.Stopped && s.Log.Count(l => l == "Let go: item100") >= 3, s);
         s.Hook = 555; s.Run(9000);

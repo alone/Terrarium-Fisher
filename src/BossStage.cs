@@ -73,6 +73,49 @@ public class Fighter
     static double Bump(double x, double from, double to) { return x <= from || x >= to ? 0 : Math.Sin((x - from) / (to - from) * Math.PI); }
     static int At(double t, double speed, int n) { return (int)(t * speed) % n; }
 
+    // The creatures of a biome: "Zombie walk; Demon Eye fly". Hopping ones may name a colour.
+    public static Fighter Locals(Biome b, Wiki wiki, Art art)
+    {
+        Fighter a = new Fighter(); List<Action<Easel, double>> all = new List<Action<Easel, double>>(); int n = 0, flying = 0;
+        foreach (string one in b.Cast)
+        {
+            string[] w = one.Split(' '); int how = Array.FindLastIndex(w, x => x == "walk" || x == "fly" || x == "hop"); if (how < 0) continue; string name = string.Join(" ", w.Take(how)); int tint = w.Length > how + 1 ? Convert.ToInt32(w[how + 1], 16) : 0xFFFFFF, at = n++;
+            Npc npc = wiki.Npcs.Values.Where(x => x.Name == name).OrderBy(x => x.Where == "" ? 1 : 0).ThenBy(x => x.Id < 0 ? 1 : 0).ThenBy(x => x.Id).FirstOrDefault(); if (npc == null) continue;
+            Frame[] f = npc.Name == "Faeling" ? Fairy(art, at) : art.Frames("NPC_" + npc.Type, npc.Frames, 1, 1, tint); int from = w[how] == "walk" && f.Length >= 14 ? 2 : 0, count = w[how] == "walk" ? Math.Min(f.Length - from, f.Length >= 14 ? 12 : f.Length) : f.Length; double speed = 26 + at * 9, wide = 150 + at * 40, phase = at * 7.7 + b.Name.Length;
+            // back and forth, with a short stop at each end
+            Func<double, double[]> stroll = t => { double lap = 2 * wide / speed, p = (t + phase) % (2 * (lap + 1.2)); bool back = p > lap + 1.2; if (back) p -= lap + 1.2; double go = Math.Min(1, p / lap); return new[] { (back ? 1 - go : go) * 2 * wide - wide, back ? 1 : -1, go < 1 ? 1 : 0 }; };
+            if (w[how] == "walk") all.Add((e, t) => { double[] s = stroll(t); Frame p = f[from + (s[2] > 0 ? At(t, 9, count) : 0)]; e.Put(p, s[0], e.Ground - p.H / 2 + 3, 0, s[1], 1); });
+            else if (w[how] == "hop") all.Add((e, t) => { double lap = 1.7, k = (t + phase) % lap / lap, jump = Bump(k, .35, 1); int hops = (int)((t + phase) / lap); double x = Math.Abs((hops + Ease((k - .35) / .65)) * 46 % (4 * wide) - 2 * wide) - wide; Frame p = f[jump > 0 ? f.Length - 1 : At(t, 5, Math.Min(2, f.Length))]; e.Put(p, x, e.Ground - p.H / 2 + 3 - jump * 52); });
+            else { int row = flying++; all.Add((e, t) => { double q = t * (.34 + at * .07) + phase, x = 50 + Sin(q) * (130 + at * 18), y = -48 + row * 34 + 18 * Sin(q * 2.3); Frame p = f[At(t + at, 9, f.Length)]; e.Put(p, x, y, 0, Math.Cos(q) > 0 ? -1 : 1, 1); }); }
+        }
+        a.Draw = (e, t) => { foreach (Action<Easel, double> one in all) one(e, t); }; return a;
+    }
+
+    // One creature on its own, twice its size if it's small, or several passing by.
+    public static Fighter Cast(IList<Npc> who, Pictures pictures, bool alone)
+    {
+        Fighter a = new Fighter(); List<Action<Easel, double>> all = new List<Action<Easel, double>>(); int flying = 0;
+        for (int i = 0; i < who.Count; i++)
+        {
+            Npc n = who[i]; int at = i; List<KeyValuePair<Sprite, int>> walk = pictures.Alive(n); if (walk.Count == 0) continue; double big = n.Scale / 100.0, high = walk[0].Key.H * big, wide = walk[0].Key.W * big, fit = 1;
+            if (alone) { fit = high <= 74 && wide <= 110 ? 2 : Math.Min(1, Math.Min(190 / high, 330 / wide)); a.Size = fit; }
+            List<Sprite> kept = new List<Sprite>(); List<Frame> f = new List<Frame>(); foreach (KeyValuePair<Sprite, int> k in walk) f.Add(Art.Ready(k.Key, Math.Min(1, fit * big))); int total = walk.Sum(k => k.Value); Func<double, Frame> frame = t => { int tick = (int)(t * 60) % total, j = 0; while (tick >= walk[j].Value) tick -= walk[j++].Value; return f[j]; };
+            bool swims = n.Is.Contains("fly") || n.Is.Contains("ghost"); double speed = alone ? 34 : 26 + at * 9, reach = alone ? Math.Max(30, 100 / fit) : 150 + at * 40, phase = at * 7.7, side = n.Turn > 0 ? -1 : 1; if (alone) speed /= fit > 1 ? 1.4 : 1;
+            Action<Easel, Frame, double, double, double> stand = (e, p, x, y, face) => e.Put(p, x, e.Ground - p.H * big / 2 + 3 / e.Size - y, 0, face * side * big, big);
+            if (swims) { int row = flying++; all.Add((e, t) => { double q = t * (alone ? .5 : .34 + at * .07) + phase, x = alone ? reach * .6 * Sin(q) : 50 + Sin(q) * (130 + at * 18), y = alone ? 7 / fit * Sin(q * 2.6) : -48 + row * 34 + 18 * Sin(q * 2.3); e.Put(frame(t + at), x, y, 0, (Math.Cos(q) > 0 ? -1 : 1) * side * big, big); }); }
+            else if (n.Ai == 1) all.Add((e, t) => { double lap = 1.7, k = (t + phase) % lap / lap, jump = Bump(k, .35, 1); int hops = (int)((t + phase) / lap); double span = 2 * reach, gone = (hops + Ease((k - .35) / .65)) * (alone ? 26 : 46) % (2 * span), x = Math.Abs(gone - span) - reach; stand(e, frame(t), x, jump * (alone ? 24 : 34), gone < span ? 1 : -1); });
+            else if (n.Drift == 0 && alone || walk.Count == 1 && n.Ai != 3 && n.Ai != 7) all.Add((e, t) => stand(e, frame(t), alone ? 0 : -120 + at * 90, 0, 1));
+            else all.Add((e, t) => { double lap = 2 * reach / speed, p = (t + phase) % (2 * (lap + 1.2)); bool back = p > lap + 1.2; if (back) p -= lap + 1.2; double go = Math.Min(1, p / lap), x = (back ? 1 - go : go) * 2 * reach - reach; stand(e, go < 1 ? frame(t) : f[0], x, 0, back ? 1 : -1); });
+        }
+        a.Draw = (e, t) => { foreach (Action<Easel, double> one in all) one(e, t); }; return a;
+    }
+
+    // A fairy's glow, wings, star and body are stored next to each other.
+    static Frame[] Fairy(Art art, int n)
+    {
+        Sprite sheet = art.Sheet("NPC_677"); return Enumerable.Range(0, 5).Select(i => { Sprite s = new Sprite { W = 22, H = 22, Pixels = new int[484] }; foreach (int part in new[] { 2, 3, 1, 0 }) Art.Paste(s, Art.Tint(Art.Cut(sheet, part * 22, i * 22, 22, 22), part > 1 ? n % 2 == 0 ? 0xFF9CE8 : 0x9CD8FF : 0xFFFFFF), 0, 0); return Art.Ready(s, 1.5); }).ToArray();
+    }
+
     public static Fighter Load(string boss, Art art, Sprite icon)
     {
         Fighter a = new Fighter(); Action<string, string, int, int, int> cut = (name, file, rows, columns, tint) => a.F[name] = art.Frames(file, rows, a.Size, columns, tint);
@@ -327,9 +370,9 @@ public class BossStage : Stage
     class Layer { public Frame Picture; public double Y, Drift; }
     class Place
     {
-        public Brush Sky; public List<Layer> Layers = new List<Layer>(); public BitmapSource Floor; public Fighter Act; public string Air; public int AirColor; public Frame[] Clouds = new Frame[0]; public Frame Moon; public BitmapSource Hall; public bool Stars; public Brush Earth;
+        public Brush Sky; public List<Layer> Layers = new List<Layer>(); public BitmapSource Floor; public Fighter Act; public string Air; public int AirColor; public Frame[] Clouds = new Frame[0]; public Frame Moon; public BitmapSource Hall, Cave; public Pool Pool; public bool Stars; public Brush Earth; public Frame[] Fall = new Frame[0], Far = new Frame[0]; public Look Look; public Place With(Fighter act) { Place p = (Place)MemberwiseClone(); p.Act = act; return p; }
     }
-    class Look { public double Light = 1; public int Top, Low, Tint = 0xFFFFFF, Tile, Hall = -1, Wall = -1, Moon = -1, AirColor, Page; public string Air, Layers = ""; public bool Clouds, Stars; }
+    class Look { public double Light = 1; public int Top, Low, Tint = 0xFFFFFF, Tile, Hall = -1, Wall = -1, Moon = -1, AirColor, Page, Roof = -1; public string Air, Layers = "", Things = "", Orb, Fall = "", Far = ""; public int OrbTint = 0xFFFFFF, FallMany = 14; public double FallSpeed = 60, FallDrift, FallSpin, FallSize = 1; public bool Clouds, Stars, Bounce; } // Orb: a special sun or moon. Fall: pictures as file*frames*tint that come down, or up when the speed is negative. Far: something huge on the horizon
 
     // Layers are the game's own backgrounds, far to near: number, height on the stage, and sometimes a tint of its own.
     static readonly Dictionary<string, Look> Looks = new Dictionary<string, Look>
@@ -351,6 +394,49 @@ public class BossStage : Stage
         { "space", new Look { Top = 0x02060E, Low = 0x1D5A62, Tint = 0x5C8C98, Layers = "343:92 7:150 9:196", Tile = 2, Stars = true, Air = "motes", AirColor = 0x9FFFE4, Page = 0x1A4450 } },
     };
 
+    // The biomes no boss lives in. Roof: the blocks hanging from the ceiling. Things: what stands on the ground, as tile:x:y:wide:high@place.
+    static BossStage()
+    {
+        Looks["underground"] = new Look { Top = 0x20120C, Low = 0x5A3A26, Layers = "74:0", Light = 1.2, Tint = 0xB0A098, Tile = 0, Roof = 0, Things = "12:0:0:2:2@210 28:0:0:2:2@330 21:36:0:2:2@470 28:36:0:2:2@560", Air = "motes", AirColor = 0xE8C8A0, Page = 0x4A3020 };
+        Looks["caverns"] = new Look { Top = 0x14141A, Low = 0x44444C, Layers = "76:0", Tint = 0xA8A8B4, Tile = 1, Roof = 1, Things = "21:36:0:2:2@200 12:0:0:2:2@420 28:72:0:2:2@520 28:0:0:2:2@600", Air = "motes", AirColor = 0xC8D0E0, Page = 0x34363E };
+        Looks["icecave"] = new Look { Top = 0x122040, Low = 0x3C64A0, Layers = "118:0", Tint = 0x90A0C0, Tile = 161, Roof = 161, Things = "21:396:0:2:2@240 28:0:144:2:2@480", Air = "motes", AirColor = 0xD0F0FF, Page = 0x24447A };
+        Looks["desert"] = new Look { Top = 0x4A90D8, Low = 0xF6E4B0, Layers = "306:60 304:90", Tile = 53, Air = "spray", AirColor = 0xFFF0C0, Page = 0x5C4620 };
+        Looks["udesert"] = new Look { Top = 0x2A1A0C, Low = 0x7A5426, Layers = "291:0", Tint = 0xE0D0C0, Tile = 396, Roof = 397, Things = "28:0:1080:2:2@320", Air = "ash", AirColor = 0xF0D090, Page = 0x5A3E1C };
+        Looks["sky"] = new Look { Top = 0x1E56B8, Low = 0xBFE6FA, Layers = "331:196", Tile = 189, Clouds = true, Things = "21:468:0:2:2@330", Air = "motes", AirColor = 0xFFFFFF, Page = 0x234E86 };
+        Looks["jungletop"] = new Look { Top = 0x4A90C8, Low = 0xBFE4D8, Layers = "15:30 16:74 17:118", Tint = 0xC8D8C8, Tile = 60, Clouds = true, Air = "spores", AirColor = 0xF7D8A8, Page = 0x1E4A36 };
+        Looks["ujungle"] = new Look { Top = 0x0A1C14, Low = 0x24583A, Layers = "156:0", Tint = 0xA8C0A8, Tile = 60, Roof = 59, Things = "21:360:0:2:2@240 28:0:252:2:2@470", Air = "spores", AirColor = 0x9FF06A, Page = 0x1C4630 };
+        Looks["mushroom"] = new Look { Top = 0x060A26, Low = 0x1C2C78, Layers = "65:0", Light = 1.3, Tint = 0xB0B8F0, Tile = 70, Roof = 59, Things = "mushrooms", Air = "spores", AirColor = 0x7FA8FF, Page = 0x1E2A66 };
+        Looks["granite"] = new Look { Top = 0x0A0C20, Low = 0x2C346C, Wall = 180, Light = 1.9, Tint = 0xC0C4E0, Tile = 368, Roof = 368, Air = "motes", AirColor = 0x8FC8FF, Page = 0x262C58 };
+        Looks["marble"] = new Look { Top = 0x20243A, Low = 0x8088A8, Wall = 178, Light = 1, Tint = 0x8890B0, Tile = 367, Roof = 367, Air = "motes", AirColor = 0xFFFFFF, Page = 0x3E4664 };
+        Looks["spider"] = new Look { Top = 0x100C10, Low = 0x3A2C2C, Wall = 62, Light = 1.8, Tint = 0xC8B8B0, Tile = 1, Roof = 51, Things = "21:540:0:2:2@330", Air = "ash", AirColor = 0xD8D0C8, Page = 0x3A2C30 };
+        Looks["graveyard"] = new Look { Top = 0x2A3440, Low = 0x7E8C94, Tint = 0x8C98A0, Layers = "240:58 12:96 13:140", Tile = 2, Things = "85:0:0:2:2@150 85:36:0:2:2@240 85:72:0:2:2@330 85:108:0:2:2@420 85:144:0:2:2@510 85:180:0:2:2@600", Air = "fog", AirColor = 0xD8E4E8, Page = 0x34444A };
+        Looks["meteor"] = new Look { Top = 0x0A0818, Low = 0x54264A, Tint = 0x7A6890, Layers = "240:58 29:120 30:150", Tile = 37, Moon = 0, Stars = true, Air = "embers", AirColor = 0xFF9A5A, Page = 0x4E2430 };
+        // What a world looks like during its events.
+        Func<string, Look> as_ = k => { Look f = Looks[k]; return new Look { Light = f.Light, Top = f.Top, Low = f.Low, Tint = f.Tint, Tile = f.Tile, Wall = f.Wall, Moon = f.Moon, AirColor = f.AirColor, Page = f.Page, Roof = f.Roof, Air = f.Air, Layers = f.Layers, Things = f.Things, Clouds = f.Clouds, Stars = f.Stars }; }; Look l;
+        Looks["bloodmoon"] = l = as_("night"); l.Top = 0x1C0408; l.Low = 0x7A1C26; l.Tint = 0xB06A70; l.OrbTint = 0xFF5A4A; l.AirColor = 0xFF8A7A; l.Page = 0x561C28;
+        Looks["goblins"] = l = as_("forest"); l.Top = 0x3A3468; l.Low = 0xE89A5A; l.Tint = 0xC89A88; l.Page = 0x4E3428; l.AirColor = 0xFFC080;
+        Looks["slimerain"] = l = as_("forest"); l.Fall = "NPC_1*2*4C8CFF NPC_1*2*5CE05C NPC_1*2*B45CF0 NPC_1*2*4C8CFF"; l.FallMany = 13; l.FallSpeed = 170; l.Bounce = true; l.Page = 0x1E4668;
+        Looks["oldone"] = l = as_("forest"); l.Top = 0x1E1648; l.Low = 0xB85A9A; l.Tint = 0xA080B8; l.Clouds = false; l.Stars = true; l.Air = "embers"; l.AirColor = 0xFF8AE0; l.Page = 0x4A2458;
+        Looks["torchgod"] = l = as_("underground"); l.Things = string.Join(" ", new[] { 60, 110, 170, 220, 280, 340, 390, 450, 510, 560, 620, 680, 740, 800 }.Select(x => "4:0:0:1:1@" + x)); l.Air = "embers"; l.AirColor = 0xFFC04A; l.Fall = "Projectile_258*1*FFFFFF"; l.FallMany = 6; l.FallSpeed = -90; l.FallSpin = 240; l.Page = 0x54301A;
+        Looks["eclipse"] = l = as_("forest"); l.Top = 0x0C0A12; l.Low = 0x8A5220; l.Tint = 0x6A5648; l.Clouds = false; l.Orb = "Sun3"; l.Layers = "331:104 330:140 329:118"; l.Air = "ash"; l.AirColor = 0xFFB060; l.Page = 0x4A3018;
+        Looks["pirates"] = l = as_("ocean"); l.Page = 0x1E4668;
+        Looks["pumpkinmoon"] = l = as_("night"); l.Top = 0x140A28; l.Low = 0x9A4A14; l.Tint = 0x8A6470; l.Orb = "Moon_Pumpkin"; l.Air = "embers"; l.AirColor = 0xFFA030; l.Page = 0x54321A;
+        Looks["frostmoon"] = l = as_("night"); l.Tile = 147; l.Air = "snowfall"; l.AirColor = 0xFFFFFF; l.Top = 0x0A1030; l.Low = 0x3A5AA8; l.Tint = 0x9CB4F0; l.Orb = "Moon_Snow"; l.Stars = true; l.Page = 0x22386C;
+        Looks["martians"] = l = as_("night"); l.Top = 0x04141C; l.Low = 0x1C6A6A; l.Tint = 0x6A98A0; l.AirColor = 0x6AFFF0; l.Page = 0x1A464E;
+        Looks["pillars"] = l = as_("space"); l.Far = "NPC_517 NPC_422 NPC_507 NPC_493"; l.Layers = "343:120"; l.Page = 0x2A2C64;
+        Looks["rain"] = l = as_("forest"); l.Top = 0x36455C; l.Low = 0x8E9EAE; l.Tint = 0x93A0B0; l.Air = "rain"; l.AirColor = 0x9CC4F0; l.Page = 0x2C4258;
+        Looks["storm"] = l = as_("rain"); l.Top = 0x161C2C; l.Low = 0x4A5872; l.Tint = 0x66728C; l.Air = "storm"; l.Page = 0x26324E;
+        Looks["sandstorm"] = l = as_("desert"); l.Top = 0xA87838; l.Low = 0xE8C078; l.Tint = 0xD8B080; l.Air = "sand"; l.AirColor = 0xF6DC9C;
+        Looks["windy"] = l = as_("forest"); l.Air = "wind"; l.Fall = "Item_4343*1*FFFFFF"; l.FallMany = 0; l.Page = 0x24544A;
+        Looks["starfall"] = l = as_("night"); l.Fall = "Item_75*8*FFFFFF"; l.FallMany = 9; l.FallSpeed = 190; l.FallDrift = -120; l.FallSpin = 200; l.Page = 0x2A2E6A;
+        Looks["meteorshower"] = l = as_("meteor"); l.Tile = 2; l.Fall = "Projectile_424*1*FFFFFF Projectile_425*1*FFFFFF Projectile_426*1*FFFFFF"; l.FallMany = 12; l.FallSpeed = 330; l.FallDrift = -130; l.FallSpin = 160;
+        Looks["party"] = l = as_("forest"); l.Air = "confetti"; l.Page = 0x4A2C5E;
+        Looks["lanterns"] = l = as_("night"); l.Fall = "Item_4702*1*FFFFFF"; l.FallMany = 22; l.FallSpeed = -16; l.FallDrift = 7; l.FallSize = 1.5; l.Page = 0x3A2E58;
+        Looks["christmas"] = l = as_("snow"); l.Air = "snowfall"; l.Page = 0x234A5A;
+        Looks["aether"] = new Look { Top = 0x0B0A24, Low = 0x5A2C86, Tint = 0xB8A8E0, Tile = 1, Roof = 1, Things = "pool", Air = "none", AirColor = 0xFFC8F8, Page = 0x3C2A6C };
+    }
+    public static bool Knows(string scene) { return Looks.ContainsKey(scene); }
+
     public static IEnumerable<int> Pages { get { return Looks.Values.Select(l => l.Page); } }
     public bool Ready { get { return now != null; } }
     static readonly Brush shade = Shade(); static Brush Shade() { LinearGradientBrush b = new LinearGradientBrush(Color.FromArgb(0xB4, 0x0B, 0x10, 0x2A), Color.FromArgb(0, 0x0B, 0x10, 0x2A), 0); b.Freeze(); return b; }
@@ -359,13 +445,30 @@ public class BossStage : Stage
     // Reading the pictures takes a moment, so the last boss stays until the next is ready.
     public void Show(Boss boss, SpriteLoader loader, Sprite icon)
     {
+        Play(boss.Scene, art => Fighter.Load(boss.Name, art, icon), loader);
+    }
+    // A biome, with a few of its own creatures walking around.
+    public void Show(Biome b, Wiki wiki, SpriteLoader loader) { Play(b.Scene, art => Fighter.Locals(b, wiki, art), loader); }
+
+    public void Show(string scene, IList<Npc> who, Pictures pictures, bool alone) { Play(scene, art => Fighter.Cast(who, pictures, alone), pictures.Loader); }
+
+    void Play(string scene, Func<Art, Fighter> act, SpriteLoader loader)
+    {
         int mine = ++asked; if (loader == null) return;
-        Fetch(() => Build(boss, new Art(loader), icon), p => { if (mine != asked) return; old = now; now = p; started = changed = Now; Dress(p.Earth, Looks[boss.Scene].Page); });
+        Fetch(() => { lock (desk) { if (mine != asked) return null; Art art = new Art(loader); return Kept(scene, art, loader).With(act(art)); } }, p => { if (mine != asked || p == null) return; old = now; now = p; started = changed = Now; Dress(p.Earth, Looks[scene].Page); });
     }
 
-    static Place Build(Boss boss, Art art, Sprite icon)
+    // The last few backgrounds stay in memory, so going down a list doesn't build the same forest again and again. Only used while the desk is locked.
+    static readonly List<KeyValuePair<string, Place>> kept = new List<KeyValuePair<string, Place>>(); static SpriteLoader keptFrom;
+    static Place Kept(string scene, Art art, SpriteLoader loader)
     {
-        Look k = Looks[boss.Scene]; Place p = new Place { Air = k.Air, AirColor = k.AirColor, Stars = k.Stars, Act = Fighter.Load(boss.Name, art, icon) };
+        if (keptFrom != loader) { kept.Clear(); keptFrom = loader; } int at = kept.FindIndex(x => x.Key == scene); Place p = at >= 0 ? kept[at].Value : Build(Looks[scene], art); if (at >= 0) kept.RemoveAt(at);
+        if (p.Pool == null) kept.Add(new KeyValuePair<string, Place>(scene, p)); if (kept.Count > 5) kept.RemoveAt(0); return p;
+    }
+
+    static Place Build(Look k, Art art)
+    {
+        Place p = new Place { Look = k, Air = k.Air, AirColor = k.AirColor, Stars = k.Stars };
         Func<int, Color> color = c => Color.FromRgb((byte)(c >> 16), (byte)(c >> 8), (byte)c); p.Sky = new LinearGradientBrush(color(k.Top), color(k.Low), 90); p.Sky.Freeze();
         int depth = 0;
         foreach (string part in k.Layers.Split(new[] { ' ' }, StringSplitOptions.RemoveEmptyEntries))
@@ -379,15 +482,28 @@ public class BossStage : Stage
         {
             Sprite wall = Art.Brighten(art.Wall(k.Wall, 32, 20, k.Tint), k.Light); p.Layers.Add(new Layer { Picture = Art.Ready(wall), Y = 0, Drift = 1 });
         }
+        if (k.Things == "pool") { p.Pool = new Pool(art); p.Cave = p.Pool.Rock; } else if (k.Roof >= 0 || k.Things != "") p.Cave = Pictures.Of(Inside(art, k));
         if (k.Hall >= 0) p.Hall = Pictures.Of(Hall(art, k.Hall, k.Tile));
         if (k.Clouds) p.Clouds = new[] { "Cloud_0", "Cloud_1", "Cloud_4" }.SelectMany(c => art.Frames(c)).ToArray();
-        if (k.Moon >= 0) p.Moon = art.Frames("Moon_" + k.Moon, 8)[0];
+        if (k.Orb != null || k.Moon >= 0) p.Moon = art.Frames(k.Orb ?? "Moon_" + k.Moon, k.Orb != null && k.Orb.StartsWith("Sun") ? 1 : 8, 1, 1, k.OrbTint)[0];
+        p.Fall = k.Fall.Split(new[] { ' ' }, StringSplitOptions.RemoveEmptyEntries).Select(f => f.Split('*')).Select(f => art.Frames(f[0], int.Parse(f[1]), 1, 1, Convert.ToInt32(f[2], 16))[0]).ToArray(); p.Far = k.Far.Split(new[] { ' ' }, StringSplitOptions.RemoveEmptyEntries).Select(f => art.Frames(f, 1, .5)[0]).ToArray();
         int tint = k.Tint == 0xFFFFFF ? 0xFFFFFF : Mix(k.Tint, 0xFFFFFF, .45);
         Sprite floor = new Sprite { W = 1024, H = 32, Pixels = new int[1024 * 32] }; Art.Blocks(floor, art.Sheet("Tiles_" + k.Tile), (x, y) => y >= 0, 64, 2, 0, 0, new Random(6)); p.Floor = Pictures.Of(Art.Tint(floor, tint));
         int earth = k.Tile == 2 || k.Tile == 23 || k.Tile == 199 || k.Tile == 109 ? 0 : k.Tile == 60 ? 59 : k.Tile; // under grass is dirt, or mud
         p.Earth = art.Earth(art.Solid(earth, 24, 24), Mix(k.Page, 0x000000, .1), 1); return p;
     }
     static int Mix(int a, int b, double f) { int r = 0; for (int s = 0; s <= 16; s += 8) { int x = a >> s & 255, y = b >> s & 255; r |= (int)(x + (y - x) * f) << s; } return r; }
+
+    // The ceiling of a cave, and what stands on its floor. Drawn against the right edge, where the creatures are.
+    static Sprite Inside(Art art, Look k)
+    {
+        const int W = 120, H = 17; Sprite s = new Sprite { W = W * 16, H = H * 16, Pixels = new int[W * H * 256] }; Random r = new Random(k.Tile + 9); double a = r.NextDouble() * 6, b = r.NextDouble() * 6;
+        if (k.Roof >= 0) Art.Blocks(s, art.Sheet("Tiles_" + k.Roof), (x, y) => y < 3.4 + 1.3 * Math.Sin(x * .31 + a) + 1.1 * Math.Sin(x * .83 + b) + Math.Max(0, 2.2 - Math.Abs((x + 3) % 19 - 9) * .9), W, H, 0, 0, r, k.Roof == 51 ? .8 : .72);
+        if (k.Roof == 51) Art.Blocks(s, art.Sheet("Tiles_51"), (x, y) => x > 96 && y > H - 4 && x - 96 > (H - y) * 2.6 && x < W, W, H, 0, 0, r, .8);
+        if (k.Things == "mushrooms") { Sprite top = art.Sheet("Shroom_Tops"), stem = art.Sheet("Tiles_72"); foreach (int x in new[] { 700, 560, 452, 300, 150, 60 }) { int high = 4 + x / 7 % 5, left = W * 16 - x; for (int i = 0; i < high; i++) Art.Paste(s, Art.Cut(stem, 0, 18 * (i % 3), 16, 16), left, H * 16 - 16 - i * 16); Art.Paste(s, Art.Cut(top, x / 4 % 3 * 62, 0, 60, 42), left - 22, H * 16 - high * 16 - 40); } }
+        else foreach (string part in k.Things.Split(new[] { ' ' }, StringSplitOptions.RemoveEmptyEntries)) { int[] v = part.Split(':', '@').Select(int.Parse).ToArray(); Art.Paste(s, art.Furniture("Tiles_" + v[0], v[1], v[2], v[3], v[4]), W * 16 - v[5] - 80, H * 16 - v[4] * 16 + 2); }
+        return s;
+    }
 
     // The Dungeon's entrance: brick, seen from outside.
     static Sprite Hall(Art art, int wall, int tile)
@@ -417,14 +533,27 @@ public class BossStage : Stage
             double shift = Math.Round((p.Act.Travel * l.Drift * .22 * t) % l.Picture.W);
             for (double x = shift - l.Picture.W; x < w; x += l.Picture.W) for (double y = l.Y; y < (l.Picture.H < 330 && l.Picture.W < 600 ? h : l.Y + 1); y += l.Picture.H) dc.DrawImage(l.Picture.Image, new Rect(x, y, l.Picture.W, l.Picture.H));
         }
+        for (int i = 0; i < p.Far.Length; i++) { Frame f = p.Far[i]; double x = w * (.42 + .155 * i), y = ground - 100 + 6 * Math.Sin(t * .8 + i * 1.7); easel.Size = 1; easel.Cx = easel.Cy = 0; easel.Glow(x, y, 120, new[] { 0xFF9A3C, 0x3CF0B0, 0xF070F0, 0x4CB8FF }[i], .4); easel.Put(f, x, y, 0, .5, .5); }
         if (p.Hall != null) dc.DrawImage(p.Hall, new Rect(Math.Round(w - Math.Min(w * .5, 560)), ground - 224, 544, 224));
+        if (p.Cave != null && p.Pool == null) dc.DrawImage(p.Cave, new Rect(Math.Round(w - 1920), ground - 270, 1920, 272));
+        if (p.Pool != null) { double middle = Math.Round(w - Math.Max(270, Math.Min(430, w * .27))); for (double x = 0; x < middle; x += 1024) dc.DrawImage(p.Floor, new Rect(x, ground, 1024, 32)); p.Pool.Draw(dc, easel, time, w, middle, ground, delegate { p.Act.Draw(easel, time); }); dc.DrawRectangle(shade, null, new Rect(0, 0, w * .62, h)); return; }
         dc.DrawRectangle(shade, null, new Rect(0, 0, w * .62, h));
 
         double size = p.Act.Size; easel.Size = size; easel.Cx = Math.Round(w - Math.Max(270, Math.Min(430, w * .27))); easel.Cy = Math.Round((44 + ground) / 2); easel.Ground = (ground - easel.Cy) / size;
         if (p.Act.Under) p.Act.Draw(easel, time);
         double go = Math.Round(p.Act.Travel * t % 1024); for (double x = go - 1024; x < w; x += 1024) dc.DrawImage(p.Floor, new Rect(x, ground, 1024, 32));
         if (!p.Act.Under) p.Act.Draw(easel, time);
-        easel.Size = 1; easel.Cx = easel.Cy = 0; for (int i = 0; i < 54; i++) Air(p, i, t, w, ground);
+        easel.Size = 1; easel.Cx = easel.Cy = 0; for (int i = 0; i < p.Look.FallMany && p.Fall.Length > 0; i++) Falling(p, i, t, w, ground); for (int i = 0; i < 54; i++) Air(p, i, t, w, ground);
+        // far-off lightning, soft enough not to startle anyone
+        if (p.Air == "storm" && !still) { double flash = t % 9; if (flash < .5) { dc.PushOpacity(.16 * (1 - flash / .5)); dc.DrawRectangle(Brushes.White, null, new Rect(0, 0, w, h)); dc.Pop(); } }
+        if (p.Air == "sand") { dc.PushOpacity(.2); dc.DrawRectangle(Easel.Solid(0xE8C078), null, new Rect(0, 0, w, h)); dc.Pop(); }
+    }
+
+    // Slimes, stars, meteors and lanterns on their way down, or up.
+    void Falling(Place p, int i, double t, double w, double ground)
+    {
+        Look k = p.Look; Frame f = p.Fall[i % p.Fall.Length]; double size = k.FallSize * (1 - i % 4 * .12), speed = k.FallSpeed * (.8 + i % 5 * .12), way = ground - 20, far = i * 97.3 + t * speed, y = ((far % way) + way) % way + 34, x = i * 211.7 + 60 * Math.Floor(far / way) + k.FallDrift * (y / Math.Abs(k.FallSpeed)) * (k.FallSpeed < 0 ? -1 : 1) + (k.FallSpeed < 0 ? 10 * Math.Sin(t * .6 + i) : 0); x = (x % (w + 80) + w + 80) % (w + 80) - 40;
+        double show = Math.Min(1, Math.Min((y - 34) / 26, k.Bounce ? 1 : (ground + 14 - y) / 26)); if (k.FallSpeed < 0) easel.Glow(x, y, 26 * size, 0xFFB45A, .45 * show); easel.Put(f, x, y, k.FallSpin * t + i * 40 * Math.Sign(k.FallSpin), size, size, show);
     }
 
     void Air(Place p, int i, double t, double w, double h)
@@ -434,7 +563,13 @@ public class BossStage : Stage
         {
             case "snow": x = a - t * (90 + i % 5 * 26); y = t * (50 + i % 4 * 18) + i * 61; size = 2 + i % 3; break; // driving, as in his blizzard
             case "embers": x = a + 14 * Math.Sin(t * 1.3 + i); y = -t * (20 + i % 4 * 12) + i * 83; f = .5 + .4 * Math.Sin(t * 5 + i); break;
+            case "fog": x = a * 2 + t * (6 + i % 4 * 3); y = h * .62 + i % 7 * 14 + 8 * Math.Sin(t * .4 + i); easel.Glow(((x % (w + 300)) + w + 300) % (w + 300) - 150, y, 90, p.AirColor, .1); return;
             case "ash": if (i % 2 == 0) return; x = a + t * (12 + i % 3 * 6); y = i * 79 + 14 * Math.Sin(t * .7 + i) + t * 8; f = .55; break;
+            case "rain": case "storm": x = a * 1.7 - t * 150; y = i * 61 + t * 520; { double u = ((x % w) + w) % w, v = 44 + ((y % (h - 44)) + (h - 44)) % (h - 44); easel.Dc.PushOpacity(.5); easel.Dc.DrawRectangle(Easel.Solid(p.AirColor), null, new Rect(Math.Round(u), Math.Round(v), 2, Math.Min(12, h - v))); easel.Dc.Pop(); } return;
+            case "sand": x = a - t * (420 + i % 5 * 60); y = i * 47 + 20 * Math.Sin(t * 2 + i); size = 2 + i % 3; f = .8; break;
+            case "wind": if (i % 2 != 0) return; x = a - t * (230 + i % 4 * 40); y = i * 53 + 26 * Math.Sin(t * 1.4 + i); size = 3; break;
+            case "confetti": x = a + 16 * Math.Sin(t * 1.2 + i); y = i * 67 + t * (26 + i % 4 * 9); size = 3 + i % 2; easel.Dot(((x % w) + w) % w, 44 + ((y % (h - 44)) + (h - 44)) % (h - 44), size, new[] { 0xFF6A8A, 0xFFD84A, 0x6AD8FF, 0x9CF06A, 0xD88AFF }[i % 5], .95); return;
+            case "snowfall": x = a + 14 * Math.Sin(t * .8 + i); y = t * (22 + i % 4 * 9) + i * 61; size = 2 + i % 3; f = .9; break;
             case "leaves": if (i % 3 != 0) return; x = a + t * 28; y = i * 71 + t * 16 + 12 * Math.Sin(t * 1.7 + i); size = 3; break;
             case "spray": x = a - t * 18; y = h * .78 + 26 * Math.Sin(t * 1.1 + i * 2); f = .45; break;
             default: x = a + 18 * Math.Sin(t * .5 + i); y = i * 83 - t * (7 + i % 3 * 3); f = .4 + .4 * Math.Sin(t * 1.8 + i); break;

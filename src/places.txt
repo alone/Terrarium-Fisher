@@ -6,7 +6,7 @@ Silver Ore; Tungsten Ore	Mine it in deeper caves. Your world has one of the two.
 Gold Ore; Platinum Ore	Mine it deep underground. Your world has one of the two.
 Demonite Ore	A few veins lie deep underground. Most comes from Eye of Cthulhu and Eater of Worlds.
 Crimtane Ore	A few veins lie deep underground. Most comes from Eye of Cthulhu and Brain of Cthulhu.
-Meteorite	Mine a fallen meteor with a gold-level pickaxe or better. One can land after you smash a Shadow Orb or Crimson Heart.
+Meteorite	Mine a fallen meteor with a Tungsten Pickaxe or better. The first lands after you beat Eater of Worlds or Brain of Cthulhu.
 Hellstone	Mine it in the Underworld with a Nightmare or Deathbringer Pickaxe or better. It burns to touch and releases lava.
 Obsidian	Forms where water meets lava. Mine it with a gold-level pickaxe or better.
 Cobalt Ore; Palladium Ore	Appears underground in Hardmode after you break altars with the Pwnhammer. Needs a Hellstone-level pickaxe.
@@ -32,8 +32,8 @@ Silt Block	Dig it up underground.
 Ash Block	Dig it up in the Underworld.
 Granite Block	Dig it up in a Granite cave.
 Marble Block	Dig it up in a Marble cave.
-Ebonstone Block	Mine it in the Corruption with a gold-level pickaxe or better.
-Crimstone Block	Mine it in the Crimson with a gold-level pickaxe or better.
+Ebonstone Block	Mine it in the Corruption with a Nightmare or Deathbringer Pickaxe or better.
+Crimstone Block	Mine it in the Crimson with a Nightmare or Deathbringer Pickaxe or better.
 Pearlstone Block	Mine it in the Hallow with a Hellstone-level pickaxe or better.
 Purple Ice Block	Mine it where the Corruption meets the Snow biome.
 Red Ice Block	Mine it where the Crimson meets the Snow biome.
@@ -171,4 +171,4 @@ Sakura Sapling; Yellow Willow Sapling; Fairy Glowstick; Squirrel Hook	Sold by th
 Silly Pink Balloon; Silly Green Balloon; Silly Purple Balloon; Silly Tied Balloon (Pink); Silly Tied Balloon (Green); Silly Tied Balloon (Purple)	Sold by the Party Girl while there's a party.
 Rainbow Boulder; Friendly Boulder	A rare find among the boulder traps underground.
 Defender Medal	Defend the Eternia Crystal in the Old One's Army event.
-Forest Pylon; Cavern Pylon; Desert Pylon; Jungle Pylon; Mushroom Pylon; Ocean Pylon; Snow Pylon; Underworld Pylon	Sold by most townspeople who are happy and live in that kind of place.
+Forest Pylon; Cavern Pylon; Desert Pylon; Jungle Pylon; Mushroom Pylon; Ocean Pylon; Snow Pylon; Underworld Pylon	Sold by almost anyone with a shop who lives in that kind of place with a neighbour nearby.

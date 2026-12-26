@@ -70,14 +70,15 @@ public class BossesTab
     void Draw(Boss b, bool moved)
     {
         current = b; Mark(); Wiki wiki = hub.Wiki; List<Npc> parts = b.Npcs.Where(n => wiki.Npcs.ContainsKey(n)).Select(n => wiki.Npcs[n]).ToList();
-        hub.Get<TextBlock>("BossName").Text = b.Name; hub.Get<TextBlock>("BossStage").Text = b.Stage + (b.Optional ? ", optional" : "") + (b.Note == null ? "" : ". " + b.Note); hub.Get<TextBlock>("BossWhere").Text = b.Where;
+        hub.Get<TextBlock>("BossName").Text = b.Name; hub.Get<TextBlock>("BossStage").Text = b.Stage + (b.Optional ? ", optional" : "") + (b.Note == null ? "" : ". " + b.Note); hub.Here = b; hub.Fill(hub.Get<TextBlock>("BossWhere"), b.Where);
         if (moved || !scene.Ready) scene.Show(b, hub.Pictures.Loader, b.Icon == null ? null : hub.Pictures.ItemSprite(b.Icon.Id));
         body.Children.Clear();
 
         if (b.How.Count > 0)
         {
             Head("How to summon it"); for (int i = 0; i < b.How.Count; i++) body.Children.Add(Bullet(b.How[i]));
-            if (b.Summon != null) SummonItem(b.Summon);
+            if (b.Summon != null) new Leaf(hub, body).Made(b.Summon);
+            List<Affair> part = hub.Census.Affairs.Where(a => a.Bosses.Contains(b)).ToList(); if (part.Count > 0) { WrapPanel w = Leaf.Wrap(part.Select(a => (UIElement)hub.Door(a, "it can appear in this event"))); w.Margin = new Thickness(0, 8, 0, 0); body.Children.Add(w); }
         }
 
         // what to bring, for one class at a time
@@ -114,26 +115,6 @@ public class BossesTab
         DockPanel d = new DockPanel { Margin = new Thickness(0, 0, 0, 7) };
         Border dot = new Border { Width = 6, Height = 6, Margin = new Thickness(2, 8, 12, 0), VerticalAlignment = VerticalAlignment.Top }; dot.SetResourceReference(Border.BackgroundProperty, "Gold");
         d.Children.Add(dot); d.Children.Add(hub.Rich(text, 15)); return d;
-    }
-
-    void SummonItem(Item i)
-    {
-        List<Recipe> all = hub.Wiki.Recipes(i); StackPanel p = new StackPanel(); WrapPanel line = new WrapPanel(); line.Children.Add(hub.Chip(i));
-        if (all.Count > 0)
-        {
-            Recipe r = all[0]; TextBlock from = hub.Words("needs", 14, "Muted"); from.Margin = new Thickness(4, 9, 10, 0); line.Children.Add(from);
-            foreach (Need n in r.Needs)
-            {
-                line.Children.Add(hub.Chip(n.Item, n.Count.ToString(), null, n.Any));
-                // Corruption and Crimson worlds, for example, each have their own version of an ingredient.
-                foreach (Recipe other in all.Skip(1).Where(x => !x.Needs.Any(y => y.Item == n.Item)))
-                    foreach (Need swap in other.Needs.Where(y => !r.Needs.Any(z => z.Item == y.Item)).Skip(r.Needs.Where(z => !other.Needs.Any(y => y.Item == z.Item)).ToList().IndexOf(n)).Take(1))
-                    { TextBlock or = hub.Words("or", 14, "Muted"); or.Margin = new Thickness(2, 9, 8, 0); line.Children.Add(or); line.Children.Add(hub.Chip(swap.Item, swap.Count.ToString(), null, swap.Any)); }
-            }
-            p.Children.Add(line); TextBlock at = hub.Words("Made " + hub.Wiki.At(r) + ".", 13, "Muted"); at.Margin = new Thickness(2, 2, 0, 0); p.Children.Add(at);
-        }
-        else { p.Children.Add(line); string place = hub.Wiki.Place(i); if (place != null) p.Children.Add(hub.Rich(place, 13, "Muted")); }
-        Border c = hub.Card(p); c.Margin = new Thickness(0, 4, 0, 0); body.Children.Add(c);
     }
 
     void Gear(Boss b)
@@ -213,7 +194,7 @@ public class BossesTab
         TextBlock t = hub.Words(title, 14, "Muted", true); t.Margin = new Thickness(0, 10, 0, 7); body.Children.Add(t); body.Children.Add(Chips(what));
     }
 
-    static string Without(string detail) { return string.Join(", ", detail.Split(new[] { ", " }, StringSplitOptions.None).Where(d => d != "" && !Modes.Contains(d)).Select(d => d == "Fought entirely by day" ? "if it's fought by day" : d == "Red hat Skeletron" ? "from the rare red hat version" : d == "First kill" ? "first win only" : d.EndsWith(" world") ? d.Replace("Corruption world", "in Corruption worlds").Replace("Crimson world", "in Crimson worlds") : d)); }
+    public static string Without(string detail) { return string.Join(", ", detail.Split(new[] { ", " }, StringSplitOptions.None).Where(d => d != "" && !Modes.Contains(d)).Select(d => d == "Fought entirely by day" ? "if it's fought by day" : d == "Red hat Skeletron" ? "from the rare red hat version" : d == "First kill" ? "first win only" : d.EndsWith(" world") ? d.Replace("Corruption world", "in Corruption worlds").Replace("Crimson world", "in Crimson worlds") : d)); }
 
     WrapPanel Chips(IEnumerable<Source> what)
     {
