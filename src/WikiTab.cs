@@ -160,13 +160,13 @@ public class WikiTab
         if (about != "") { TextBlock t = hub.Words(about, 14); t.Margin = new Thickness(0, 7, 0, 0); words.Children.Add(t); }
         top.Children.Add(words); body.Children.Add(top);
         UIElement stats = Facts(i); if (stats != null) body.Children.Add(stats);
-        Look(i);
+        Best(i); Look(i);
 
         // how to get it
         Head("How to get it");
-        if (place != null) { TextBlock t = hub.Rich(place, 15); t.Margin = new Thickness(0, 0, 0, 8); body.Children.Add(t); }
+        if (place != null && !(place.StartsWith("A reward from the Angler") && sources.Any(s => s.Kind == "quest"))) { TextBlock t = hub.Rich(place, 15); t.Margin = new Thickness(0, 0, 0, 8); body.Children.Add(t); }
         List<Biome> doors = hub.Links.Biomes(place).Concat(sources.Where(s => s.Kind == "drop" && s.Npc != null && !s.Npc.Boss).Take(3).SelectMany(s => hub.Links.Biomes(s.Npc.Where))).Distinct().Take(5).ToList();
-        if (doors.Count > 0) { WrapPanel p = new WrapPanel { Margin = new Thickness(0, 0, 0, 6) }; foreach (Biome b in doors) p.Children.Add(hub.Door(b)); body.Children.Add(p); }
+        if (doors.Count > 0 || i.Is("quest")) { WrapPanel p = new WrapPanel { Margin = new Thickness(0, 0, 0, 6) }; foreach (Biome b in doors) p.Children.Add(hub.Door(b)); if (i.Is("quest")) { Quest q = wiki.Quests.First(x => x.Fish == i); p.Children.Add(hub.Door(hub.Atlas.Find(q.Place), q.Depth == "" ? null : q.Depth)); p.Children.Add(hub.Door(hub.Census.Person("Angler"), "asks for it")); } body.Children.Add(p); }
         List<Func<UIElement>> ways = new List<Func<UIElement>>();
         if (main != null || recipes.Count > 0 && place == null && sources.Count == 0) ways.Add(() => CraftRow(main ?? recipes[0]));
         List<Source> fish = sources.Where(s => s.Kind == "fish").ToList();
@@ -201,10 +201,19 @@ public class WikiTab
         Item turns = wiki.ShimmersInto(i);
         if (turns != null) { Head("Thrown into Shimmer"); WrapPanel p = new WrapPanel(); p.Children.Add(hub.Chip(turns, null, "is what it turns into")); body.Children.Add(p); }
 
-        Say(main != null ? i.Name + "? You make that " + Where(main) + "." + (made.Count > 0 ? " It's also an ingredient in " + made.Count + (made.Count == 1 ? " other thing." : " other things.") : "")
+        Say(i.Is("quest") ? "The Angler will ask you for " + i.Name + " one day." : main != null ? i.Name + "? You make that " + Where(main) + "." + (made.Count > 0 ? " It's also an ingredient in " + made.Count + (made.Count == 1 ? " other thing." : " other things.") : "")
             : made.Count > 0 ? "With " + i.Name + " you can make " + (made.Count == 1 ? made[0].Makes.Name + "." : made.Count + " different things.")
             : sources.Count > 0 && sources[0].Kind == "drop" ? i.Name + "? " + (sources[0].Who == "Any enemy" ? "Any enemy might drop that." : "Try fighting " + sources[0].Who + ".")
-            : sources.Count > 0 && sources[0].Kind == "shop" ? i.Name + "? Talk to the " + sources[0].Who + "." : inside.Count > 0 ? "Open " + i.Name + " to see what you get. The odds are below." : "You can't craft anything with " + i.Name + ".");
+            : sources.Count > 0 && sources[0].Kind == "quest" ? i.Name + "? Bring the Angler his fish." : sources.Count > 0 && sources[0].Kind == "shop" ? i.Name + "? Talk to the " + sources[0].Who + "." : inside.Count > 0 ? "Open " + i.Name + " to see what you get. The odds are below." : "You can't craft anything with " + i.Name + ".");
+    }
+
+    // The modifier to reforge a weapon for.
+    void Best(Item i)
+    {
+        if (!i.Weapon) return; List<Modifier> all = hub.Wiki.Best(i); if (all.Count == 0) { if (i.Is("cons")) { Head("Best modifier"); body.Children.Add(hub.Words("None. Weapons that get used up can't be reforged.", 14, "Muted")); } return; }
+        Head("Best modifier"); StackPanel p = new StackPanel(); WrapPanel line = new WrapPanel(); TextBlock name = hub.Words(all[0].Name, 21, "Gold", true); name.Margin = new Thickness(0, 0, 30, 6); name.VerticalAlignment = VerticalAlignment.Center; line.Children.Add(name);
+        foreach (KeyValuePair<string, string> x in all[0].Does()) { StackPanel s = new StackPanel { Margin = new Thickness(0, 0, 24, 6) }; s.Children.Add(hub.Words(x.Key, 16, "Place", true)); s.Children.Add(hub.Words(x.Value, 12, "Muted")); line.Children.Add(s); }
+        p.Children.Add(line); TextBlock how = hub.Rich("Have the Goblin Tinkerer reforge it until it comes up." + (all.Count > 1 ? " Short on coins? " + all[1].Name + " is the next best." : ""), 14, "Muted"); how.Margin = new Thickness(0, 4, 0, 0); p.Children.Add(how); body.Children.Add(hub.Card(p));
     }
 
     // What it looks like out in the world: a weapon being used, or a block in its place.
@@ -326,6 +335,7 @@ public class WikiTab
                 ImageSource face = s.Npc == null ? null : (s.Npc.Boss ? hub.Pictures.Head(s.Npc.Head) : null) ?? hub.Pictures.Npc(s.Npc); // whole bosses are too big to shrink this far
                 return Row(face == null ? null : Way(Hub.Picture(face, 46, 42), s.Npc == null ? null : hub.Census.Mob(s.Npc.Name)), s.Who == "Any enemy" ? "Dropped by any enemy" : "Dropped by " + s.Who, where + (where != "" && s.Detail != "" ? ". " : "") + s.Detail, Wiki.Percent(s.Chance), boss == null ? null : hub.Link("Boss guide", () => hub.OpenBoss(boss)));
             case "shop": return Row(Way(Hub.Picture(hub.Pictures.Npc(s.Npc), 46, 42), hub.Census.Person(s.Who)), "Sold by the " + s.Who, char.ToUpper((s.Detail + " ")[0]) + (s.Detail + " ").Substring(1).Trim(), null, null);
+            case "quest": return Row(Way(Hub.Picture(hub.Pictures.Npc(s.Npc), 46, 42), hub.Census.Person(s.Who)), "Reward from the " + s.Who, s.Detail, s.Chance >= 1 ? null : "up to " + Wiki.Percent(s.Chance), null);
             case "bag": return Row(Small(s.Item), "Inside " + s.Who, s.Detail, s.Chance < 0 ? null : Wiki.Percent(s.Chance), null);
             default: return Row(Small(s.Item), "Throw " + s.Who + " into Shimmer", "Shimmer is the glowing pool in the Aether, a cave far out on the Jungle's side of the world", null, null);
         }

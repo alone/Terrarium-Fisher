@@ -58,8 +58,10 @@ role Fishing quests
 about A rude boy who wants a different fish every day, and pays well for it.
 move Find him asleep at the Ocean, on either end of the world, and talk to him.
 does Gives you one fishing quest a day. A new one comes every morning at 4:30.
-does Rewards include {Golden Fishing Rod}, {Fish Finder} parts, bait and coins.
-tip You don't need his quest to fish. The fish he asks for only bites on the day he wants it.
+does Pays with coins, bait, gear and decorations. The more quests you've done, the better, up to the 150th.
+tip You don't need his quest to fish. The fish he asks for only bites on the day he wants it, and only while you don't carry one.
+tip Didn't hand one in? Keep it in a chest. He takes it the next time he asks for that fish.
+tip This app can do the waiting: pick his fish on the Fishing tab.
 
 = Zoologist
 id 633

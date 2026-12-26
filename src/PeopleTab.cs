@@ -65,12 +65,52 @@ public class PeopleTab
         steps.Points(settles || p.Tag.StartsWith("Town ") ? "How to get " + The(p) + " to move in" : p.Tag == "Visits" ? "How to get a visit" : "Where to find " + The(p), how, "Gold", settles || p.Tag.StartsWith("Town ")); if (how.Last().StartsWith("Have an empty")) right.Children.Add(hub.Link("How to build a house", () => Open(null))); top.Children.Add(right); leaf.Add(top);
         Affair by = all.Affairs.FirstOrDefault(a => a.Brings == p); if (by != null) { WrapPanel w = Leaf.Wrap(new[] { (UIElement)hub.Door(by, "comes first") }); w.Margin = new Thickness(0, 8, 0, 0); right.Children.Add(w); }
 
-        leaf.Points("What " + The(p) + " does for you", p.Does);
+        leaf.Points("What " + The(p) + " does for you", p.Does); if (p.Name == "Angler") Angler();
         Home home = settles ? all.Best(p) : null; if (home != null) Living(p, home); if (settles) Feelings(p); Shop(p); leaf.Points("Good to know", p.Tips); leaf.Turn(all.People, p, Open);
     }
 
     static string The(Person p) { return p.Name == "Santa Claus" ? p.Name : "the " + p.Name; }
     static string Prices(double x) { int off = (int)Math.Round((1 - x) * 100); return off > 0 ? "everything costs " + off + "% less" : off < 0 ? "everything costs " + -off + "% more" : "prices stay normal"; }
+
+    // ---- what the Angler pays, and what he asks for
+
+    void Angler()
+    {
+        Wiki wiki = hub.Wiki; leaf.Head("Promised rewards"); leaf.Text("These quests always pay the same thing.", 14, "Muted"); leaf.Add(Leaf.Wrap(wiki.Gifts.Select(g => (UIElement)hub.Chip(g.Value, null, Wiki.Nth(g.Key) + " quest"))));
+
+        leaf.Head("What the other quests pay"); Pay now = wiki.Pays.First(x => x.Kind == "coins" && !x.Hardmode); Func<Pay, int, string> coins = (x, k) => { string lo = Wiki.Coins(x.Lo[k]), hi = Wiki.Coins(x.Hi[k]); return (lo.EndsWith(" gold") ? lo.Replace(" gold", "") : lo) + " to " + hi; };
+        leaf.Text("Always coins: " + coins(now, 0) + " at first, " + coins(now, 2) + " from your 150th quest. Hardmode doubles that.");
+        leaf.Text("With them comes one thing from the first group below, and with some luck bait and a decoration too. The numbers are your chances.", 14, "Muted");
+        Odds(null, "", new[] { "1st quest", "50th", "150th on" }, null);
+        List<Pay> main = wiki.Pays.Where(x => x.Kind == "main" && !wiki.Pieces.Contains(x.Item)).ToList(), potions = wiki.Pays.Where(x => x.Kind == "potion").ToList(), show = wiki.Pays.Where(x => x.Kind == "decoration").ToList(); Func<List<Pay>, double[]> sum = l => Enumerable.Range(0, 3).Select(k => l.Sum(x => x.Odds[k])).ToArray();
+        Odds(wiki.Pieces, "One of these, and never one you already have. All but the bobber go into the {Fish Finder} and the {Angler Tackle Bag}.", null, wiki.PieceOdds);
+        // clothes come as a whole set, so they share their odds
+        foreach (List<Pay> set in main.GroupBy(x => string.Join(" ", x.Odds)).Select(g => g.ToList()).OrderBy(g => g[0].Hardmode ? 1 : 0).ThenBy(g => g[0].From).ThenByDescending(g => g[0].Odds[2]))
+        {
+            Pay x = set[0]; string from = x.From > 1 ? (wiki.Gifts.ContainsValue(x.Item) ? "another one, from your " : "from your ") + Wiki.Nth(x.From) + " quest on" : ""; Odds(set.Select(y => y.Item), set.Count > 1 ? "All three together" : (x.Hardmode ? "Only in Hardmode" + (from == "" ? "" : ", ") : "") + (x.Hardmode || from == "" ? from : char.ToUpper(from[0]) + from.Substring(1)), null, x.Odds);
+        }
+        Odds(potions.Select(x => x.Item), "Otherwise " + potions[0].Lo[0] + " to " + potions[0].Hi[0] + " of one of these", null, sum(potions));
+        TextBlock too = hub.Words("With some luck, on top of that", 14, null, true); too.Margin = new Thickness(0, 12, 0, 7); leaf.Add(too);
+        foreach (Pay x in wiki.Pays.Where(y => y.Kind == "bait")) { int last = x.Odds[2] > 0 ? 2 : 1; Odds(new[] { x.Item }, x.Lo[0] + " to " + x.Hi[0] + " of them at first, " + x.Lo[last] + " to " + x.Hi[last] + " later", null, x.Odds); }
+        Odds(show.Select(x => x.Item), "One of these " + show.Count + " decorations", null, sum(show));
+
+        leaf.Head("The fish he asks for"); leaf.Text("There are " + wiki.Quests.Count + ". He only asks for those that live in your world, and each bites only on its day.", 14, "Muted");
+        Dictionary<string, string> any = new Dictionary<string, string> { { "Forest", "or elsewhere up here" }, { "Underground", "in any cave" }, { "Caverns", "in any deep cave" }, { "Bee Hive", "in honey" }, { "Floating islands", "in their lakes" } };
+        foreach (IGrouping<string, Quest> g in wiki.Quests.GroupBy(q => q.Place).OrderBy(g => hub.Atlas.Biomes.IndexOf(hub.Atlas.Find(g.Key))))
+        {
+            string note; any.TryGetValue(g.Key, out note); DockPanel d = new DockPanel { Margin = new Thickness(0, 0, 0, 6) }; Button place = hub.Door(hub.Atlas.Find(g.Key), note); place.Width = 226; place.HorizontalContentAlignment = HorizontalAlignment.Left; place.VerticalAlignment = VerticalAlignment.Top; d.Children.Add(place);
+            d.Children.Add(Leaf.Wrap(g.OrderBy(q => q.Hardmode ? 1 : 0).ThenBy(q => q.Fish.Name).Select(q => (UIElement)hub.Chip(q.Fish, null, string.Join(", ", new[] { q.Depth, q.Hardmode ? "Hardmode" : "", q.Boss ? "after a first boss" : "" }.Where(s => s != "")) == "" ? null : string.Join(", ", new[] { q.Depth, q.Hardmode ? "Hardmode" : "", q.Boss ? "after a first boss" : "" }.Where(s => s != "")))))); leaf.Add(d);
+        }
+    }
+
+    // A row of the table of rewards: what it is, and its chance at three moments.
+    void Odds(IEnumerable<Item> items, string note, string[] heads, double[] odds)
+    {
+        Grid g = new Grid(); g.ColumnDefinitions.Add(new ColumnDefinition()); for (int k = 0; k < 3; k++) { g.ColumnDefinitions.Add(new ColumnDefinition { Width = new GridLength(72) }); TextBlock t = odds == null ? hub.Words(heads[k], 13, "Muted") : hub.Words(odds[k] == 0 ? "" : Wiki.Percent(odds[k]), 15, null, true); t.TextAlignment = TextAlignment.Right; t.VerticalAlignment = VerticalAlignment.Center; Grid.SetColumn(t, k + 1); g.Children.Add(t); }
+        if (items == null) { g.Margin = new Thickness(14, 4, 14, 5); leaf.Add(g); return; }
+        List<Item> all = items.ToList(); StackPanel left = new StackPanel(); WrapPanel w = new WrapPanel(); foreach (Item i in all) w.Children.Add(all.Count > 3 ? hub.Slot(i, 1, 40) : hub.Chip(i)); left.Children.Add(w); if (note != "") { TextBlock t = hub.Rich(note, 13, "Muted"); t.Margin = new Thickness(2, 0, 0, 3); left.Children.Add(t); }
+        g.Children.Add(left); Border c = hub.Card(g); c.Padding = new Thickness(10, 7, 14, 3); c.Margin = new Thickness(0, 0, 0, 4); leaf.Add(c); System.Windows.Automation.AutomationProperties.SetName(c, string.Join(", ", all) + ": " + string.Join(", ", odds.Select(Wiki.Percent)));
+    }
 
     void Living(Person p, Home h)
     {

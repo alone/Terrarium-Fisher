@@ -18,7 +18,8 @@ HOTKEYS
 
 WIKI, BOSSES, BIOMES, MOBS, NPCS AND EVENTS
    These work without the game running. Names in the texts are links.
-   The NPCs tab begins with how to build your first houses.
+   The NPCs tab begins with how to build your first houses, and the Angler's
+   page lists his rewards and fish. Weapons have their best modifier.
 
 Needs Windows 10 or 11 and the regular PC version of Terraria, fully updated.
 It was tested with Terraria 1.4.6.2. tModLoader isn't supported.

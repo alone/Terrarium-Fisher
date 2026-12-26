@@ -73,7 +73,7 @@ public static partial class ExtractData
                 Terraria.Main.player[0] = player = new Player(); player.active = true;
                 if (part == "mobs") Step("mobs", Mobs); else if (part == "moods") Step("moods", Moods); else if (part.StartsWith("arrivals")) { share = part[8] - '0'; Step("arrivals", Arrivals); }
                 else if (part.StartsWith("weapons")) Weapons(part[7] - '0', 4, null, output + ".bin");
-                else if (part == "shops") Step("shops", Shops); else { share = part[4] - '0'; Step("bags", Bags); }
+                else if (part == "angler") Step("angler", Angler); else if (part == "modifiers") Step("modifiers", Modifiers); else if (part == "shops") Step("shops", Shops); else { share = part[4] - '0'; Step("bags", Bags); }
             }
         }
     }

@@ -21853,3 +21853,655 @@ arrive	656	boughtBunny
 arrive	678		never
 arrive	681		never
 arrive	684		never
+quest	2450	0		0
+quest	2451	0		0
+quest	2452	0		0
+quest	2453	0		1
+quest	2454	1	Corruption	0
+quest	2455	0		0
+quest	2456	0		0
+quest	2457	0	Corruption	0
+quest	2458	0		0
+quest	2459	0		0
+quest	2460	0		0
+quest	2461	0		0
+quest	2462	1		0
+quest	2463	1	Crimson	0
+quest	2464	0		0
+quest	2465	1		0
+quest	2466	0		0
+quest	2467	0		0
+quest	2468	1		0
+quest	2469	0		0
+quest	2470	0		0
+quest	2471	1		0
+quest	2472	0		0
+quest	2473	1		0
+quest	2474	0		0
+quest	2475	0		0
+quest	2476	0		1
+quest	2477	0	Crimson	0
+quest	2478	0		0
+quest	2479	0		0
+quest	2480	1		0
+quest	2481	0		0
+quest	2482	0		0
+quest	2483	1		0
+quest	2484	1		0
+quest	2485	0	Corruption	0
+quest	2486	0		0
+quest	2487	0		0
+quest	2488	0		0
+quest	4393	0		0
+quest	4394	0		0
+gift	5	2428
+gift	10	2367
+gift	15	2368
+gift	20	2369
+gift	25	3031
+gift	30	2294
+pay	coins	71	0	1	1:2700:10000 1:5500:20000 1:10000:40000
+pay	coins	71	1	1	1:5400:20000 1:10000:40000 1:20000:80000
+pay	main	2294	0	76	0:0:0 0:0:0 0.0287:1:1
+pay	potion	2354	0	1	0.2522:2:5 0.1792:2:5 0.0478:2:5
+pay	potion	2355	0	1	0.2557:2:5 0.1806:2:5 0.0453:2:5
+pay	potion	2356	0	1	0.2484:2:5 0.1764:2:5 0.047:2:5
+pay	main	2360	0	1	0.0199:1:1 0.0333:1:1 0.0839:1:1
+pay	main	2373	0	1	0.0233:1:1 0.0372:1:1 0.0387:1:1
+pay	main	2374	0	1	0.0221:1:1 0.0345:1:1 0.0442:1:1
+pay	main	2375	0	1	0.0233:1:1 0.0388:1:1 0.0429:1:1
+pay	main	2417	0	1	0.013:1:1 0.0211:1:1 0.0518:1:1
+pay	main	2418	0	1	0.013:1:1 0.0211:1:1 0.0518:1:1
+pay	main	2419	0	1	0.013:1:1 0.0211:1:1 0.0518:1:1
+pay	main	2422	1	26	0:0:0 0.0222:1:1 0.0702:1:1
+pay	decoration	2442	0	1	0.0072:1:1 0.0396:1:1 0.0517:1:1
+pay	decoration	2443	0	1	0.0065:1:1 0.0426:1:1 0.0487:1:1
+pay	decoration	2444	0	1	0.0057:1:1 0.0444:1:1 0.0556:1:1
+pay	decoration	2445	0	1	0.0052:1:1 0.0385:1:1 0.0538:1:1
+pay	decoration	2446	0	1	0.0063:1:1 0.0362:1:1 0.054:1:1
+pay	decoration	2447	0	1	0.0053:1:1 0.0402:1:1 0.0521:1:1
+pay	decoration	2448	0	1	0.0068:1:1 0.0423:1:1 0.052:1:1
+pay	decoration	2449	0	1	0.0073:1:1 0.0363:1:1 0.0508:1:1
+pay	decoration	2490	0	1	0.0068:1:1 0.0411:1:1 0.0515:1:1
+pay	main	2494	1	11	0:0:0 0.0326:1:1 0.095:1:1
+pay	decoration	2495	0	1	0.0058:1:1 0.0418:1:1 0.0516:1:1
+pay	decoration	2496	0	1	0.0058:1:1 0.0391:1:1 0.0502:1:1
+pay	decoration	2497	0	1	0.0056:1:1 0.0386:1:1 0.0534:1:1
+pay	main	2498	0	1	0.0134:1:1 0.0235:1:1 0.0502:1:1
+pay	main	2499	0	1	0.0134:1:1 0.0235:1:1 0.0502:1:1
+pay	main	2500	0	1	0.0134:1:1 0.0235:1:1 0.0502:1:1
+pay	bait	2674	0	1	0.394:1:4 0.4203:3:7 0:0:0
+pay	bait	2675	0	1	0.1319:1:4 0.4152:3:7 0.5101:5:7
+pay	bait	2676	0	1	0.0453:1:3 0.1646:3:7 0.4899:5:7
+pay	main	3031	0	11	0:0:0 0.0293:1:1 0.1052:1:1
+pay	main	3032	0	11	0:0:0 0.0314:1:1 0.092:1:1
+pay	main	3037	0	1	0.0238:1:1 0.0349:1:1 0.0428:1:1
+pay	main	3096	0	1	0.0208:1:1 0.0359:1:1 0.0366:1:1
+pay	main	3120	0	1	0.0213:1:1 0.0382:1:1 0.0398:1:1
+pay	main	3183	0	1	0.0125:1:1 0.0268:1:1 0.0752:1:1
+pay	main	4067	0	1	0.0172:1:1 0.0313:1:1 0.0733:1:1
+pay	main	5139	0	1	0.022:1:1 0.0348:1:1 0.0421:1:1
+pay	decoration	5235	0	1	0.0054:1:1 0.0416:1:1 0.0559:1:1
+pay	decoration	5252	0	1	0.0063:1:1 0.0407:1:1 0.0522:1:1
+pay	decoration	5256	0	1	0.0066:1:1 0.0418:1:1 0.0528:1:1
+pay	decoration	5259	0	1	0.0063:1:1 0.0413:1:1 0.0528:1:1
+pay	decoration	5263	0	1	0.0063:1:1 0.0419:1:1 0.0556:1:1
+pay	decoration	5264	0	1	0.0062:1:1 0.0413:1:1 0.0532:1:1
+pay	decoration	5265	0	1	0.0048:1:1 0.0433:1:1 0.0524:1:1
+pay	main	5302	0	1	0.0052:1:1 0.0065:1:1 0.0072:1:1
+pay	main	5303	0	1	0.0059:1:1 0.0063:1:1 0.0058:1:1
+lastpiece	2375,2374,2373,5139,3037,3120,3096	0.163 0.2578 0.2853
+best	1	81	59
+best	4	81	59
+best	6	81	59
+best	7	81	59
+best	10	81	59
+best	24	81	59
+best	39	60	17
+best	44	82	59
+best	45	81	59
+best	46	81	59
+best	55	59	37
+best	64	83	59
+best	65	81	59
+best	95	82	59
+best	96	82	59
+best	98	60	17
+best	99	60	17
+best	103	81	59
+best	104	81	59
+best	112	83	59
+best	113	83	59
+best	119	59	37
+best	120	82	59
+best	121	81	59
+best	122	81	59
+best	127	83	59
+best	155	81	59
+best	157	83	59
+best	160	59	37
+best	162	59	37
+best	163	59	37
+best	164	82	59
+best	165	83	59
+best	186	81	59
+best	190	81	59
+best	191	59	37
+best	196	15	2
+best	197	82	59
+best	198	81	59
+best	199	81	59
+best	200	81	59
+best	201	81	59
+best	202	81	59
+best	203	81	59
+best	204	81	59
+best	213	81	59
+best	217	81	59
+best	218	83	59
+best	219	82	59
+best	220	59	37
+best	266	82	59
+best	272	83	59
+best	273	81	59
+best	274	59	37
+best	277	59	37
+best	280	59	37
+best	281	82	59
+best	284	59	37
+best	367	81	59
+best	368	81	59
+best	383	59	37
+best	384	59	37
+best	385	59	37
+best	386	59	37
+best	387	59	37
+best	388	59	37
+best	389	59	37
+best	390	59	37
+best	406	59	37
+best	426	81	59
+best	434	60	17
+best	435	82	59
+best	436	82	59
+best	481	82	59
+best	482	81	59
+best	483	81	59
+best	484	81	59
+best	486	81	59
+best	494	83	59
+best	495	83	59
+best	496	83	59
+best	506	82	59
+best	514	83	59
+best	517	83	59
+best	518	83	59
+best	519	83	59
+best	533	82	59
+best	534	82	59
+best	537	59	37
+best	550	59	37
+best	561	59	37
+best	578	82	59
+best	579	59	37
+best	653	81	59
+best	654	81	59
+best	655	60	17
+best	656	81	59
+best	657	81	59
+best	658	60	17
+best	659	81	59
+best	660	81	59
+best	661	60	17
+best	670	59	37
+best	671	81	59
+best	672	81	59
+best	674	81	59
+best	675	81	59
+best	676	81	59
+best	679	82	59
+best	682	82	59
+best	683	83	59
+best	723	81	59
+best	724	81	59
+best	725	82	59
+best	726	83	59
+best	739	83	59
+best	740	83	59
+best	741	83	59
+best	742	83	59
+best	743	83	59
+best	744	83	59
+best	756	59	37
+best	757	81	59
+best	758	82	59
+best	759	82	59
+best	760	82	59
+best	776	81	59
+best	777	81	59
+best	778	81	59
+best	787	81	59
+best	788	83	59
+best	795	81	59
+best	796	82	59
+best	797	81	59
+best	798	81	59
+best	799	81	59
+best	800	82	59
+best	801	59	37
+best	802	59	37
+best	881	81	59
+best	882	81	59
+best	921	81	59
+best	922	81	59
+best	923	60	17
+best	946	81	59
+best	964	82	59
+best	986	82	59
+best	989	81	59
+best	990	81	59
+best	991	81	59
+best	992	81	59
+best	993	81	59
+best	1121	83	59
+best	1122	59	37
+best	1123	81	59
+best	1155	83	59
+best	1156	82	59
+best	1157	85	95
+best	1166	81	59
+best	1178	83	59
+best	1185	81	59
+best	1186	59	37
+best	1187	82	59
+best	1188	81	59
+best	1189	59	37
+best	1190	59	37
+best	1192	81	59
+best	1193	59	37
+best	1194	82	59
+best	1195	81	59
+best	1196	59	37
+best	1197	59	37
+best	1199	81	59
+best	1200	59	37
+best	1201	82	59
+best	1202	81	59
+best	1203	59	37
+best	1204	59	37
+best	1222	81	59
+best	1223	81	59
+best	1224	81	59
+best	1226	81	59
+best	1227	81	59
+best	1228	59	37
+best	1229	82	59
+best	1230	81	59
+best	1231	59	37
+best	1232	59	37
+best	1233	81	59
+best	1234	81	59
+best	1244	60	26
+best	1254	82	59
+best	1255	82	59
+best	1256	60	26
+best	1258	82	59
+best	1259	59	37
+best	1260	83	59
+best	1262	59	37
+best	1264	83	59
+best	1265	82	59
+best	1266	83	59
+best	1294	81	59
+best	1295	83	59
+best	1296	83	59
+best	1297	59	37
+best	1304	81	59
+best	1305	81	59
+best	1306	81	59
+best	1308	83	59
+best	1309	85	95
+best	1313	83	59
+best	1314	59	37
+best	1319	82	59
+best	1320	81	59
+best	1324	59	37
+best	1325	59	37
+best	1327	81	59
+best	1336	83	59
+best	1444	83	59
+best	1445	83	59
+best	1446	83	59
+best	1506	81	59
+best	1507	81	59
+best	1513	59	37
+best	1553	82	59
+best	1569	59	37
+best	1571	59	37
+best	1572	85	95
+best	1782	82	59
+best	1784	82	59
+best	1786	81	59
+best	1801	83	59
+best	1802	85	95
+best	1825	59	37
+best	1826	81	59
+best	1827	81	59
+best	1835	82	59
+best	1870	82	59
+best	1909	81	59
+best	1910	82	59
+best	1917	81	59
+best	1918	59	37
+best	1928	81	59
+best	1929	17	59
+best	1930	83	59
+best	1931	83	59
+best	1946	82	59
+best	1947	59	37
+best	2176	81	59
+best	2188	83	59
+best	2223	82	59
+best	2269	82	59
+best	2270	82	59
+best	2273	81	59
+best	2320	81	59
+best	2330	81	59
+best	2331	59	37
+best	2332	59	37
+best	2341	81	59
+best	2342	59	37
+best	2364	85	95
+best	2365	85	95
+best	2366	85	95
+best	2424	59	37
+best	2515	60	17
+best	2516	81	59
+best	2517	81	59
+best	2535	85	95
+best	2551	85	95
+best	2584	85	95
+best	2608	81	59
+best	2611	59	37
+best	2621	85	95
+best	2622	83	59
+best	2623	83	59
+best	2624	82	59
+best	2745	81	59
+best	2746	81	59
+best	2747	60	17
+best	2749	85	95
+best	2750	83	59
+best	2774	59	37
+best	2776	81	59
+best	2779	59	37
+best	2781	81	59
+best	2784	59	37
+best	2786	81	59
+best	2795	83	59
+best	2796	82	59
+best	2797	82	59
+best	2798	59	37
+best	2880	81	59
+best	2882	83	59
+best	2888	82	59
+best	3006	83	59
+best	3007	82	59
+best	3008	82	59
+best	3012	59	37
+best	3013	81	59
+best	3014	83	59
+best	3018	81	59
+best	3019	82	59
+best	3029	82	59
+best	3030	59	37
+best	3051	83	59
+best	3052	82	59
+best	3053	83	59
+best	3054	59	37
+best	3063	81	59
+best	3065	81	59
+best	3069	60	43
+best	3098	59	37
+best	3105	83	59
+best	3106	81	59
+best	3107	60	17
+best	3209	83	59
+best	3210	82	59
+best	3211	81	59
+best	3249	85	95
+best	3258	81	59
+best	3262	59	37
+best	3269	83	59
+best	3278	59	37
+best	3279	59	37
+best	3280	59	37
+best	3281	59	37
+best	3282	59	37
+best	3283	59	37
+best	3284	59	37
+best	3285	59	37
+best	3286	59	37
+best	3287	59	37
+best	3288	59	37
+best	3289	59	37
+best	3290	59	37
+best	3291	59	37
+best	3292	59	37
+best	3315	59	37
+best	3316	59	37
+best	3317	59	37
+best	3349	81	59
+best	3350	82	59
+best	3351	81	59
+best	3352	81	59
+best	3368	59	37
+best	3377	83	59
+best	3389	84	59
+best	3464	59	37
+best	3466	81	59
+best	3473	59	37
+best	3474	85	95
+best	3475	82	59
+best	3476	83	59
+best	3480	60	17
+best	3481	81	59
+best	3482	81	59
+best	3483	81	59
+best	3484	81	59
+best	3485	81	59
+best	3486	17	60
+best	3487	81	59
+best	3488	81	59
+best	3489	81	59
+best	3490	81	59
+best	3491	81	59
+best	3492	17	60
+best	3493	81	59
+best	3494	81	59
+best	3495	81	59
+best	3496	81	59
+best	3497	81	59
+best	3498	60	17
+best	3499	81	59
+best	3500	81	59
+best	3501	81	59
+best	3502	81	59
+best	3503	81	59
+best	3504	60	17
+best	3505	81	59
+best	3506	57	2
+best	3507	81	59
+best	3508	81	59
+best	3509	81	59
+best	3510	17	60
+best	3511	81	59
+best	3512	81	59
+best	3513	81	59
+best	3514	81	59
+best	3515	81	59
+best	3516	60	17
+best	3517	81	59
+best	3518	81	59
+best	3519	81	59
+best	3520	81	59
+best	3521	81	59
+best	3522	81	59
+best	3523	81	59
+best	3524	81	59
+best	3525	81	59
+best	3531	85	95
+best	3540	82	59
+best	3541	83	59
+best	3542	83	59
+best	3543	59	37
+best	3546	82	59
+best	3569	85	95
+best	3570	83	59
+best	3571	85	95
+best	3764	81	59
+best	3765	81	59
+best	3766	81	59
+best	3767	81	59
+best	3768	81	59
+best	3769	81	59
+best	3772	81	59
+best	3779	83	59
+best	3787	83	59
+best	3788	82	59
+best	3818	85	95
+best	3819	85	95
+best	3820	85	95
+best	3821	82	59
+best	3823	81	59
+best	3824	85	95
+best	3825	85	95
+best	3826	85	95
+best	3827	81	59
+best	3829	85	95
+best	3830	85	95
+best	3831	85	95
+best	3832	85	95
+best	3833	85	95
+best	3834	85	95
+best	3835	59	37
+best	3836	59	37
+best	3852	83	59
+best	3854	82	59
+best	3858	59	37
+best	3859	82	59
+best	3870	83	59
+best	3930	82	59
+best	4059	81	59
+best	4060	82	59
+best	4061	59	37
+best	4062	83	59
+best	4144	59	37
+best	4258	81	59
+best	4259	81	59
+best	4269	85	95
+best	4270	83	59
+best	4272	59	37
+best	4273	85	95
+best	4281	85	95
+best	4317	81	59
+best	4347	83	59
+best	4348	83	59
+best	4381	82	59
+best	4463	59	37
+best	4607	85	95
+best	4672	81	59
+best	4678	81	59
+best	4679	81	59
+best	4680	81	59
+best	4703	82	59
+best	4707	81	59
+best	4711	81	59
+best	4715	83	59
+best	4758	95	87
+best	4760	59	37
+best	4764	59	37
+best	4788	59	37
+best	4789	59	37
+best	4790	59	37
+best	4818	59	37
+best	4911	81	59
+best	4912	81	59
+best	4913	81	59
+best	4914	81	59
+best	4923	81	59
+best	4952	83	59
+best	4953	82	59
+best	4956	81	59
+best	5005	85	95
+best	5011	59	37
+best	5012	59	37
+best	5065	83	59
+best	5069	85	95
+best	5074	81	59
+best	5094	81	59
+best	5095	81	59
+best	5096	81	59
+best	5097	81	59
+best	5114	85	95
+best	5117	82	59
+best	5118	83	59
+best	5119	85	95
+best	5129	81	59
+best	5147	43	60
+best	5282	17	60
+best	5283	81	59
+best	5284	81	59
+best	5294	59	37
+best	5295	81	59
+best	5298	59	37
+best	5382	81	59
+best	5456	85	95
+best	5460	82	59
+best	5461	83	59
+best	5462	81	59
+best	5463	85	95
+best	5473	81	59
+best	5474	81	59
+best	5475	81	59
+best	5476	81	59
+best	5477	81	59
+best	5478	81	59
+best	5479	81	59
+best	5480	81	59
+best	5519	59	37
+best	5526	59	37
+best	5535	81	59
+best	5536	81	59
+best	5663	85	95
+best	5664	85	95
+best	5669	81	59
+best	5670	81	59
+best	5671	81	59
+best	5687	59	37
+best	5688	81	59
+best	6148	85	95
+best	6149	85	95
+best	6152	83	59
+best	6153	83	59
+best	6154	83	59
+best	6155	83	59
+best	6161	85	95
+best	6164	85	95
+best	6173	83	59
+modifier	2	Massive	Massive	0	0	0	18	0	0	0	0	0
+modifier	15	Light	Light	0	-10	-15	0	0	0	0	0	0
+modifier	17	Rapid	Rapid	0	0	-15	0	10	0	0	0	0
+modifier	26	Mystic	Mystic	10	0	0	0	0	-15	0	0	0
+modifier	37	Superior	Superior	10	10	0	0	0	0	3	0	0
+modifier	43	Deadly	Deadly2	10	0	-10	0	0	0	0	0	0
+modifier	57	Ruthless	Ruthless	18	-10	0	0	0	0	0	0	0
+modifier	59	Godly	Godly	15	15	0	0	0	0	5	0	0
+modifier	60	Demonic	Demonic	15	0	0	0	0	0	5	0	0
+modifier	81	Legendary	Legendary	15	15	-10	10	0	0	5	0	0
+modifier	82	Unreal	Unreal	15	15	-10	0	10	0	5	0	0
+modifier	83	Mythical	Mythical	15	15	-10	0	0	-10	5	0	0
+modifier	84	Legendary	Legendary2	17	17	0	0	0	0	8	0	0
+modifier	85	Fabled	Fabled	15	15	0	0	0	0	0	3	10
+modifier	87	Worthy	Worthy	15	0	0	0	0	0	0	0	8
+modifier	95	Eager	Eager	0	0	0	0	0	0	0	0	25

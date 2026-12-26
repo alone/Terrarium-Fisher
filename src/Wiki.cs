@@ -96,6 +96,20 @@ public class Source
     public string Kind, Who, Detail; public int Price; public double Chance = -1; public Npc Npc; public Item Item;
 }
 
+// What the Angler asks for, and what he pays. Odds, Lo and Hi are for the 1st, the 50th and the 150th quest; after that they stay.
+public class Quest { public Item Fish; public bool Hardmode, Boss; public string Place, Depth = ""; } // Boss: only after a first boss
+public class Pay { public Item Item; public string Kind; public bool Hardmode; public int From; public double[] Odds; public int[] Lo, Hi; }
+// In percent, except for the last three. Speed and Mana are better when they're below zero.
+public class Modifier
+{
+    public string Name; public int Damage, Knockback, Speed, Size, Shot, Mana, Crit, Tag, Pierce;
+    public List<KeyValuePair<string, string>> Does()
+    {
+        List<KeyValuePair<string, string>> all = new List<KeyValuePair<string, string>>(); Action<int, string, string> add = (n, unit, what) => { if (n != 0) all.Add(new KeyValuePair<string, string>((n > 0 ? "+" : "") + n + unit, what)); };
+        add(Damage, "%", "Damage"); add(Crit, "%", "Critical chance"); add(-Speed, "%", "Speed"); add(Size, "%", "Size"); add(Shot, "%", "Shot speed"); add(Pierce, "", "Armor penetration"); add(Tag, "", "Summon tag damage"); add(Knockback, "%", "Knockback"); add(Mana, "%", "Mana cost"); return all;
+    }
+}
+
 // One line of a crafting tree.
 public class Node
 {
@@ -118,6 +132,10 @@ public class Wiki
     public readonly Dictionary<int, Placed> Tiles = new Dictionary<int, Placed>(); // by item
     public readonly Dictionary<int, string> Buffs = new Dictionary<int, string>();
     public readonly List<Mood> Moods = new List<Mood>(); public readonly Dictionary<int, string> Arrivals = new Dictionary<int, string>(); // by who feels it; what each townsperson waits for
+    public readonly List<Quest> Quests = new List<Quest>(); public readonly SortedDictionary<int, Item> Gifts = new SortedDictionary<int, Item>(); // what he always pays for one quest
+    public readonly List<Pay> Pays = new List<Pay>(); public Item[] Pieces; public double[] PieceOdds; // he picks from the pieces you don't have
+    readonly Dictionary<int, Modifier> modifiers = new Dictionary<int, Modifier>(); readonly Dictionary<int, int[]> best = new Dictionary<int, int[]>();
+    public List<Modifier> Best(Item i) { int[] ids; return best.TryGetValue(i.Id, out ids) ? ids.Where(x => x > 0).Select(x => modifiers[x]).ToList() : new List<Modifier>(); } // the best one first, then the runner-up
     readonly Dictionary<int, List<Source>> stock = new Dictionary<int, List<Source>>();
     public readonly Dictionary<int, Shot> Shots = new Dictionary<int, Shot>();     // by projectile
     public readonly List<int[]> Sets = new List<int[]>();          // head, body, legs
@@ -220,6 +238,14 @@ public class Wiki
                     Placed on = new Placed { Block = p[2] == "block" }; Tiles[N(p[1])] = on; if (on.Block) { on.Solid = p[3] == "1"; break; }
                     on.X = N(p[3]); on.Y = N(p[4]); on.Wide = N(p[5]); on.High = N(p[6]); on.Stands = N(p[7]); on.CellW = N(p[8]); on.Gap = N(p[9]); on.Drop = N(p[10]); on.CellH = p.Skip(11).Select(N).ToArray(); break;
                 case "shot": Shots[N(p[1])] = new Shot { Frames = Math.Max(1, N(p[2])), Moves = N(p[3]), W = N(p[4]), H = N(p[5]) }; break;
+                case "quest": Quests.Add(new Quest { Fish = Items[N(p[1])], Hardmode = p[2] == "1", Boss = p[4] == "1" }); break;
+                case "gift": Gifts[N(p[1])] = Items[N(p[2])]; break;
+                case "pay":
+                    string[][] times = p[5].Split(' ').Select(x => x.Split(':')).ToArray();
+                    Pays.Add(new Pay { Kind = p[1], Item = Items[N(p[2])], Hardmode = p[3] == "1", From = N(p[4]), Odds = times.Select(x => D(x[0])).ToArray(), Lo = times.Select(x => N(x[1])).ToArray(), Hi = times.Select(x => N(x[2])).ToArray() }); break;
+                case "lastpiece": Pieces = Ids(p[1]).Select(x => Items[x]).ToArray(); PieceOdds = p[2].Split(' ').Select(D).ToArray(); break;
+                case "best": best[N(p[1])] = new[] { N(p[2]), N(p[3]) }; break;
+                case "modifier": int[] by = p.Skip(4).Select(N).ToArray(); modifiers[N(p[1])] = new Modifier { Name = p[2], Damage = by[0], Knockback = by[1], Speed = by[2], Size = by[3], Shot = by[4], Mana = by[5], Crit = by[6], Tag = by[7], Pierce = by[8] }; break;
                 case "shop":
                     int shop = N(p[1]); if (shop == 19 || shop >= Keepers.Length) break; // 19 is the Travelling Merchant, below
                     Npc keeper = Npcs[Keepers[shop]];
@@ -242,6 +268,12 @@ public class Wiki
                     break;
             }
         }
+        foreach (Quest q in Quests)
+        {
+            List<string> at = Of(fish, q.Fish.Id); Whereabouts(q, at[at.Count - 1]); if (at.Count > 1) at.RemoveRange(0, at.Count - 1); // a desert taken over by the Hallow is still a desert
+            at[0] += q.Hardmode ? ", which is only in Hardmode" : q.Boss ? ", which is only after you've defeated a boss" : "";
+        }
+        Rewards();
         foreach (int id in fish.Keys) foreach (string f in fish[id]) Add(sources, id, new Source { Kind = "fish", Who = "Fishing", Detail = f });
         foreach (string line in Lines("places.txt"))
         {
@@ -252,6 +284,29 @@ public class Wiki
         Sorted = Items.Values.Where(x => !x.Name.StartsWith("ItemName.")).OrderBy(x => char.IsLetter(x.Name[0]) ? 0 : 1).ThenBy(x => x.Name, StringComparer.OrdinalIgnoreCase).ThenBy(x => x.Id).ToList();
         foreach (List<Source> l in sources.Values) l.Sort((x, y) => x.Kind != y.Kind ? string.CompareOrdinal(x.Kind, y.Kind) : y.Chance.CompareTo(x.Chance));
         Progress();
+    }
+
+    // ---- the Angler
+
+    static readonly string[,] Waters = { { "in honey", "Bee Hive" }, { "at the Ocean", "Ocean" }, { "in the Corruption", "The Corruption" }, { "in the Crimson", "The Crimson" }, { "in the Hallow", "The Hallow" }, { "in the Jungle", "Jungle" }, { "in the Snow biome", "Snow biome" }, { "in the Desert", "Desert" }, { "in a Glowing Mushroom biome", "Glowing Mushroom biome" },
+        { "high in the sky", "Floating islands" }, { "on the surface", "Forest" }, { "underground", "Underground" }, { "in the caverns", "Caverns" }, { "", "Forest" } };
+    static void Whereabouts(Quest q, string detail)
+    {
+        int k = 0; while (!detail.Contains(Waters[k, 0])) k++; q.Place = Waters[k, 1];
+        q.Depth = detail.Contains("or in the sky") ? "surface or sky" : detail.Contains("or just below") ? "or just below" : k > 8 ? "" : detail.Contains("on the surface") ? "on the surface" : detail.Contains("underground") ? "underground" : "";
+    }
+
+    public static string Nth(int n) { return n + (n % 100 / 10 == 1 ? "th" : n % 10 == 1 ? "st" : n % 10 == 2 ? "nd" : n % 10 == 3 ? "rd" : "th"); }
+
+    void Rewards()
+    {
+        Npc angler = Npcs[369];
+        foreach (Pay p in Pays.Where(x => x.Kind != "coins"))
+        {
+            int gift = Gifts.FirstOrDefault(g => g.Value == p.Item).Key; double most = p.Odds.Max(); string when = (gift > 0 ? "Always for your " + Nth(gift) + " quest. After that a chance" : "A chance") + (p.From > 1 ? " from your " + Nth(p.From) + " quest on" : " with every quest") + (p.Hardmode ? " in Hardmode" : "") + (p.Odds[2] > p.Odds[0] * 1.5 ? ", which grows until your 150th" : "") + ".";
+            Add(sources, p.Item.Id, new Source { Kind = "quest", Who = angler.Name, Npc = angler, Chance = gift > 0 ? 1 : most, Detail = when });
+        }
+        foreach (KeyValuePair<int, Item> g in Gifts.Where(x => !Pays.Any(p => p.Item == x.Value))) Add(sources, g.Value.Id, new Source { Kind = "quest", Who = angler.Name, Npc = angler, Chance = 1, Detail = "Always for your " + Nth(g.Key) + " quest." });
     }
 
     // ---- before or during Hardmode

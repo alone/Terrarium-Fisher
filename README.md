@@ -42,7 +42,7 @@ The keys only exist while Terraria is in front and you're playing. In chat, menu
 
 Like showing an item to the Guide, for all 6,156 items: how to get it, whether it needs Hardmode, and what it makes. Recipes grow as a tree: open a branch with **+**, drag to move around, and hold Ctrl with the wheel to zoom. Where several ingredients will do, such as Vertebrae or Rotten Chunks, the picture switches between them. Under it is a list of everything to gather. In a world, the **Carrying** filter shows just what you have on you.
 
-Weapons are shown in use, and blocks, ores, plants and furniture the way they look in a world. Names in the texts are links to their own pages.
+Every weapon has its best modifier, with what it adds and the runner-up. Weapons are shown in use, and blocks, ores, plants and furniture the way they look in a world. Names in the texts are links to their own pages.
 
 ## Bosses
 
@@ -68,6 +68,10 @@ All 470 enemies, critters and bosses with their variations: where they live, whe
 
 Everyone who can live in your town or visit it: how to get them, the best home and neighbours for them, who they like and dislike, and everything they sell with its price. **How to get started** teaches house building, with five example houses and the exact materials for each.
 
+![What the Angler pays for his quests](docs/angler.png)
+
+The Angler's page has everything he pays, with your chances at the 1st, 50th and 150th quest, and where to catch each of his 41 fish.
+
 ## Events
 
 ![A Blood Moon](docs/events.png)
@@ -92,7 +96,7 @@ Totals and choices are kept in `AutoFisher.save`, next to the app. On someone el
 
 The app reads the bobber and your hotbar from the running game's memory and sends ordinary clicks and number keys. It has read-only access, so it can't change the game or your save. Pictures and item descriptions come from the installed game, and the moving pictures are drawn from them too. Nothing is sent over the internet; the wiki's link to terraria.wiki.gg opens in your browser.
 
-Recipes, drops, shops, prices, fishing conditions, mobs, who likes whom and how each weapon moves were taken from the game itself. Whether an item needs Hardmode is worked out from those, and was checked against the community wiki. The guides and gear suggestions are written by hand, with the community wiki as a reference.
+Recipes, drops, shops, prices, fishing conditions, mobs, who likes whom, the Angler's rewards, the best modifiers and how each weapon moves were taken from the game itself. Whether an item needs Hardmode is worked out from those, and was checked against the community wiki. The guides and gear suggestions are written by hand, with the community wiki as a reference.
 
 ## Build it
 

@@ -136,8 +136,9 @@ Maggot; Rat	Catch it with a {Bug Net} in a Graveyard.
 Pink Fairy; Green Fairy; Blue Fairy	Catch it with a {Bug Net}. Fairies appear underground and lead you to treasure.
 Faeling	Catch it with a {Bug Net} in the Aether, the Shimmer biome near the Jungle side of the world.
 *Bunny; *Squirrel	Catch it with a {Bug Net} underground, near gems.
-Angler Hat; Angler Vest; Angler Pants; Fuzzy Carrot; Golden Fishing Rod; Hotline Fishing Hook; Fin Wings; Super Absorbant Sponge; Honey Absorbant Sponge; Fish Hook; Minecarp; Fishing Bobber; Seaweed Planter; Life Preserver; Ship's Wheel; Compass Rose; Wall Anchor; Treasure Map; Ship in a Bottle; Goldfish Trophy; Bunnyfish Trophy; Swordfish Trophy; Sharkteeth Trophy	A reward from the Angler for bringing him his daily quest fish.
-High Test Fishing Line; Angler Earring; Tackle Box; Fish Finder; Bottomless Water Bucket; Golden Bug Net	A reward from the Angler for bringing him his daily quest fish.
+Angler Hat; Angler Vest; Angler Pants; Fuzzy Carrot; Golden Fishing Rod; Super Absorbant Sponge; Honey Absorbant Sponge; Fish Hook; Minecarp; Fishing Bobber; Seaweed Planter; Life Preserver; Ship's Wheel; Compass Rose; Wall Anchor; Treasure Map; Ship in a Bottle; Goldfish Trophy; Bunnyfish Trophy; Swordfish Trophy; Sharkteeth Trophy	A reward from the Angler for bringing him his daily quest fish.
+Hotline Fishing Hook; Fin Wings	A reward from the Angler for bringing him his daily quest fish, once Hardmode has begun.
+High Test Fishing Line; Angler Earring; Tackle Box; Bottomless Water Bucket; Golden Bug Net	A reward from the Angler for bringing him his daily quest fish.
 Mechanical Cart	Collect the three parts from the mechanical bosses in Expert mode.
 Shifting Sands Dye; Gel Dye; Martian Dye; Living Flame Dye; Living Rainbow Dye; Living Ocean Dye; Wisp Dye; Pixie Dye; Chlorophyte Dye; Unicorn Wisp Dye; Infernal Wisp Dye	The Dye Trader gives it in exchange for a {Strange Plant}.
 Music Box (*	Carry a blank {Music Box} while that music plays. After a while it records it.
