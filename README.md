@@ -8,7 +8,7 @@ A companion for Terraria. It fishes for you, puts your hotbar on any key you lik
 
 ## Start
 
-1. Unzip `Terrarium-Fisher.zip` and open **Terrarium Fisher.exe**.
+1. [Download Terrarium-Fisher.zip](https://github.com/luizeco1/Terrarium-Fisher/releases/latest/download/Terrarium-Fisher.zip), unzip it and open **Terrarium Fisher.exe**.
 2. Start Terraria and enter your world. The app connects by itself in about ten seconds.
 
 Updating from version 1? Put the new `Terrarium Fisher.exe` in your old folder and your totals carry over.
