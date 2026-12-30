@@ -781,7 +781,11 @@ public class Guide
     }
     public List<ArmorSet> Armor(Boss b, string what)
     {
-        return Text(b, what).Split(new[] { '|' }, StringSplitOptions.RemoveEmptyEntries).Select(x => x.Split(':'))
+        return Sets(wiki, Text(b, what));
+    }
+    public static List<ArmorSet> Sets(Wiki wiki, string text)
+    {
+        return text.Split(new[] { '|' }, StringSplitOptions.RemoveEmptyEntries).Select(x => x.Split(':'))
             .Select(x => new ArmorSet { Name = x[0].Trim(), Pieces = x[1].Split(',').Select(y => wiki.Find(y.Trim())).Where(y => y != null).ToList() }).ToList();
     }
 }
