@@ -118,6 +118,30 @@
       </Setter>
     </Style>
 
+    <!-- A box to tick in a list. It can't be changed while the game itself says you have the item. -->
+    <Style x:Key="Tick" TargetType="CheckBox">
+      <Setter Property="Cursor" Value="Hand"/>
+      <Setter Property="FocusVisualStyle" Value="{StaticResource Focus}"/>
+      <Setter Property="ToolTipService.ShowOnDisabled" Value="True"/>
+      <Setter Property="Template">
+        <Setter.Value>
+          <ControlTemplate TargetType="CheckBox">
+            <Grid Width="34" Height="34" Background="Transparent">
+              <Border x:Name="Box" Width="22" Height="22" CornerRadius="3" Background="{DynamicResource Inset}" BorderBrush="{DynamicResource Line}" BorderThickness="2"/>
+              <Path x:Name="Mark" Data="M0,5 L4,9 L11,0" Stroke="{StaticResource Ink}" StrokeThickness="2.6" HorizontalAlignment="Center" VerticalAlignment="Center" Visibility="Collapsed"/>
+            </Grid>
+            <ControlTemplate.Triggers>
+              <Trigger Property="IsMouseOver" Value="True"><Setter TargetName="Box" Property="BorderBrush" Value="{StaticResource Gold}"/></Trigger>
+              <Trigger Property="IsChecked" Value="True">
+                <Setter TargetName="Box" Property="Background" Value="{StaticResource Gold}"/><Setter TargetName="Box" Property="BorderBrush" Value="{StaticResource Gold}"/><Setter TargetName="Mark" Property="Visibility" Value="Visible"/>
+              </Trigger>
+              <Trigger Property="IsEnabled" Value="False"><Setter Property="Opacity" Value=".55"/></Trigger>
+            </ControlTemplate.Triggers>
+          </ControlTemplate>
+        </Setter.Value>
+      </Setter>
+    </Style>
+
     <!-- On/off switch -->
     <Style TargetType="CheckBox">
       <Setter Property="Foreground" Value="{StaticResource Text}"/>
@@ -746,6 +770,30 @@
       </Grid>
     </Grid>
 
+    <!-- ============ Builds ============ -->
+    <Grid x:Name="BuildsPage" Visibility="Collapsed" Background="{DynamicResource Bed}">
+      <Grid.RowDefinitions><RowDefinition Height="240"/><RowDefinition/></Grid.RowDefinitions>
+      <Border x:Name="BuildHost"/><Border x:Name="BuildGround" Grid.Row="1"/>
+      <StackPanel x:Name="BuildWords" Style="{StaticResource Shade}" Margin="24,58,0,0" Width="560" HorizontalAlignment="Left">
+        <StackPanel.RenderTransform><TranslateTransform/></StackPanel.RenderTransform>
+        <TextBlock x:Name="BuildName" FontSize="30" FontWeight="Bold" TextWrapping="Wrap" AutomationProperties.LiveSetting="Polite"/>
+        <TextBlock x:Name="BuildStep" FontSize="15" Foreground="{StaticResource Gold}" Margin="1,2,0,0"/>
+        <Border Width="300" Height="16" HorizontalAlignment="Left" Margin="1,8,0,0" Padding="2" CornerRadius="3" BorderThickness="2" Background="{DynamicResource Inset}" BorderBrush="{DynamicResource Line}">
+          <UniformGrid x:Name="BuildBar" Rows="1"/>
+        </Border>
+        <TextBlock x:Name="BuildAbout" FontSize="15" Margin="1,8,0,0" TextWrapping="Wrap"/>
+      </StackPanel>
+      <Grid Grid.Row="1" Margin="16">
+        <Grid.ColumnDefinitions><ColumnDefinition Width="200"/><ColumnDefinition Width="14"/><ColumnDefinition/></Grid.ColumnDefinitions>
+        <Border Background="{DynamicResource Panel}" CornerRadius="6" Padding="3">
+          <ScrollViewer VerticalScrollBarVisibility="Auto" Focusable="False"><StackPanel x:Name="BuildList"/></ScrollViewer>
+        </Border>
+        <Border Background="{DynamicResource Panel}" CornerRadius="6" Padding="18,0,4,0" Grid.Column="2"><ScrollViewer x:Name="BuildScroll" VerticalScrollBarVisibility="Auto" Focusable="False">
+          <StackPanel x:Name="BuildBody" Margin="0,14,12,18"><StackPanel.RenderTransform><TranslateTransform/></StackPanel.RenderTransform></StackPanel>
+        </ScrollViewer></Border>
+      </Grid>
+    </Grid>
+
     <!-- ============ Title bar ============ -->
     <DockPanel Height="44" VerticalAlignment="Top" Background="#A60E1533" LastChildFill="False">
       <StackPanel x:Name="Tabs" Orientation="Horizontal" Margin="6,0,0,0">
@@ -757,6 +805,7 @@
         <RadioButton x:Name="MobsTab" Style="{StaticResource Tab}" AutomationProperties.Name="Mobs"/>
         <RadioButton x:Name="PeopleTab" Style="{StaticResource Tab}" AutomationProperties.Name="NPCs"/>
         <RadioButton x:Name="EventsTab" Style="{StaticResource Tab}" AutomationProperties.Name="Events"/>
+        <RadioButton x:Name="BuildsTab" Style="{StaticResource Tab}" AutomationProperties.Name="Builds"/>
       </StackPanel>
       <StackPanel DockPanel.Dock="Right" Orientation="Horizontal" VerticalAlignment="Top">
         <Button x:Name="Minimise" Style="{StaticResource Caption}" Tag="M0,5 H11" AutomationProperties.Name="Minimise"/>

@@ -1,0 +1,81 @@
+# The Builds tab. Phases follow the bosses, and their gear comes from the sets in bosses.txt. Names are checked by the tests.
+# "=" starts a phase. gear: the set it uses. boss: who ends it. beaten: the game's own record of that; "all" needs every one, "any" just one.
+# need: what else to have, any one of the items will do. set: the same for armor. life: how much health to reach. tip: good to know.
+# corruption, crimson: before Hardmode, only there in a world of that kind.
+
+corruption Ball O' Hurt; Light's Bane; Demon Bow; Musket; Vilethorn; Shadow Helmet; Shadow Scalemail; Shadow Greaves; Worm Scarf; Unholy Arrow
+crimson The Rotted Fork; Blood Butcherer; Tendon Bow; The Undertaker; Crimson Rod; Crimson Helmet; Crimson Scalemail; Crimson Greaves; Brain of Confusion
+
+= First steps
+life 200
+need Work Bench: Work Bench; Boreal Wood Work Bench; Palm Wood Work Bench; Rich Mahogany Work Bench; Ebonwood Work Bench; Shadewood Work Bench; Ash Wood Work Bench
+need Furnace: Furnace; Hellforge
+need Anvil: Iron Anvil; Lead Anvil
+need Pickaxe: Silver Pickaxe; Tungsten Pickaxe; Gold Pickaxe; Platinum Pickaxe; Nightmare Pickaxe; Deathbringer Pickaxe; Molten Pickaxe
+need Hook: Grappling Hook; Amethyst Hook; Topaz Hook; Sapphire Hook; Emerald Hook; Ruby Hook; Diamond Hook
+melee.weapons Wooden Boomerang; Enchanted Boomerang; Spear; Ice Blade; Gold Broadsword; Platinum Broadsword
+ranged.weapons Iron Bow; Lead Bow; Silver Bow; Tungsten Bow; Gold Bow; Platinum Bow
+magic.weapons Wand of Sparking; Amethyst Staff; Topaz Staff; Sapphire Staff; Emerald Staff
+summoner.weapons Finch Staff; Flinx Staff; Leather Whip
+set Iron: Iron Helmet, Iron Chainmail, Iron Greaves | Lead: Lead Helmet, Lead Chainmail, Lead Greaves | Silver: Silver Helmet, Silver Chainmail, Silver Greaves | Tungsten: Tungsten Helmet, Tungsten Chainmail, Tungsten Greaves
+tip Build a small house with a door, a light, a table and a chair before the first night.
+tip Break pots and open every chest you find underground. Early accessories and potions come from them.
+
+= Eye of Cthulhu
+gear start
+boss Eye of Cthulhu
+beaten any downedBoss1
+
+= The evil boss
+gear evil
+boss Eater of Worlds; Brain of Cthulhu
+beaten any downedBoss2
+
+= Queen Bee
+gear bee
+boss Queen Bee
+beaten any downedQueenBee
+
+= Skeletron
+gear skeletron
+boss Skeletron
+beaten any downedBoss3
+
+= Wall of Flesh
+gear wall
+boss Wall of Flesh
+beaten any hardMode
+
+= Mechanical bosses
+gear mech
+boss The Twins; The Destroyer; Skeletron Prime
+beaten all downedMechBoss1 downedMechBoss2 downedMechBoss3
+
+= Plantera
+gear plantera
+boss Plantera
+beaten any downedPlantBoss
+
+= Golem
+gear golem
+boss Golem
+beaten any downedGolemBoss
+
+= Duke Fishron and the Empress
+gear fishron
+boss Duke Fishron; Empress of Light
+beaten any downedFishron downedEmpressOfLight
+
+= Lunatic Cultist
+gear cultist
+boss Lunatic Cultist
+beaten any downedAncientCultist
+
+= Moon Lord
+gear moonlord
+boss Moon Lord
+beaten any downedMoonlord
+
+= Beyond Moon Lord
+gear end
+boss Beyond Moon Lord

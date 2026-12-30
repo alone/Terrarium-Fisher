@@ -40,7 +40,7 @@ public class MainWindow
 
     public readonly Window Window;
     public readonly Pond Pond = new Pond();
-    readonly Engine engine; readonly Hub hub; readonly HotkeysTab hotkeys; readonly WikiTab wiki; readonly BossesTab bosses; readonly BiomesTab biomes; readonly MobsTab mobs; readonly PeopleTab people; readonly EventsTab events;
+    readonly Engine engine; readonly Hub hub; readonly HotkeysTab hotkeys; readonly WikiTab wiki; readonly BossesTab bosses; readonly BiomesTab biomes; readonly MobsTab mobs; readonly PeopleTab people; readonly EventsTab events; readonly BuildsTab builds;
     readonly string savePath;
     readonly Stats stats = new Stats();
     readonly Dictionary<int, ItemView> items = new Dictionary<int, ItemView>();
@@ -118,11 +118,11 @@ public class MainWindow
 
         hub = new Hub { Window = Window, Stats = stats, Save = Save };
         string known; stats.Other.TryGetValue("game", out known); engine.KnownExe = known;
-        hotkeys = new HotkeysTab(hub, engine); wiki = new WikiTab(hub); bosses = new BossesTab(hub); biomes = new BiomesTab(hub); mobs = new MobsTab(hub); people = new PeopleTab(hub); events = new EventsTab(hub);
-        tabs = new[] { "FishingTab", "HotkeysTab", "WikiTab", "BossesTab", "BiomesTab", "MobsTab", "PeopleTab", "EventsTab" }.Select(n => Get<RadioButton>(n)).ToArray();
-        pages = new[] { "FishingPage", "HotkeysPage", "WikiPage", "BossesPage", "BiomesPage", "MobsPage", "PersonsPage", "EventsPage" }.Select(n => Get<FrameworkElement>(n)).ToArray();
+        hotkeys = new HotkeysTab(hub, engine); wiki = new WikiTab(hub); bosses = new BossesTab(hub); biomes = new BiomesTab(hub); mobs = new MobsTab(hub); people = new PeopleTab(hub); events = new EventsTab(hub); builds = new BuildsTab(hub);
+        tabs = new[] { "FishingTab", "HotkeysTab", "WikiTab", "BossesTab", "BiomesTab", "MobsTab", "PeopleTab", "EventsTab", "BuildsTab" }.Select(n => Get<RadioButton>(n)).ToArray();
+        pages = new[] { "FishingPage", "HotkeysPage", "WikiPage", "BossesPage", "BiomesPage", "MobsPage", "PersonsPage", "EventsPage", "BuildsPage" }.Select(n => Get<FrameworkElement>(n)).ToArray();
         for (int n = 0; n < tabs.Length; n++) { int at = n; tabs[n].Checked += delegate { ShowPage(at); }; }
-        LabelTabs(); hub.Refreshed += LabelTabs;
+        LabelTabs(); hub.Refreshed += LabelTabs; Window.SizeChanged += delegate { FitTabs(); };
         hub.Refreshed += delegate { Pictures p = hub.Pictures; System.Threading.ThreadPool.QueueUserWorkItem(delegate { Pond.Shoal = Shoal.Select(p.ItemSprite).Where(s => s != null).ToArray(); }); };
         hub.OpenItem = i => { Go(2); wiki.Open(i); };
         hub.OpenBoss = b => { Go(3); bosses.Open(b); };
@@ -147,6 +147,7 @@ public class MainWindow
         engine.Items += l => Ui(() => SetItems(l));
         engine.Happened += (what, id) => Ui(() => Happen(what, id));
         engine.Carrying += (carried, slot) => Ui(() => { hub.Carried = carried; hotkeys.Carry(carried, slot); wiki.Carry(); });
+        engine.Looked += b => Ui(() => builds.Look(b));
 
         DispatcherTimer timer = new DispatcherTimer { Interval = TimeSpan.FromSeconds(1) };
         lastTick = DateTime.UtcNow;
@@ -173,12 +174,12 @@ public class MainWindow
         pages[page].BeginAnimation(UIElement.OpacityProperty, Hub.Tween(0, 1, .2));
         stats.Other["tab"] = page.ToString();
         hotkeys.Listen(false); ShowStatus();
-        if (page == 2) wiki.Shown(); else if (page == 3) bosses.Shown(); else if (page == 4) biomes.Shown(); else if (page == 5) mobs.Shown(); else if (page == 6) people.Shown(); else if (page == 7) events.Shown();
+        if (page == 2) wiki.Shown(); else if (page == 3) bosses.Shown(); else if (page == 4) biomes.Shown(); else if (page == 5) mobs.Shown(); else if (page == 6) people.Shown(); else if (page == 7) events.Shown(); else if (page == 8) builds.Shown();
     }
 
     void LabelTabs()
     {
-        string[] names = { "Fishing", "Hotkeys", "Wiki", "Bosses", "Biomes", "Mobs", "NPCs", "Events" }; int[] icons = { 2294, 1326, 149, 43, hub.Wiki.Find("World Globe").Id, hub.Wiki.Find("Zombie Banner").Id, hub.Wiki.Find("Wooden Door").Id, hub.Wiki.Find("Bloody Tear").Id };
+        string[] names = { "Fishing", "Hotkeys", "Wiki", "Bosses", "Biomes", "Mobs", "NPCs", "Events", "Builds" }; int[] icons = { 2294, 1326, 149, 43, hub.Wiki.Find("World Globe").Id, hub.Wiki.Find("Zombie Banner").Id, hub.Wiki.Find("Wooden Door").Id, hub.Wiki.Find("Bloody Tear").Id, hub.Wiki.Find("Molten Breastplate").Id };
         for (int n = 0; n < tabs.Length; n++)
         {
             StackPanel p = new StackPanel { Orientation = Orientation.Horizontal };
@@ -187,6 +188,13 @@ public class MainWindow
             p.Children.Add(new TextBlock { Text = names[n], VerticalAlignment = VerticalAlignment.Center });
             tabs[n].Content = p; tabs[n].ToolTip = "Ctrl+" + (n + 1);
         }
+        FitTabs();
+    }
+
+    // In a narrow window the tabs go without pictures, so the fishing status keeps its place.
+    void FitTabs()
+    {
+        foreach (RadioButton t in tabs) { StackPanel p = t.Content as StackPanel; if (p != null && p.Children.Count > 1) p.Children[0].Visibility = Window.ActualWidth < 1060 ? Visibility.Collapsed : Visibility.Visible; }
     }
 
     // On the other tabs, the title bar keeps showing how the fishing goes.

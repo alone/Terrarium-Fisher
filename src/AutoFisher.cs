@@ -453,6 +453,37 @@ public class GameMemory : IDisposable
         return ids;
     }
 
+    // Everything the Builds tab wants to know. The fields of other classes sit in the same blocks as those of Main.
+    public Belongings ReadBelongings()
+    {
+        uint me = Me(); Belongings b = new Belongings { Character = Text(Ref(me, Y, "name")), World = Text(StaticRef("worldName")), Life = Int(me, Y, "statLifeMax"), Hardmode = StaticBool("hardMode"), Crimson = Flag("Terraria.WorldGen", "crimson") };
+        int mode = Int(StaticRef("ActiveWorldFileData"), "Terraria.IO.WorldFileData", "GameMode"); b.Expert = mode == 1 || mode == 2;
+        foreach (string list in new[] { "inventory", "armor", "miscEquips" }) Count(Ref(me, Y, list), b.Items);
+        foreach (string bank in new[] { "bank", "bank2", "bank3", "bank4" }) Count(Ref(Ref(me, Y, bank), "Terraria.Chest", "item"), b.Items);
+        foreach (string boss in Bosses) if (Flag("Terraria.NPC", boss)) b.Beaten.Add(boss);
+        return b;
+    }
+    static readonly string[] Bosses = { "downedBoss1", "downedBoss2", "downedBoss3", "downedQueenBee", "downedMechBoss1", "downedMechBoss2", "downedMechBoss3", "downedPlantBoss", "downedGolemBoss", "downedFishron", "downedEmpressOfLight", "downedAncientCultist", "downedMoonlord" };
+
+    bool Flag(string type, string field) { return (U32(valueStatics + (uint)Off(type, field)) & 0xFF) != 0; }
+
+    void Count(uint array, Dictionary<int, int> into)
+    {
+        int n = I32(array + 4); if (n < 0 || n > 400) throw new IOException("bad item list");
+        for (int i = 0; i < n; i++)
+        {
+            uint item = U32(array + ArrayData + (uint)(4 * i)); if (item == 0) continue;
+            int id = Int(item, I, "type"), stack = Int(item, I, "stack"), old; if (id <= 0 || stack <= 0) continue;
+            into.TryGetValue(id, out old); into[id] = old + stack;
+        }
+    }
+
+    string Text(uint s)
+    {
+        if (s == 0) return ""; int n = I32(s + 4); if (n < 0 || n > 200) throw new IOException("bad text");
+        return n == 0 ? "" : Encoding.Unicode.GetString(Bytes(s + 8, 2 * n));
+    }
+
     public int SelectedSlot { get { return Selected(Me()); } }
     public bool UsingItem { get { return Int(Me(), Y, "itemAnimation") > 0; } }
 
@@ -730,6 +761,8 @@ public class Engine
     public event Action<List<FishItem>> Items = delegate { };
     public event Action<int[], int> Carrying = delegate { }; // inventory (null when not in a world) and selected slot
 
+    public event Action<Belongings> Looked = delegate { }; // for the Builds tab, null when not in a world
+
     // The installed game: running, where it was last time, or in one of Steam's folders.
     public static string FindGame(string known)
     {
@@ -807,7 +840,7 @@ public class Engine
             Items(items);
             note = null; toggle = false;
             GameId = game.Id; Memory = memory;
-            try { Fish(game, memory); } finally { Memory = null; Carrying(null, -1); }
+            try { Fish(game, memory); } finally { Memory = null; Carrying(null, -1); Looked(null); }
             note = null;
         }
     }
@@ -838,7 +871,7 @@ public class Engine
         Stopwatch clock = Stopwatch.StartNew();
         Fisher fisher = null; Point aim = new Point(); long lastGood = 0; string lastLog = null;
         Action<string> say = t => { lastLog = t; Log(t); };
-        HashSet<int> got = new HashSet<int>(); long nextLook = 0; string looked = "";
+        HashSet<int> got = new HashSet<int>(); long nextLook = 0, nextCount = 0; string looked = "";
         while (!game.HasExited)
         {
             Thread.Sleep(50);
@@ -869,6 +902,14 @@ public class Engine
                     if (now != looked) { looked = now; Carrying(carried, slot); }
                 }
                 catch (IOException) { } // the next look will do
+            }
+
+            if (clock.ElapsedMilliseconds >= nextCount)
+            {
+                nextCount = clock.ElapsedMilliseconds + 2000;
+                try { Looked(memory.InWorld ? memory.ReadBelongings() : null); }
+                catch (IOException) { }
+                catch (Exception e) { nextCount = long.MaxValue; Log("The Builds tab can't follow this version of the game. " + e.Message); } // fishing goes on
             }
 
             Snapshot s;
