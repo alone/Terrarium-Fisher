@@ -10,8 +10,8 @@ using System.Windows.Media;
 public class BuildsTab
 {
     static readonly int[] Icons = { 368, 98, 165, 1157 }; // Excalibur, Minishark, Water Bolt, Pygmy Staff
-    readonly Hub hub; readonly Builds builds; readonly BossStage scene = new BossStage(); readonly Leaf leaf; readonly StackPanel list; readonly List<Button> rows = new List<Button>();
-    Belongings now; HashSet<int> seen = new HashSet<int>(); int role = -1, shown = -1, played = -1; string looked = "", who = "", world = "";
+    readonly Hub hub; readonly Builds builds; readonly BossStage scene = new BossStage(); readonly Leaf leaf; readonly StackPanel list; readonly List<Button> rows = new List<Button>(); readonly List<CheckBox> ticks = new List<CheckBox>();
+    Belongings now; HashSet<int> seen = new HashSet<int>(); int role = -1, shown = -1, played = -1, barStep = -1, barRole = -1; string looked = "", who = "", world = "";
 
     public BuildsTab(Hub hub)
     {
@@ -84,10 +84,11 @@ public class BuildsTab
         int at = At; if (shown < 0) shown = at; Step s = builds.Steps[shown]; List(); hub.Here = null;
         List<Goal> goals = builds.Goals(s, Role, now, seen), main = goals.Where(g => !g.Extra).ToList(); int done = main.Count(g => g.Done);
         hub.Get<TextBlock>("BuildName").Text = Guide.Classes[role] + ": " + s.Name; hub.Get<TextBlock>("BuildStep").Text = "Step " + (shown + 1) + " of " + builds.Steps.Count + (shown < at ? ", done" : shown == at ? ", you're here" : "") + ". " + done + " of " + main.Count + " ready";
+        Fill(done, main.Count);
         hub.Get<TextBlock>("BuildAbout").Text = now != null ? "Following " + now.Character + " in " + now.World + "." : "Open Terraria and enter your world, and this keeps up with you by itself.";
         if (played != shown && hub.Pictures.Loader != null) { played = shown; if (s.Bosses.Count == 0) scene.Show(hub.Atlas.Biomes[0], hub.Wiki, hub.Pictures.Loader); else scene.Show(s.Bosses[0], hub.Pictures.Loader, s.Bosses[0].Icon == null ? null : hub.Pictures.ItemSprite(s.Bosses[0].Icon.Id)); }
 
-        leaf.Body.Children.Clear(); leaf.Add(Trail(at));
+        leaf.Body.Children.Clear(); ticks.Clear(); leaf.Add(Trail(at));
         List<Goal> next = builds.Next(goals, now != null ? now.Hardmode : shown > builds.Steps.FindIndex(x => x.Beaten.Contains("hardMode"))); bool ready = main.All(g => g.Done);
         if (ready && s.Bosses.Count > 0) leaf.Note("Next", s.Beaten.Length == 0 ? "You have everything this build asks for." : "You're ready for " + string.Join(" or ", s.Bosses.Select(b => b.Name)) + ". Read how to win before you start.");
         else if (now != null && s.Life > now.Life && !next.Any(g => g.Ready)) leaf.Note("Next", "You have " + now.Life + " health. Look for {Life Crystal} underground: each one adds 20. Aim for " + s.Life + ".");
@@ -102,14 +103,34 @@ public class BuildsTab
         if (!moved) return; hub.Get<ScrollViewer>("BuildScroll").ScrollToTop(); Hub.Arrive(leaf.Body, 0, 10); Hub.Arrive(hub.Get<StackPanel>("BuildWords"), -12, 0);
     }
 
+    // One piece for each thing the step asks for. A piece that was just earned fades in.
+    void Fill(int done, int all)
+    {
+        System.Windows.Controls.Primitives.UniformGrid bar = hub.Get<System.Windows.Controls.Primitives.UniformGrid>("BuildBar"); int had = barStep == shown && barRole == role ? bar.Children.OfType<Border>().Count(x => x.Tag != null) : all; barStep = shown; barRole = role;
+        bar.Children.Clear(); AutomationProperties.SetName(bar, done + " of " + all + " ready");
+        for (int n = 0; n < all; n++)
+        {
+            Border piece = new Border { Margin = new Thickness(n == 0 ? 0 : 1, 0, n == all - 1 ? 0 : 1, 0), CornerRadius = new CornerRadius(1), Tag = n < done ? "on" : null }; piece.SetResourceReference(Border.BackgroundProperty, n < done ? "Gold" : "Raised");
+            bar.Children.Add(piece); if (n < done && n >= had) piece.BeginAnimation(UIElement.OpacityProperty, Hub.Tween(0, 1, .4));
+        }
+    }
+
     static string State(Goal g) { return g.Done ? "you have it" : g.Ready ? "you can make it now" : g.Near >= .005 ? (int)(g.Near * 100) + "% of the materials" : "missing"; }
+
+    // Ticks itself for what the game shows. Chests in the world can't be read, so what's in them is ticked by hand.
+    CheckBox Tick(Goal g, Item i)
+    {
+        bool there = now != null && now.Of(i) > 0, hand = !there && Builds.Keeps(i); int n = ticks.Count;
+        CheckBox c = new CheckBox { Style = (Style)hub.Window.FindResource("Tick"), IsChecked = g.Done, IsEnabled = hand, Margin = new Thickness(-6, 0, 8, 6), VerticalAlignment = VerticalAlignment.Center };
+        c.ToolTip = there ? "The app sees it on you" : !hand ? "This ticks itself while you carry it" : g.Done ? "Untick it if you don't have it anymore" : "Tick it if you have it in a chest";
+        AutomationProperties.SetName(c, i.Name + ", " + State(g)); c.Click += delegate { if (g.Done) seen.Remove(i.Id); else seen.Add(i.Id); Keep(); hub.Save(); Draw(false); if (n < ticks.Count) ticks[n].Focus(); };
+        ticks.Add(c); return c;
+    }
 
     UIElement Row(Goal g)
     {
-        DockPanel d = new DockPanel { Margin = new Thickness(0, 0, 0, 2) }; TextBlock label = hub.Words(g.Label, 14, "Muted"); label.Width = 92; label.VerticalAlignment = VerticalAlignment.Center; label.Margin = new Thickness(0, 0, 0, 6); d.Children.Add(label);
+        DockPanel d = new DockPanel { Margin = new Thickness(0, 0, 0, 2) }; d.Children.Add(Tick(g, g.Have ?? g.Aim)); TextBlock label = hub.Words(g.Label, 14, "Muted"); label.Width = 92; label.VerticalAlignment = VerticalAlignment.Center; label.Margin = new Thickness(0, 0, 0, 6); d.Children.Add(label);
         Item i = g.Have ?? g.Aim; WrapPanel w = new WrapPanel(); w.Children.Add(hub.Chip(i)); TextBlock t = hub.Words(State(g), 14, g.Done || g.Ready ? "Gold" : "Muted", g.Ready); t.VerticalAlignment = VerticalAlignment.Center; t.Margin = new Thickness(6, 0, 14, 6); w.Children.Add(t);
-        // Chests in the world can't be read, so what's in them can be ticked by hand.
-        if (Builds.Keeps(i) && (now == null || now.Of(i) == 0)) { Button mark = hub.Link(g.Done ? "I don't have it" : "I have it", delegate { if (g.Done) seen.Remove(i.Id); else seen.Add(i.Id); Keep(); hub.Save(); Draw(false); }); mark.VerticalAlignment = VerticalAlignment.Center; mark.Margin = new Thickness(0, 0, 0, 6); AutomationProperties.SetName(mark, mark.Content + ": " + i.Name); w.Children.Add(mark); }
         if (!g.Done && g.Choices.Count > 1) { TextBlock or = hub.Words("or " + string.Join(", ", g.Choices.Where(x => x != g.Aim).Take(4).Select(x => x.Name)), 13, "Muted"); or.VerticalAlignment = VerticalAlignment.Center; or.Margin = new Thickness(6, 0, 0, 6); w.Children.Add(or); }
         d.Children.Add(w); return d;
     }
