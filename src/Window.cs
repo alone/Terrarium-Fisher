@@ -147,6 +147,7 @@ public class MainWindow
         engine.Changed += v => Ui(() => Render(v));
         engine.Items += l => Ui(() => SetItems(l));
         engine.Happened += (what, id) => Ui(() => { Happen(what, id); alerts.Happen(what, id); });
+        engine.Switched += (on, what) => Ui(() => alerts.Switched(on, what));
         engine.Dropped += d => Ui(() => alerts.Dropped(d));
         engine.Carrying += (carried, slot) => Ui(() => { hub.Carried = carried; hotkeys.Carry(carried, slot); wiki.Carry(); });
         engine.Looked += b => Ui(() => builds.Look(b));

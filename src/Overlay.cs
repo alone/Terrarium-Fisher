@@ -42,7 +42,7 @@ public class Overlay
         if (c == null)
         {
             c = new Card { Key = n.Key, Title = hub.Words("", 15, null, true), Text = hub.Words("", 13, "Muted"), Frame = new Border { Width = 44, Height = 44, CornerRadius = new CornerRadius(3) } };
-            foreach (TextBlock t in new[] { c.Title, c.Text }) { t.TextWrapping = TextWrapping.NoWrap; t.TextTrimming = TextTrimming.CharacterEllipsis; }
+            c.Title.TextWrapping = TextWrapping.NoWrap; c.Text.MaxHeight = 34; foreach (TextBlock t in new[] { c.Title, c.Text }) t.TextTrimming = TextTrimming.CharacterEllipsis;
             c.Frame.SetResourceReference(Border.BackgroundProperty, "Ink"); StackPanel words = new StackPanel { VerticalAlignment = VerticalAlignment.Center, Margin = new Thickness(12, 0, 12, 0) }; words.Children.Add(c.Title); words.Children.Add(c.Text);
             Border mark = new Border { Width = 4 }; mark.SetResourceReference(Border.BackgroundProperty, "Gold"); c.Frame.Margin = new Thickness(10, 8, 0, 8);
             DockPanel row = new DockPanel(); row.Children.Add(mark); row.Children.Add(c.Frame); row.Children.Add(words);

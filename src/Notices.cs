@@ -64,6 +64,11 @@ public class Notices
         return new Notice { Key = Key(i), Of = i, Title = "Caught " + (n > 1 ? n + " " : "") + i.Name, Text = need ? "Your build needs it" : "Fishing", Loud = need };
     }
 
+    public Notice Fishing(bool on, string what)
+    {
+        return new Notice { Key = "fishing", Of = wiki.Find("Golden Fishing Rod"), Title = on ? "Started auto fishing" : "Stopped auto fishing", Text = on ? "Fishing for " + what + ". Press F6 to stop" : what == null ? "Press F6 to start again" : what.Trim('*', ' ', '.') };
+    }
+
     static string Key(Item i) { return "item " + i.Id; }
     static string Name(Drop d) { return d.Slot + ":" + d.Id; }
     static double Far(Drop d) { return Math.Max(Math.Abs(d.Dx), Math.Abs(d.Dy)); }

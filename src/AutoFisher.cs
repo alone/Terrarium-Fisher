@@ -781,6 +781,7 @@ public class Engine
     public event Action<Belongings> Looked = delegate { }; // for the Builds tab, null when not in a world
 
     public event Action<List<Drop>> Dropped = delegate { };
+    public event Action<bool, string> Switched = delegate { };
 
     // The installed game: running, where it was last time, or in one of Steam's folders.
     public static string FindGame(string known)
@@ -897,7 +898,7 @@ public class Engine
             if (toggle)
             {
                 toggle = false;
-                if (fisher != null) { fisher = null; note = null; Log("Stopped."); }
+                if (fisher != null) { fisher = null; note = null; Log("Stopped."); Switched(false, null); }
                 else if (!Settings.Everything && Settings.Items.Count == 0) note = "Choose at least one item from the list first.";
                 else if (!Focused(game.Id)) note = "Switch to Terraria and aim before you press F6.";
                 else
@@ -908,6 +909,7 @@ public class Engine
                     fisher.On += (what, id) => Happened(what, id);
                     lastGood = clock.ElapsedMilliseconds; note = null;
                     Log(Settings.Everything ? "Fishing for everything." : "Fishing for " + string.Join(", ", Settings.Items.Select(info.ItemName)) + ".");
+                    Switched(true, Settings.Everything ? "everything" : Settings.Items.Count == 1 ? info.ItemName(Settings.Items.First()) : Settings.Items.Count + " items");
                 }
             }
 
@@ -961,7 +963,7 @@ public class Engine
             else if (act == Act.Stop)
             {
                 fisher = null; note = lastLog;
-                Log("Stopped.");
+                Log("Stopped."); Switched(false, lastLog);
                 Show(ViewOf(s, false));
                 Console.Beep(880, 250); Console.Beep(1175, 400);
             }

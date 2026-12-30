@@ -53,6 +53,8 @@ public class Alerts
     public void Dropped(List<Drop> drops) { if (drops == null || Playing) Say(notices.Dropped(drops)); }
     public void Happen(Happening what, int id) { Notice n = what == Happening.Caught ? notices.Caught(id, DateTime.UtcNow) : null; if (n != null) Say(new List<Notice> { n }); }
 
+    public void Switched(bool on, string what) { Say(new List<Notice> { notices.Fishing(on, what) }); }
+
     void Say(List<Notice> all)
     {
         if (all.Count == 0 || on.IsChecked != true || !Playing) return; Rect area = Area();
